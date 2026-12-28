@@ -122,7 +122,7 @@ pin5('小花园与荷花池',-9,-10,-10,-60,42,.12,true)
 pin5('体育馆 · 白色屋顶',-49,-8,-79,-62,46,7,true)
 pin5('垃圾站',93.09,-33.46,102,-33.61,0,1.58)
 pin5('魁星楼东 · 砖广场',129.8,-15.27,111,-22.9,0,3.43)
-pin5('广场南 · 垃圾箱',123.41,-17.16,122,-8.1,0,1.06)
+pin5('篮球场东 · 白漆垃圾箱',97.08,15.07,V21.bx,7,0,1.01)
 pin5('运动场 · 篮球区',80,35,63,6,44,0,true)
 pin5('惠然堂 · 门廊',35.4,-58.84,47.73,-61.7,0,3.5)
 pinLocal5('启凤楼 · 西侧龙虎榜',Q5,2,-2.119,4.115,-3.629,4.115,1.756)
@@ -156,6 +156,13 @@ pinLocal5('一年一班 · 卫生角',Q5,1,-6.498,2.017,-4.074,2.068,1.052)
 pin5('启凤楼前 · 雪人',-.38,-67.46,-.461,-71.051,.028,.371)
 pin5('启凤楼前 · 初雪合影',-1.892,-72.872,-1.92,-79,.028,2.321)
 pinLocal5('启凤楼 · 七楼以西',Q5,7,-41.976,.009,-43.211,.717,1.319)
+pin5('乒乓球区 · 桃花',66.39,-45.51,71.3,-49.48,.028,3.44)
+pin5('荷塘 · 立叶与花苞',-32.43,-66.46,-31.987,-58.049,.028,1.457)
+pin5('魁星楼 · 六角花窗',86.71,-26.93,89,-28.38,.028,1.394)
+pin5('垃圾站 · 投放口',102.31,-33.6,105.1,-33.6,.056,1.234)
+pinLocal5('启凤楼 · 中央楼梯',Q5,1,-.824,1.394,-.719,-5.93,2.236)
+pinLocal5('致远楼 · 中央楼梯',Z5,1,-.755,1.258,-.575,-5.22,2.192)
+pinLocal5('启凤楼 · 镜前',Q5,1,-Q5.w/2+Q5.sw-1.275,Q5.cH+1.663,-Q5.w/2+Q5.sw-.2,Q5.cH+1.663,1.607)
 const routes5=[],plan5=$('plan')
 function draw5(){
  const g=plan5.getContext('2d'),X=x=>448+x*3.45,Y=z=>482+z*3.45
@@ -205,8 +212,8 @@ function draw5(){
  rect(45.55,-61.7,5.35,8.56,'#96afa4');link(84,45.55,-61.7)
  rect(102,-33.6,11,5,'#886853');label('垃圾站',101,-33.6,'#fff',12);link(80,102,-33.6)
  rect(121.5,-19.78,21.8,30.1,'#dec1a7');dot(122,-21,24,'#c88e79');label('广场',122,-21,'#402b27',16);link(81,122,-21)
- for(let x of [116,120,124,128])rect(x,-8.1,3,2.1,'#435659')
- link(82,122,-8.1)
+ for(let z of V21.bins)rect(V21.bx,z,2.04,3.25,'#f8f7f5')
+ link(82,V21.bx,7)
  rect(0,-53,19,6,'#823f31');label('棂星门',0,-47,'#833d26',20);link(20,0,-53)
  for(let [i,x,z] of [[18,21,-68],[21,103,-23.5],[23,tableCourt43.x,tableCourt43.z],[28,0,69]]){
   if(i===23){
@@ -309,7 +316,7 @@ function camera5(dt){
  window.life14?.frame15(dt);
  if((blur5-=dt)<=0){
   const b=inside5
-  let main=fly5?'校园鸟瞰':'凤城一中',sub=fly5?'自由飞行  /  F 返回':'窗边的时光　 /　V20'
+  let main=fly5?'校园鸟瞰':'凤城一中',sub=fly5?'自由飞行  /  F 返回':'窗边的时光　 /　V21'
   if(b&&!fly5){
    const f=clamp(Math.round((feet4.floor-b.base)/b.H)+1,1,b.n),[x,z]=b.local(p.x,p.z)
    const m=bathAt20(b,f-1,x,z)||b.rooms[f-1]?.find(m=>inRoom19(m,x,z))
@@ -317,7 +324,7 @@ function camera5(dt){
    sub=b.kind==='dorm'&&Math.abs(z)>b.d/2?'阳台':b===A5?f===1?'学生食堂':'大礼堂  /  篮球场':b===T5?'教师餐厅':b===K20?'左侧食品与饮料　/　右侧教材与文具':m?(m.kind==='bed'?m.label+' 宿舍':m.label)+(m.sub?'  ·  '+m.sub:''):b===Q5&&f<6?x<-b.mid?'高一学年':x>b.mid?'高二学年':'中央大厅':b===Z5?'高三学年':f===7?'图书馆':f===6?'会议室与办公室':'宿舍走廊'
   }else if(!fly5){
    let t=stops5.filter(t=>!t.fly&&t.base<.01).sort((a,b)=>Math.hypot(p.x-a.x,p.z-a.z)-Math.hypot(p.x-b.x,p.z-b.z))[0]
-   if(Math.hypot(t.x-p.x,t.z-p.z)<10){sub=main+'　 /　V20';main=t.name}
+   if(Math.hypot(t.x-p.x,t.z-p.z)<10){sub=main+'　 /　V21';main=t.name}
   }
   $('loc').textContent=main;$('sub').textContent=sub;$('flight').textContent=fly5?'回到地面':'自由飞行'
   $('hint').textContent=window.life14?.sportHint20?.()||(fly5?'WASD 飞行　·　空格升高　·　C 降低　·　F 返回':inside5?(inside5===F15?'高一寝室　·　E 寝室活动　·　M 地图':inside5.kind==='dorm'?'WASD 行走　·　靠近玻璃门自动开启　·　M 地图':'Q 对准操作　·　E 房间菜单　·　楼梯左上右下　·　M 地图'):'WASD 行走　·　拖动转向　·　Shift 快走　·　空格跳跃')
@@ -1423,14 +1430,14 @@ function bag(){
  })
  button('导出本地存档',()=>{
   const a=node('a',null,body)
-  a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='FC1-V20-'+Date.now()+'.json';a.click()
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='FC1-V21-'+Date.now()+'.json';a.click()
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2400)
  },'包含个人信件')
  button('恢复备份',restorePanel)
  p14(saved?'活动自动存到当前浏览器。清除浏览器数据或移动游戏文件可能导致存档不可见，建议先导出。':'当前浏览器无法保存，请在关闭前导出备份。')
 }
 function restorePanel(){
- panel('恢复本地存档','支持 V14 至 V20 的个人存档')
+ panel('恢复本地存档','支持 V14 至 V21 的个人存档')
  p14('导入会替换当前进度和信件。先在书包里导出一份备份。')
  const f=node('input');f.type='file';f.accept='.json'
  main('确认替换并重新进入',async()=>{
@@ -1970,6 +1977,7 @@ function updateAim19(){
  if(!hud5||paused5()||!veil.hidden||fly5||sports.kind||faucet19||chore20||latched20||fitUse20||shopping20.run||serving20.run||lift20.lock||film.photo||film.play||E15.photo||pool20.action||glide20)return
  const q=aim19()
  if(!q||q.r>(q.kind==='board'?8:4.87))return
+ focus19.style.top=(q.kind==='mirror20'||q.kind==='countdown')?'69%':''
  prompt19.textContent=(mobile?'点击 · ':'Q　')+q.title
  focus19.hidden=false
 }
@@ -2411,6 +2419,7 @@ function endWash20(complete){
   case '取洗手液':
    hygiene20='soap';notify('取到了洗手液　·　打开水龙头冲洗');break
   case '照镜子':
+   A16.third=false;A16.yaw=yaw5=pi/2;pitch5=.014
    notify('镜前整理　·　按 E 调整发型和着装');return
  }
  pitch5=-.12
@@ -5316,6 +5325,7 @@ const coat20={value:new T.Vector3(1,1,1)}
 function heroColor20(){
  const m=here13(),k=coat20.value
  if(!m?.effects13){k.set(1,1,1);return}
+ if(m.kind==="bath"){k.set(1.055,1.042,1.022);return}
  const lamp=m.effects13.lamp,drape=field20(m).shade13.value,N=ambientNight13.value,day=1-N,t=ambience6.phase.value
  const sky=(.74-.416*drape)*day,fill=(.259+.48*N)*lamp
  k.set(sky*(1+.109*t)+N*.216+fill,sky*(1+.175*t)+N*.261+fill*(1+.094*N),sky*(1+.18*t)+N*.345+fill*(1+.172*N))
@@ -12115,6 +12125,26 @@ function nextWarm20(){
  s.posted=true;requestIdleCallback(idleWarm20)
 }
 
+function inStation21(){return p.x>97.57&&p.x<106.25&&Math.abs(p.z+33.6)<1.88}
+function atBin21(){return V21.bins.some(z=>Math.abs(p.x-V21.bx)<3.1&&Math.abs(p.z-z)<2.393)}
+function waste21(){
+ if(!inStation21()&&!atBin21())return notify('走近白漆垃圾箱，或从卷帘门走进垃圾站')
+ const count=Number.isSafeInteger(S.bags21)?S.bags21:0
+ if(inStation21()){
+  panel('垃圾站','校园值日　·　累计投放 '+count+' 袋')
+  main('倒垃圾',()=>{
+   if(!inStation21()||clock-V21.drop<1)return
+   close()
+   if(p.x<102.8){yaw5=Math.atan2(105.1-p.x,p.z+33.6);pitch5=-.09}
+   toss21();S.bags21=count+1;S.carry21=false
+   store('已倒好垃圾　·　累计 '+S.bags21+' 袋')
+  },S.carry21?'把篮球场收来的垃圾放进投放口':'把站内待处理的一袋垃圾投入收集箱')
+ }else{
+  panel('篮球场边 · 白漆垃圾箱','校园值日　·　累计投放 '+count+' 袋')
+  if(!S.carry21)main('收起一袋垃圾',()=>{S.carry21=true;close();store('已拎起垃圾袋　·　沿路向北走到垃圾站')},'沿东侧板油路向北走，进入垃圾站后投放')
+  button('前往垃圾站',()=>{close();warp5(80)},'从正面卷帘门进入')
+ }
+}
 function targets(){
  const {m,b,f}=location14(),a=[]
  function add(title,x,y,z,w,h,d,fn,kind,range=7){
@@ -12122,6 +12152,10 @@ function targets(){
   if(r<range)a.push({title,x,y,z,w,h,d,fn,kind,r})
  }
  if(fly5)return a
+ if(!b&&!seat){
+  if(inStation21())add('倒垃圾',105.1,1.15,-33.6,2.02,1.833,2.925,waste21,'waste21',8.1)
+  for(const z of V21.bins)add('白漆垃圾箱',V21.bx,1,z,2.013,1.887,3.245,waste21,'waste21',3.99)
+ }
  if(!m&&b===Q5&&f===7)add('西窗 · 小相机',-43.128,Q5.base+6*Q5.H+1.493,-91.846,.5,1.852,2.72,westMenu20,'west',2.09)
  if(b===Q5&&!seat)liftTargets20(add,f)
  if(!m&&b?.bath20&&b.bath20[f-1])for(const m of b.bath20[f-1]){let [x,z]=world(m,0,0);if(p.z<z)add(m.label,x,level(m)+1.486,z,1.27,2.02,.25,()=>bathMenu20(m),'bathdoor',2.35)}
@@ -12257,6 +12291,8 @@ function choose(){
  if(faucet19)return ['停止用水',()=>stopWater19()]
  if(sports.kind)return ['球场操作',sportsPanel]
  if(fly5)return ['返回地面',takeoff5]
+ if(!b&&!seat&&inStation21())return ['垃圾站 · 倒垃圾',waste21]
+ if(!b&&!seat&&atBin21())return [S.carry21?'前往垃圾站':'白漆垃圾箱 · 收垃圾',waste21]
  if(!b&&!seat&&isSnow20()&&nearSnow20())return [duty20().snow===7?'启凤楼前 · 雪人':'扫雪 · '+snowCount20()+' / 3',snowMenu20]
  if(!b&&!seat&&nearPond20())return [wintertime?'荷花池 · 冰窗花':'荷花池 · 寻锦鲤',pondMenu20]
  if(nearWest20()&&(sin(yaw5)<-.36||p.x< -42.28))return ['七楼以西 · 相机',westMenu20]
@@ -12643,12 +12679,14 @@ function advance15(dt){
  let target=(indoor?.081:.009)+(indoor&&here13()?.effects13.lamp===false?.053:0)
  const tone=climate15.tone15.value;tone.x+=(target-tone.x)*(1-Math.exp(-dt*2.5))
  if(dt>0&&!film.photo&&!paused5()&&S.adapt15&&!document.hidden){
-  film.sum+=Math.min(.05,dt);film.ticks++
+  film.sum+=Math.min(.063,dt);film.ticks++
   if(film.ticks>=100){
    const mean=film.sum/film.ticks
    film.ticks=film.sum=0
-   film.steady19=mean<.0187?(film.steady19||0)+1:0
-   const delta=mean>.034?-.1:mean>.025?-.05:film.steady19>=2?.05:0
+   // The loop caps presentation near 30 Hz. A healthy 33 ms frame must not lower DPR.
+   const ok=FCStart20.safe?.051:.036,slow=FCStart20.safe?.055:.040
+   film.steady19=mean<ok?(film.steady19||0)+1:0
+   const delta=mean>slow+.007?-.1:mean>slow?-.05:film.steady19>=2?.05:0
    const scale=clamp(Math.round((autoScale15+delta)*100)/100,.65,1)
    if(scale!==autoScale15){autoScale15=scale;film.steady19=0;resize()}
   }
@@ -13899,7 +13937,7 @@ function return16(){
 function editor16(first){
  if(film.photo||A16.editor)return
  const a={...A16.style}
- A16.editor=true;panel(first?'欢迎回到凤城一中':'我的学生证','凤城一中　 /　校园档案　·　V20')
+ A16.editor=true;panel(first?'欢迎回到凤城一中':'我的学生证','凤城一中　 /　校园档案　·　V21')
  veil.classList.add('profile16')
  const frame=node('div',null,body,'photo16'),form=node('section',null,body,'form16'),foot=node('footer',null,body,'submit16')
  let label=node('span','',foot)

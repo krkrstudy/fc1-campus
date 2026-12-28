@@ -1445,11 +1445,15 @@ renderer=new T.WebGLRenderer({canvas,antialias:false,alpha:false,powerPreference
 renderer.shadowMap.enabled=false;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false
 const mobile=true
 let autoScale15=1,mode13=0;window.low4=true
-try{if(!FCStart20.safe&&localStorage.getItem('fc1-quality-mobile-v20')==='1'){mode13=1;window.low4=false}}catch{}
+try{
+ const last=Number(localStorage.getItem('fc1-quality-mobile-v20'))
+ if(!FCStart20.safe&&[1,2,3].includes(last)){mode13=last;window.low4=false}
+}catch{}
 function resize(){
  if(FCStart20.preview)return
  const w=Math.max(innerWidth,1),h=Math.max(innerHeight,1)
- const px=Math.min(devicePixelRatio||1,[1,1.15,1.35,1.5][mode13],Math.sqrt([480000,780000,1080000,1450000][mode13]/(w*h)),renderer.capabilities.maxTextureSize/Math.max(w,h))
+ const cap=FCStart20.safe?480000:[900000,1120000,1450000,1950000][mode13]
+ const px=Math.min(devicePixelRatio||1,FCStart20.safe?1:[1.6,1.8,2,2.35][mode13],Math.sqrt(cap/(w*h)),renderer.capabilities.maxTextureSize/Math.max(w,h))
  renderer.setPixelRatio(autoScale15*px*(FCStart20.safe?.78:1));renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()
 }
 resize();addEventListener('resize',resize)
@@ -1853,11 +1857,11 @@ envelope5(Q5,qiFeng4,0)
  await FCStart20.step('棂星门和花园',32)
 front4(66);ling4();kuixingCourt();garden4();flag4()
  await FCStart20.step('操场和荷花池',35)
-gym18();east18();green();shop4(0,-122,24,10,4.2,'一中小卖部')
+gym18();east18();planters21();green();shop4(0,-122,24,10,4.2,'一中小卖部')
  await FCStart20.step('校园绿地',38)
 teacherStone42(20.8,-60.32);flush();parks18();flowerBeds4()
  await FCStart20.step('道路和树木',41)
-site5();paths7();annex7();rear7();plantGardens43();district7()
+site5();paths7();annex7();rear7();plantGardens43();district7();build21()
  renderer.shadowMap.needsUpdate=true
 }
 const particles=new T.BufferGeometry(),snowArray=new Float32Array(1750*3)
@@ -2160,43 +2164,7 @@ function kuixingCourt(){
   }
   box(x,H+.24,z,len,.084,.119,0x4b5152)
  }
- function opening(x,z){
-  const y=1.377,a=.589,b=.746,t=Math.SQRT2-1
-  let g=new T.BufferGeometry(),v=[]
-  const xy=[[1,t],[t,1],[-t,1],[-1,t],[-1,-t],[-t,-1],[t,-1],[1,-t]]
-  const pt=(i,h,l)=>{const [u,w]=xy[i%8];return [x+u*h,y+w*h,z+l]}
-  function q(A,B,C,D){v.push(...A,...B,...C,...C,...D,...A)}
-  for(let j=0;j<8;j++){
-   q(pt(j,a,-.15),pt(j,a,.15),pt(j+1,a,.15),pt(j+1,a,-.15))
-   for(let k of wings5)q(pt(j,a,k*.15),pt(j,b,k*.15),pt(j+1,b,k*.15),pt(j+1,a,k*.15))
-   if(!(j%2))for(let k of wings5){
-    const [U,V]=xy[j],e=[x+Math.sign(U)*b,y+Math.sign(V)*b,z+.15*k]
-    v.push(...e,...pt(j,b,.15*k),...pt(j+1,b,.15*k))
-   }
-   for(let k of wings5){
-    const A=pt(j,(a+b)/2,.174*k),B=pt(j+1,(a+b)/2,.174*k)
-    const angle=Math.atan2(B[1]-A[1],B[0]-A[0])
-    for(let i=0;i<5;i++){
-     let r=(i+.5)/5
-     box(A[0]*(1-r)+B[0]*r,A[1]*(1-r)+B[1]*r,A[2],(a+b)*t/5-.005,b-a,.069,[0x4f5555,0x626763,0x575d5d][(i+j)%3],0,0,angle)
-    }
-   }
-  }
-  // The through aperture has a brick reveal on all eight sides. No backing plane.
-  for(let s of wings5){
-   let lo=s<0?0:y+b,hi=s<0?y-b:H
-   box(x,(lo+hi)/2,z,2*b,hi-lo,.3,ivory)
-  }
-  g.addAttribute('position',new T.Float32BufferAttribute(v,3));g.computeVertexNormals()
-  let mat=new T.MeshLambertMaterial({color:ivory,side:T.DoubleSide})
-  const w=new T.Mesh(g,mat);w.castShadow=w.receiveShadow=true;w.name='魁星楼 · 八角砖窗洞';o.add(w)
-  // Mitred outer border made from eight small brick courses.
-  for(let j=0;j<8;j++){
-   const a1=pt(j,b,0),a2=pt(j+1,b,0)
-   rod5(...a1,...a2,.023,tile)
-   for(let k of wings5)for(let r of [a,b])rod5(...pt(j,r,k*.211),...pt(j+1,r,k*.211),.018,tile,7)
-  }
- }
+ function opening(x,z){screen21(o,x,z,H,ivory)}
  batch5(o,()=>{
   for(let s of wings5){
    const u=s*4.88
@@ -5252,8 +5220,15 @@ function garden4(){
    const [X,Z]=pos(a,r)
    cyl(X,.17,Z,.315,.358,.344,0x9a998d,12);cyl(X,1.858,Z,.144,.186,3.05,0xe7e1d5,20)
    cyl(X,3.365,Z,.282,.214,.24,0xf3eedd,12);wall(X,Z,.344,.344)
+   for(let k=0;k<12;k++){
+    let a=k*pi/6
+    rod5(X+.186*cos(a),.392,Z+.186*sin(a),X+.145*cos(a),3.267,Z+.145*sin(a),.013,0xcbc5b9,5)
+   }
+   cyl(X,3.202,Z,.192,.176,.084,0xd2cec4,16);cyl(X,.421,Z,.209,.248,.131,0xe6dfd3,16)
    if(i===steps)continue
    lintel18(X,Z,...pos(b,r),3.554,.298,.261,0xe6e0d6)
+   lintel18(X,Z,...pos(b,r),3.692,.063,.361,0xf0eee4)
+   lintel18(X,Z,...pos(b,r),3.44,.047,.327,0xbab5ae)
    lintel18(X,Z,...pos(b,r),3.391,.052,.277,0x91867b)
   }
   if(i===steps)continue
@@ -5388,24 +5363,7 @@ function gym18(){
  flush()
 }
 function east18(){
- const X=102,Z=-33.6
- // Small service building in the gap between the dormitory and the court.
- box(X,1.634,Z,8.85,3.268,4.08,0xdcdacf);wall(X,Z,8.85,4.08)
- box(X,.275,Z,8.99,.55,4.17,0x818380)
- box(X,3.387,Z,9.37,.229,4.56,0x4e5658)
- for(let i=-15;i<=15;i++)box(X+.3*i,3.514,Z,.046,.066,4.54,0x687074)
- for(let j=-1;j<=1;j++){
-  let z=Z+j*1.185
-  box(97.525,1.346,z,.13,2.53,1.129,0x3f474b)
-  for(let i=0;i<16;i++)box(97.443,.145+i*.151,z,.059,.136,1.053,0x788686)
-  box(97.39,1.079,z,.063,.078,.432,0xc8cbba)
- }
- box(97.43,2.96,Z,.27,.517,4.05,0x2c5047)
- sign(97.277,2.957,Z,2.37,.442,'垃圾站','#f0ebdc',null,-pi/2)
- for(let k=0;k<4;k++){
-  box(99+k*1.93,2.42,-31.533,1.68,.871,.117,0x435051)
-  for(let i=0;i<5;i++)box(99+k*1.93,2.121+i*.142,-31.46,1.63,.049,.11,0x91a3a2,0,.38)
- }
+ station21()
  // One tiled surface for the circular border, the red fan and the light brick surround.
  const bricks=genTex4(mobile?1024:2048,(a,n)=>{
   const r=seeded4(61801)
@@ -5443,23 +5401,7 @@ function east18(){
   wall(x,z,1.58,1.58,.403)
  }
  seat18(128.68,-26.63,1.57,'广场长椅');seat18(128.67,-20.68,1.57,'广场长椅')
- for(let k=0;k<4;k++){
-  const x=116+k*4,z=-8.1,c=[0x2d605d,0x456473,0x586868,0x31645f][k]
-  wall(x,z,3.25,1.93)
-  box(x,.999,z,3.17,1.58,1.82,c)
-  box(x,.309,z,3.22,.155,1.869,0x303f42)
-  for(let s of wings5){
-   box(x+.795*s,1.915,z,1.56,.13,1.921,0x526364,0,-.052)
-   box(x+.795*s,1.997,z-.79,.52,.063,.102,0x222827)
-   box(x+1.611*s,1.18,z,.144,.18,.861,0x253539)
-   for(let d of wings5){
-    box(x+1.33*s,.174,z+.738*d,.197,.272,.255,0x2c2b28)
-    box(x+1.317*s,1.56,z+.92*d,.362,.132,.034,0xeab554)
-   }
-  }
-  for(let j=-5;j<=5;j++)box(x+.253*j,1.029,z-.923,.057,1.13,.048,0x6f8780)
-  box(x,1.814,z,3.367,.116,2.017,0x243738)
- }
+ bins21()
  flush()
 }
 
@@ -8660,7 +8602,8 @@ function tex5(key,w,h,fn,alpha=false){
   let page=document.createElement('canvas')
  const dynamic=/^(?:hundred|penCard20|键盘备忘20|desktop20)/.test(key)
  const small=/^(?:班级课程表20|tx|classPoster20|classPrint20|classStrip20|tile|smart|洁净瓷砖|dados19|云灰大理石|porcelain|七层)/.test(key)
- const factor=dynamic?1:Math.max(w,h)>=512?(small||FCStart20.safe?.25:.5):Math.max(w,h)>=256?.5:1
+ const fine21=!FCStart20.safe&&/^(?:tx|placard-|桃花21|stone21-|stairPanel21|noSmoking21|smart|班级课程表20|classPoster20)/.test(key)
+ const factor=dynamic?1:fine21?Math.min(1,512/Math.max(w,h),/^tx|^smart/.test(key)?.5:1):Math.max(w,h)>=512?(small||FCStart20.safe?.25:.5):Math.max(w,h)>=256?.5:1
  page.width=Math.max(1,Math.round(w*factor));page.height=Math.max(1,Math.round(h*factor))
  const ctx=page.getContext('2d');if(!ctx)throw Error('绘图内存不足')
  ctx.scale(page.width/w,page.height/h);fn(ctx,w,h)
@@ -8688,6 +8631,7 @@ function grain5(g,w,h,r,amp=18){w=g.canvas.width;h=g.canvas.height;
  for(let i=0;i<d.length;i+=4){let s=(r()-.5)*amp;for(let j=0;j<3;j++)d[i+j]+=s}g.putImageData(im,0,0)
 }
 function paving5(o,x,y,z,w,d,type='hall'){
+ if(type==='foyer')return granite21(o,x,y,z,w,d)
  let key='tile'+type+Math.round(10*w)+'_'+Math.round(10*d),W=w>20?2048:w<4?256:1024,H=d>17?2048:d<4?256:1024
  if(type==='hall'){W=2048;H=256}
  const m=(type!=='asphalt'&&type!=='path')?daylight5:tex5(key,W,H,(a,W,H)=>{
@@ -9557,7 +9501,8 @@ function flight5(b,x,sw,start,depth){
  for(let j=0;j<b.n-1;j++){
   const parent=group5(b.root,x,j*H,-start)
   sections5.push({b,o:parent,f:j+1,stair:true})
-  let basic=prefab5('flight'+sw+H+depth,g=>{
+  let basic=prefab5('flight'+b.kind+sw+H+depth,g=>{
+   if(b.kind==='school')return landing21(g,sw,H,depth,d,nt)
    for(let s of wings5){
     box(s*(half-.051),H*.5,-depth/2,.102,H,depth,0xe9e8df)
     for(let k=0;k<nt;k++){
@@ -9607,8 +9552,8 @@ function flight5(b,x,sw,start,depth){
    })
   }
   if(b===Z5&&j===0&&x===0){
-    const sign19=group5(parent);sign19.scale.x=.49
-    batch5(sign19,()=>countdown5(sign19,-depth+.265))
+    const sign19=group5(parent,0,.746,0);sign19.scale.set(.55,.758,1)
+    batch5(sign19,()=>countdown5(sign19,-depth+.692))
   }
  }
  if(b!==A5){
@@ -9930,7 +9875,7 @@ function installBath20(b,o,f,k){
  const frame=m.frame13=group5(o,x,0,b.cH)
  frame.name=m.label+' · '+f+' 楼'
  frame.add(prefab5('洗手间'+b.id+s,g=>bathShell20(g,m)))
- m.mirror=face5(frame,W-.181,1.651,1.66,2.097,1.043,tex5('银镜20',128,64,(a,w,h)=>{
+ m.mirror=face5(frame,W-.205,1.651,1.66,2.097,1.043,tex5('银镜20',128,64,(a,w,h)=>{
   const g=a.createLinearGradient(0,0,w,h);g.addColorStop(0,'#9caeb3');g.addColorStop(.46,'#dbe6e4');g.addColorStop(.61,'#e0efeb');g.addColorStop(1,'#aab8bc')
   a.fillStyle=g;a.fillRect(0,0,w,h)
  }),-pi/2)
@@ -9982,10 +9927,10 @@ function reflection20(){
  if(!window.life14||!inside5?.bath20||fly5)return
  const m=here13()
  if(!m||m.kind!=='bath')return
- const e=cam.position,x=m.b.x+m.x+m.w/2-.181,z=m.b.z+m.b.cH+1.66,y=m.b.base+(m.f-1)*m.b.H+1.651,D=x-e.x
+ const e=cam.position,x=m.b.x+m.x+m.w/2-.205,z=m.b.z+m.b.cH+1.66,y=m.b.base+(m.f-1)*m.b.H+1.651,D=x-e.x
  if(D<.18||e.z>z+1.346||e.z<z-1.807||cam.getWorldDirection(vec()).x<-.45)return
  if(!mirror20){
-  const rt=new T.WebGLRenderTarget(mobile?384:768,mobile?192:384,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,depthBuffer:true,stencilBuffer:false})
+  const rt=new T.WebGLRenderTarget(mobile?512:768,mobile?256:384,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,depthBuffer:true,stencilBuffer:false})
   rt.texture.generateMipmaps=false;rt.texture.repeat.x=-1;rt.texture.offset.x=1
   const mat=new T.MeshBasicMaterial({map:rt.texture,color:0xe2eeed,side:T.DoubleSide})
   mirror20={rt,mat,eye:new T.PerspectiveCamera(),last:null,t:-5}
@@ -9997,21 +9942,11 @@ function reflection20(){
  M.last=m
  const c=M.eye
  c.position.set(x+D,e.y,e.z);c.rotation.set(0,pi*.5,0)
- c.near=D+.016;c.far=D+7
+ c.near=D+.045;c.far=D+9
  const u=e.z-z,v=y-e.y,f=c.near/D
  c.projectionMatrix.makePerspective((u-1.0485)*f,(u+1.0485)*f,(v+.5215)*f,(v-.5215)*f,c.near,c.far)
  c.updateMatrixWorld(true)
- const a=window.life14?.avatar20?.(),torso=a?.rig16.body,coat=torso?.visible,head=a?.rig16.head,vis=head?.visible,was=a?.visible,ext=campus.visible
- m.mirror.visible=false
- try{
-  if(head){torso.visible=true;head.visible=true;a.visible=true}
-  campus.visible=false
-  renderer.render(scene,c,M.rt,true)
- }finally{
-  renderer.setRenderTarget(null);campus.visible=ext
-  if(head){torso.visible=coat;head.visible=vis;a.visible=was}
-  m.mirror.visible=true;m.mirror.material=M.mat
- }
+ mirrorPass21(m,M,c)
 }
 
 // A small point-and-shoot on the seventh-floor sill. Keep the corridor clear.
@@ -10056,7 +9991,7 @@ function floor5(b,f){
  b.levels.push(o)
  batch5(o,()=>{
   box(0,-.055,0,w,.111,2*C,0xc6c6bf)
-  paving5(o,0,.012,0,w,2*C)
+  if(school)granite21(o,0,.012,0,w,2*C);else paving5(o,0,.012,0,w,2*C)
   box(0,H-.045,0,w,.09,2*C,0xeae9e4)
   for(let s of wings5){
    for(let t of wings5)box((w/2-.11)*s,1.749,t*(C-.12),.191,1.969,.24,pottery5)
@@ -10785,6 +10720,7 @@ function through20(o,frustum){
 }
 
 function frame6(){
+ frame21()
  window.life14?.waterPass20()
  window.life14?.prepareRoom20()
  reflection20()
@@ -11783,8 +11719,8 @@ function seats13(m){
 }
 function field20(m){
  return m.light20??={
-  lit13:{value:Number(m.effects13.lamp)},shade13:{value:Number(m.effects13.drape)},
-  rail20:{value:new T.Vector4(+m.effects13.vent,(m.b===Q5?.58:.4715),((m.x+43)*.353+m.f*.759)%6.28,m.kind==='class'?1:0)}
+  lit13:{value:Number(m.effects13.lamp)},shade13:{value:Number(m.effects13.drape??0)},
+  rail20:{value:new T.Vector4(Number(m.effects13.vent??0),(m.b===Q5?.58:.4715),((m.x+43)*.353+m.f*.759)%6.28,m.kind==='class'?1:0)}
  }
 }
 function actualShade20(m){
@@ -12168,7 +12104,7 @@ function quality13(v){autoScale15=1;
   if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null}
   sun.shadow.bias=-.000147*4096/s;renderer.shadowMap.needsUpdate=true
  }
- let w=[192,320,448,512][v]
+ let w=FCStart20.safe?192:[288,384,448,512][v]
  lake4.rt.setSize(w,w);lake4.dirty=true
 }
 function configure13(){
@@ -12195,6 +12131,7 @@ function fcLotus20(){
  }).catch(()=>{fcRetryLotus20=performance.now()+15000;fcFetching20=false})
 }
 async function loadCampus20(){
+ if(typeof V21==="undefined")await FCStart20.script("shared21.js")
  const step=FCStart20.step
  await step('天空和操场',22)
  loadBakes6()
