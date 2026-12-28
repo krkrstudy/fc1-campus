@@ -110,7 +110,7 @@ pin5('全校 · 南侧上空',12,147,6,-23,141,.28,true)
 pin5('足球 · 中圈',0,9.4,0,-8,.088,1)
 pinLocal5('篮球 · 南场罚球线',A5,2,6.5,9.549,11.05,9.549,2.74)
 pinLocal5('百日誓师 · 舞台前',A5,2,0,-11.43,0,-21.3,4.08)
-pin5('荷塘长椅',-33.33,-48.32,-33.46,-46.97,.028,.56)
+pin5('荷塘长椅',-33.33,-49.69,-33.40,-48.52,.028,.56)
 const arts14=classes5.find(m=>m.grade===3&&m.num===16)
 pinLocal5('三年十六班 · 文科',arts14.b,arts14.f,arts14.x+arts14.face*(arts14.w*.5-.285),arts14.face*(arts14.b.cH+arts14.d*.5),arts14.x-arts14.face*2,arts14.face*(arts14.b.cH+arts14.d*.5))
 pinLocal5('致远楼 · 挑空大厅',Z5,1,.08,7.361,0,1.69,3.886)
@@ -156,13 +156,29 @@ pinLocal5('一年一班 · 卫生角',Q5,1,-6.498,2.017,-4.074,2.068,1.052)
 pin5('启凤楼前 · 雪人',-.38,-67.46,-.461,-71.051,.028,.371)
 pin5('启凤楼前 · 初雪合影',-1.892,-72.872,-1.92,-79,.028,2.321)
 pinLocal5('启凤楼 · 七楼以西',Q5,7,-41.976,.009,-43.211,.717,1.319)
-pin5('乒乓球区 · 桃花',66.39,-45.51,71.3,-49.48,.028,3.44)
+pin5('乒乓球区 · 桃花',67.61,-43.08,70.95,-45.33,.028,3.44)
 pin5('荷塘 · 立叶与花苞',-32.43,-66.46,-31.987,-58.049,.028,1.457)
 pin5('魁星楼 · 六角花窗',86.71,-26.93,89,-28.38,.028,1.394)
 pin5('垃圾站 · 投放口',102.31,-33.6,105.1,-33.6,.056,1.234)
-pinLocal5('启凤楼 · 中央楼梯',Q5,1,-.824,1.394,-.719,-5.93,2.236)
-pinLocal5('致远楼 · 中央楼梯',Z5,1,-.755,1.258,-.575,-5.22,2.192)
+pinLocal5('启凤楼 · 中央楼梯',Q5,1,0,1.394,0,-5.93,2.236)
+pinLocal5('致远楼 · 中央楼梯',Z5,1,0,1.258,0,-5.22,2.192)
 pinLocal5('启凤楼 · 镜前',Q5,1,-Q5.w/2+Q5.sw-1.275,Q5.cH+1.663,-Q5.w/2+Q5.sw-.2,Q5.cH+1.663,1.607)
+pin5('乒乓球 · 对练',74,-50.132,74,-52.1,.028,.975)
+pin5('乒乓球区 · 飞盘架',75.58,-49.21,76.73,-49.73,.028,.83)
+pinLocal5('体育馆 · 排球网架',A5,2,1.54,-9.31,.12,-9.99,1.24)
+pin5('魁星楼 · 晒被子',80.88,-24.65,82.2,-24.65,.028)
+pin5('小卖部 · 亲情电话',13.56,-122,12.16,-122,.028)
+pin5('教师食堂 · 亲情电话',91.69,-65.6,90.29,-65.6,.028)
+pin5('门卫房 · 蓝色车棚',-14.3,56.27,-14.3,60.48,.028)
+pin5('棂星门 · 小拱桥',13.71,-47.78,13.71,-53,.028)
+pin5('升旗台',21.91,-19.62,21.91,-24,.088,3.94)
+pinLocal5('学生食堂 · 汽水窗口',A5,1,-5.95,20.27,-5.95,22.31)
+pinLocal5('启凤楼 · 二楼玻璃连廊',Q5,2,41.12,0,46,0,.911)
+pinLocal5('启凤楼 · 一楼东门',Q5,1,41.23,0,44,0)
+pinLocal5('启凤楼 · 一楼西门',Q5,1,-41.23,0,-44,0)
+pin5('体育馆 · 前厅',-81,-44.72,-79,-47,.091)
+pinLocal5('静姝阁 · 一楼宿管室',F15,1,.08,4.82,-1.62,3.64,1.37)
+pin5('魁星楼 · 后花园',105.24,-29.28,109.02,-23.5,.028,1.33)
 const routes5=[],plan5=$('plan')
 function draw5(){
  const g=plan5.getContext('2d'),X=x=>448+x*3.45,Y=z=>482+z*3.45
@@ -212,7 +228,7 @@ function draw5(){
  rect(45.55,-61.7,5.35,8.56,'#96afa4');link(84,45.55,-61.7)
  rect(102,-33.6,11,5,'#886853');label('垃圾站',101,-33.6,'#fff',12);link(80,102,-33.6)
  rect(121.5,-19.78,21.8,30.1,'#dec1a7');dot(122,-21,24,'#c88e79');label('广场',122,-21,'#402b27',16);link(81,122,-21)
- for(let z of V21.bins)rect(V21.bx,z,2.04,3.25,'#f8f7f5')
+ for(let z of V21.bins)rect(V21.bx,z,3.25,2.04,'#f8f7f5')
  link(82,V21.bx,7)
  rect(0,-53,19,6,'#823f31');label('棂星门',0,-47,'#833d26',20);link(20,0,-53)
  for(let [i,x,z] of [[18,21,-68],[21,103,-23.5],[23,tableCourt43.x,tableCourt43.z],[28,0,69]]){
@@ -316,7 +332,7 @@ function camera5(dt){
  window.life14?.frame15(dt);
  if((blur5-=dt)<=0){
   const b=inside5
-  let main=fly5?'校园鸟瞰':'凤城一中',sub=fly5?'自由飞行  /  F 返回':'窗边的时光　 /　V21'
+  let main=fly5?'校园鸟瞰':'凤城一中',sub=fly5?'自由飞行  /  F 返回':'窗边的时光　 /　V21.1'
   if(b&&!fly5){
    const f=clamp(Math.round((feet4.floor-b.base)/b.H)+1,1,b.n),[x,z]=b.local(p.x,p.z)
    const m=bathAt20(b,f-1,x,z)||b.rooms[f-1]?.find(m=>inRoom19(m,x,z))
@@ -324,7 +340,7 @@ function camera5(dt){
    sub=b.kind==='dorm'&&Math.abs(z)>b.d/2?'阳台':b===A5?f===1?'学生食堂':'大礼堂  /  篮球场':b===T5?'教师餐厅':b===K20?'左侧食品与饮料　/　右侧教材与文具':m?(m.kind==='bed'?m.label+' 宿舍':m.label)+(m.sub?'  ·  '+m.sub:''):b===Q5&&f<6?x<-b.mid?'高一学年':x>b.mid?'高二学年':'中央大厅':b===Z5?'高三学年':f===7?'图书馆':f===6?'会议室与办公室':'宿舍走廊'
   }else if(!fly5){
    let t=stops5.filter(t=>!t.fly&&t.base<.01).sort((a,b)=>Math.hypot(p.x-a.x,p.z-a.z)-Math.hypot(p.x-b.x,p.z-b.z))[0]
-   if(Math.hypot(t.x-p.x,t.z-p.z)<10){sub=main+'　 /　V21';main=t.name}
+   if(Math.hypot(t.x-p.x,t.z-p.z)<10){sub=main+'　 /　V21.1';main=t.name}
   }
   $('loc').textContent=main;$('sub').textContent=sub;$('flight').textContent=fly5?'回到地面':'自由飞行'
   $('hint').textContent=window.life14?.sportHint20?.()||(fly5?'WASD 飞行　·　空格升高　·　C 降低　·　F 返回':inside5?(inside5===F15?'高一寝室　·　E 寝室活动　·　M 地图':inside5.kind==='dorm'?'WASD 行走　·　靠近玻璃门自动开启　·　M 地图':'Q 对准操作　·　E 房间菜单　·　楼梯左上右下　·　M 地图'):'WASD 行走　·　拖动转向　·　Shift 快走　·　空格跳跃')
@@ -390,6 +406,15 @@ try{
  const raw=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('fc1.life.v19')||localStorage.getItem('fc1.life.v18')||localStorage.getItem('fc1.life.v17')||localStorage.getItem('fc1.life.v16')||localStorage.getItem('fc1.life.v15')||localStorage.getItem('fc1.life.v14'))
  if(raw&&raw.version===14)S={...S,...raw}
 }catch{saved=false}
+// Static dormitory references before 静姝阁 keep their old indices.
+if(S.dormLayout212!==true){
+ const start=dorms5.findIndex(m=>m.b===F15),i=S.profile16?.dorm
+ if(Number.isInteger(i)&&i>=start){
+  const n=i-start
+  S.profile16.dorm=start+clamp(Math.floor(n/20)-1,0,2)*20+n%20
+ }
+ S.dormLayout212=true
+}
 const names=['语文','数学','英语','物理','化学','生物','政治','历史','地理']
 const clockText=()=>String(Math.floor(S.minutes/60)).padStart(2,'0')+':'+String(Math.floor(S.minutes%60)).padStart(2,'0')
 const stamp=()=> '第 '+S.days+' 天　'+clockText()
@@ -399,7 +424,7 @@ const notify=(s,t=2350)=>{
  clearTimeout(toastTimer);toastTimer=setTimeout(()=>by('status').hidden=true,t)
 }
 function store(progress=''){
- try{localStorage.setItem(KEY,JSON.stringify(S));saved=true;if(progress)notify(progress)}
+ try{localStorage.setItem(KEY,JSON.stringify({...S,duty20:S.duty20?{...S.duty20,gear:-1,home:null,wet:false}:undefined}));saved=true;if(progress)notify(progress)}
  catch{saved=false;notify('浏览器存储不可用或已满，本次修改仅在当前页面有效。',4900)}
 }
 const eventBus=new EventTarget()
@@ -483,7 +508,7 @@ function seated(m,d){
 function world(m,x,z){return m.b.world(m.x+x*m.face,(threshold19(m)+z)*m.face)}
 const level=m=>m.b.base+(m.f-1)*m.b.H
 const deskKey=(m,d)=>m.id13+'.desk.'+(d.i+1)
-const deskName=d=>(d.row+1)+' 排 '+(d.col+1)+' 座'
+const deskName=d=>d.special?'讲桌旁 · '+(d.side<0?'哼将':'哈将'):(d.row+1)+' 排 '+(d.col+1)+' 座'
 function location14(){
  const b=inside5,f=b?Math.round((feet4.floor-b.base)/b.H)+1:0
  return {b,f,m:seat?.m||here13()}
@@ -952,9 +977,126 @@ function generate(m,subject,custom=false){
   return {...q,options:order.map(i=>q.options[i]),answer:order.indexOf(q.answer)}
  })
 }
+// 全国Ⅱ卷数学。保留原始数学条件，重排题干和选项，填空转为四选一。
+// https://kmath.cn/math/papername.aspx?paperid=2557
+// https://www.cnblogs.com/wanghai0666/p/20610727
+function exam211(){
+ return [
+  ['计算复数 (1−3i)²。',['−8+6i','−8−6i','8+6i','8−6i'],1,'展开后为 1−6i+9i²，代入 i²=−1。'],
+  ['在 0、1、3、6、9 中，哪些数满足 √x=x？',['0 和 1','3 和 6','0、1 和 9','0、3 和 9'],0,'x≥0。平方后 x(x−1)=0，两个根均满足原式。'],
+  ['向量 a、b 的和长为 1，差长为 √3。求 a·b。',['1/2','1/3','−1/3','−1/2'],3,'两式平方再相减，4a·b=1−3。'],
+  ['双曲线 x²/a²−y²/b²=1（a,b>0）经过 (1,0) 和 (√7/2,3)，求其渐近线。',['y=±3√2x','y=±2√3x','y=±(√3/6)x','y=±(√2/6)x'],1,'代入两点得 a²=1、b²=12，所以渐近线斜率为 ±2√3。'],
+  ['棱台高 √3。两个底面都是有 60° 角的菱形，边长分别为 2、3。体积是多少？',['19/12','19/6','19/4','19/2'],3,'底面积为边长平方乘 sin 60°。体积为 √3/3 × (4+6+9) × √3/2。'],
+  ['八人平分到 A、B 两组。甲和乙要搭档，丙和丁要分开，有几种安排？',['10','12','16','24'],2,'甲乙选组有 2 种。丙丁选一人加入，另从剩下四人选一人，得 2×2×4=16。'],
+  ['α 在第二象限，3 sin(2α) cos α=8 sin α cos(2α)。求 (1+sin α)/(2−cos α)。',['3/4','3/5','1/2','5/12'],2,'消去 sin α，得 cos²α=4/5。取 cos α=−2/√5，sin α=1/√5。'],
+  ['偶函数 f 满足 f(x)+f(x−2)=0，在 [3/2,3] 上 f(x)=x²+ax+b。求 (a,b)。',['(−2,−3)','(−2,3)','(−4,−3)','(−4,3)'],3,'由对称性 f(2+t)=f(2−t)，所以 a=−4。又 f(1)=−f(−1)=0，故 f(3)=0，得 b=3。'],
+  ['填空改选 · 等差数列的首项是 −1，第四项是 5，前六项之和为多少？',['18','21','24','30'],2,'公差 (5+1)/3=2，第六项为 9，首尾配对得到 (−1+9)×3=24。'],
+  ['填空改选 · 使 2^x + 2^(2−x)−m 有两个不同零点的 m 满足什么条件？',['m>4','m≥4','0<m<4','m>2'],0,'令 t=2^x>0，t+4/t 在 t=2 处取得最小值 4，两侧分别严格递减、递增。']
+ ].map(([q,options,answer,why])=>({q,subject:'数学',options,answer,why}))
+}
+function admission211(first){
+ const root=$('arrival211'),open=$('open211'),paper=$('paper211'),enter=$('enter211')
+ if(location.hash.startsWith('#view=')){campus211.letter=false;return}
+ const quick=matchMedia('(prefers-reduced-motion: reduce)').matches
+ root.hidden=false
+ const rest=Array.from(document.body.children).filter(x=>x!==root&&x.id!=='load'&&!x.inert&&x.tagName!=='SCRIPT')
+ rest.forEach(x=>x.inert=true)
+ open.focus()
+ open.onclick=()=>{
+  open.disabled=true;open.classList.add('opening')
+  setTimeout(()=>{open.hidden=true;paper.hidden=false;paper.focus()},quick?0:540)
+ }
+ enter.onclick=()=>{
+  enter.disabled=true;root.classList.add('leaving')
+  setTimeout(()=>{
+   root.hidden=true;campus211.letter=false;releaseInput()
+   rest.forEach(x=>x.inert=false)
+   if(first)editor16(true)
+  },quick?0:690)
+ }
+}
+
+let phone211=null
+function call211(d){
+ if(!d||dist(d.x,d.z)>2.72||seat||sports.kind||withTray20()||withBasket20())return notify('请空手走近电话机')
+ if(duty20().gear!==-1)return notify('请先把值日工具放回去')
+ panel('写给家人的话',d.place+'东侧　/　亲情电话')
+ veil.classList.add('call211')
+ const box=node('textarea',null,body,'note')
+ box.maxLength=350;box.placeholder='喂，妈，是我。今天学校里……'
+ box.setAttribute('aria-label','写给家人的话')
+ p14('只在本次模拟通话中显示，挂断后清除。')
+ const r=row(),say=main('对着听筒说',()=>{
+  if(!box.value.trim()){box.focus();return}
+  box.blur();box.readOnly=true
+  say.disabled=true;say.children[0].textContent='通话中…'
+  phone211.talk=clock+clamp(box.value.length*.28,2.4,22)
+  by('title').textContent='家里接起了电话'
+ },'',r)
+ button('挂断',close,'','',r)
+ const grip=d.cradle.clone();grip.name='听筒 · 手持'
+ scene.add(grip);d.cradle.visible=false
+ phone211={d,grip,start:clock,talk:0}
+ p.set(d.x+.937,.028,d.z-.218);feet4.floor=p.y
+ A16.last.copy(p);strideX19=strideZ19=0
+ A16.yaw=yaw5=-pi*.5;pitch5=-.11;play16('打电话',0)
+ modalClose=()=>{hang211();close()}
+}
+function hang211(){
+ if(!phone211)return
+ const {d,grip}=phone211
+ scene.remove(grip);d.cradle.visible=true
+ cord211(d,vec(d.x+.22,1.36,d.z+.154))
+ phone211=null;A16.action='';modalClose=null;veil.classList.remove('call211')
+}
+function receiver211(g){
+ const {d,start,grip,talk}=phone211,r=g.rig16,t=clock-start
+ const u=ease16(t/.31),k=ease16((t-.24)/.68)
+ r.head.rotation.z-=.114*k
+ r.head.rotation.y-=.11*k
+ if(talk>clock)r.head.rotation.x+=.042*sin(6*t)
+ g.updateMatrixWorld(true)
+ const home=vec(d.x+.261,1.456,d.z+.154)
+ const ear=r.head.localToWorld(vec(.167,.066,-.051))
+ const hand=home.clone().lerp(ear,k);hand.y+=.071*sin(pi*k)
+ grip.position.copy(hand);grip.quaternion.copy(g.quaternion)
+ grip.rotateX(.398*k);grip.rotateZ(-.094*k)
+ const target=g.worldToLocal(hand.clone())
+ reach20(g,1,target,u)
+ cord211(d,grip.localToWorld(vec(-.027,-.116,0)))
+}
+function drinks211(){
+ panel('汽水窗口','学生食堂　/　校园卡 ¥ '+S.cash)
+ for(let [name,cost,gain] of [['橘子味汽水',3,9],['苹果味汽水',3,9],['花生露',4,13]]){
+  button(name,()=>{
+   if(S.cash<cost)return notify('校园卡余额不足')
+   S.cash-=cost;S.energy=Math.min(100,S.energy+gain)
+   close();play16('喝水',2.16);store(name+'　·　体力 '+S.energy+'　·　余额 ¥ '+S.cash)
+  },'¥ '+cost+'　·　体力 +'+gain)
+ }
+}
+function dry211(){
+ if(!A16.style.boarding)return notify('仅住宿生可用，可在学生证中设置住宿方式')
+ panel('魁星楼西侧 · 晒被子',dorms5[A16.style.dorm].label+'寝室　/　'+stamp())
+ const out=S.airing211===true
+ main(out?'收被子':'晒被子',()=>{
+  S.airing211=!out;campus211.quilt.visible=!out
+  close();play16('伸懒腰',1.65);store(out?'把被子收回了寝室':'被子挂好了，记得回来收。')
+ })
+}
+function nearby211(){
+ if(seat||fly5)return
+ const d=campus211.phones.find(d=>p.x>d.x&&dist(d.x,d.z)<2.564)
+ if(d)return [d.place+' · 打电话',()=>call211(d)]
+ if(Math.abs(p.x-82.2)<2.14&&Math.abs(p.z+23.5)<7.13)return [S.airing211?'收被子':'晒被子',dry211]
+ if(feet4.floor<1&&dist(-84.95,-48.55)<2.64&&p.z< -48.65)return ['汽水窗口',drinks211]
+}
+
+
 function examPanel(m,d){
  const back=()=>examPanel(m,d)
  panel('模拟考试',m.label+'　/　'+(m.sub==='历政地'?'文科':'理科')+'　/　'+deskName(d))
+ main('2026 辽宁高考 · 数学',()=>issue(m,d,'全国Ⅱ卷'),'真题选练 · 10 题，含解析')
  if(S.pending?.desk===deskKey(m,d))main('继续答卷',resumePaper,S.pending.picks.filter(i=>i>=0).length+' / '+S.pending.qs.length)
  else if(S.pending)p14('有未交的试卷。可在书包中返回原座位，或另开一卷。')
  if(S.issued[m.id13]?.qs&&S.pending?.desk!==deskKey(m,d))main('答这张试卷',()=>readPaper(m,d),S.issued[m.id13].title)
@@ -971,9 +1113,9 @@ function issue(m,d,s,only=false,agreed=false){
   panel('另开一份试卷？','上一份未交的答卷将被替换')
   main('确认重新开考',()=>issue(m,d,s,only,true));button('返回',()=>examPanel(m,d));return
  }
- const qs=generate(m,s,only)
+ const qs=s==="全国Ⅱ卷"?exam211():generate(m,s,only)
  if(!qs.length)return notify('本班暂无匹配题目')
- const test=S.issued[m.id13]={qs,title:m.label+' · '+(s||'综合卷')}
+ const test=S.issued[m.id13]={qs,title:s==='全国Ⅱ卷'?'2026 辽宁高考 · 数学Ⅱ · 选练':m.label+' · '+(s||'综合卷')}
  printPaper(m,test);S.pending=null;readPaper(m,d,true)
 }
 function answerPanel(){
@@ -1098,6 +1240,362 @@ const BASKET=A5.base+A5.H
 const goals=[-1,1].flatMap(s=>[-1,1].map(k=>vec(A5.x+s*12.29*.899,BASKET-.054+3.08*.91,A5.z+(k<0?-3.2:9)*1.061)))
 const soccerFloor=.092
 const sports={kind:'',held:false,charge:null,power:0,air:0,vel:vec(),hit:false,next:0}
+// Co-ordinates on the playing surface: x across, z toward the near player.
+let rally212=null
+const kit212={},titles212={ping:'乒乓球',volley:'排球',badminton:'羽毛球',disc:'飞盘'}
+function orb212(...args){add(cache.orb212??=new T.SphereBufferGeometry(1,22,16),...args)}
+function prepareGames212(){
+ const gear=group5(campus,76.74,.032,-49.81)
+ gear.name='飞盘架'
+ batch5(gear,()=>{
+  for(let x of [-.565,.565]){
+   box(x,.466,0,.053,.94,.055,0x344e54)
+   box(x,.061,0,.063,.067,.531,0x344e54)
+  }
+  for(let y of [.373,.733])box(0,y,0,1.246,.055,.436,0x9d6845)
+  for(let [i,color] of [0xf2b339,0x07948f,0xf9e8ce].entries()){
+   for(let j=0;j<4;j++)cyl(.36*(i-1),.792+j*.039,0,.154,.16,.038,color,28)
+   cyl(.36*(i-1),.932,0,.078,.079,.013,0xedf1e4,26)
+  }
+  for(let x of [-.32,.32]){
+   orb212(x,.526,.014,.103,.106,.104,0xe8dec8)
+   box(x,.527,.012,.23,.013,.017,0x17534b)
+  }
+  text5(gear,'飞 盘    ·    自 取',0,.645,.234,1.116,.159,'#fff6d7','#185450')
+ },true)
+ wall(76.74,-49.81,1.184,.492)
+ const rack=group5(A5.root,0,A5.H,-9.682)
+ rack.name='共用球场 · 收网车'
+ A5.barriers.push([-.946,-10.23,.946,-9.111,1])
+ batch5(rack,()=>{
+  box(0,.22,0,1.321,.156,.476,0x2d4b51)
+  for(const side of wings5){
+   box(.619*side,.793,0,.054,1.052,.056,0x748687)
+   cyl(.486*side,.124,0,.109,.108,.066,0x272a30,15,0,pi/2)
+   rod5(-.61,.633+side*.154,0,.61,.633+side*.154,0,.116,side<0?0x1e4755:0xc87232,14)
+  }
+  for(const s of [0,pi])text5(rack,'羽毛球   /   排 球',0,1.126,.066*cos(s),1.23,.268,'#fff2d6','#26586a',s)
+ })
+ // Building transforms were frozen at startup, so update late additions explicitly.
+ sync13(rack)
+ for(const [kind,h] of [['volley',2.32],['badminton',1.55]]){
+  const net=kit212[kind+'Net']=group5(A5.root,0,A5.H,-13.591)
+  net.visible=false;net.name=titles212[kind]+'网'
+  const depth=kind==='volley'?.938:.737,c=kind==='volley'?0xd16c39:0x1f7b69
+  batch5(net,()=>{
+   for(const s of wings5){
+    cyl(0,.092,3.245*s,.139,.158,.184,0x4f5857,16)
+    cyl(0,h*.5,3.245*s,.032,.048,h+.09,c,12)
+    box(0,h-depth*.5,3.17*s,.064,depth,.044,c)
+   }
+   for(let i=0;i<12;i++)box(0,h-depth*i/11,0,.012,.016,6.36,0x424a49)
+   for(let i=-35;i<=35;i++)box(0,h-depth*.5,i*.09,.007,depth,.009,0x354447)
+   box(0,h,0,.025,.063,6.47,0xfffaed)
+   box(0,h-depth,0,.019,.036,6.44,c)
+  })
+  net.traverse(o=>{if(o.isMesh)o.material=kit212.cord??=new T.MeshBasicMaterial({vertexColors:T.VertexColors})})
+  sync13(net)
+ }
+}
+function setNet212(k){
+ campus211.netMode=k
+ for(const name of ['volley','badminton'])kit212[name+'Net'].visible=name===k
+}
+function netPanel212(){
+ const mode=campus211.netMode
+ panel('体育馆 · 共用球场',mode?titles212[mode]+'网已展开':'二楼　/　绿场')
+ for(const k of ['volley','badminton']){
+  const t=titles212[k]
+  if(mode===k)main('打'+t,()=>startGame212(k),'和同学对练 · 先得 5 分')
+  else button('展开'+t+'网',()=>{
+   if(Math.abs(p.x+79)<.29&&Math.abs(p.z+83.591)<3.6)return notify('请先让开球网中线')
+   setNet212(k);netPanel212()
+  },(mode?'自动收起'+titles212[mode]+'网　·　':'')+(k==='volley'?'网高 2.32 米':'网高 1.55 米'))
+ }
+ if(mode)button('收起球网',()=>{setNet212(null);close();notify('场地已收好')})
+ p14('A / D 或摇杆左右移动，来球进入击球区时按 J 或点击球。')
+}
+function discPanel212(){
+ panel('飞盘练习','乒乓球区　/　五次投掷')
+ p14('对准远处的圆环，左右移动调整方向。按住 J 或投掷按钮蓄力，在绿区松开。')
+ main('拿一只飞盘',()=>startGame212('disc'),'最佳成绩　'+(S.bestDisc212||0)+' / 5')
+}
+function tablePanel212(x,z){
+ panel('乒乓球','第 '+(tableCourt43.rows.indexOf(z)*5+tableCourt43.cols.indexOf(x)+1)+' 台　/　五分制')
+ p14('按 J 发球。用 A / D 或摇杆跟球移动，球在己方台面弹起后，按 J 或点挥拍回击。')
+ main('拿起球拍',()=>startGame212('ping',x,z),'先得 5 分获胜')
+}
+function nearGame212(){
+ if(dist(76.74,-49.81)<2.049)return ['飞盘架 · 练习投掷',discPanel212]
+ if(feet4.floor>BASKET-.17&&Math.abs(p.x+79)<7.46&&Math.abs(p.z+83.591)<5.374)
+  return ['共用球场 · 羽毛球 / 排球',netPanel212]
+ if(p.z< -48.57&&p.z> -59.95&&p.x>60&&p.x<88){
+  const nearest=a=>a.reduce((d,h)=>Math.abs(h[0]-h[1])<Math.abs(d[0]-d[1])?h:d)[0]
+  const x=nearest(tableCourt43.cols.map(x=>[x,p.x])),z=nearest(tableCourt43.rows.map(z=>[z,p.z]))
+  if(dist(x,z)<2.79)return ['打乒乓球',()=>tablePanel212(x,z)]
+ }
+}
+function matchPanel212(){
+ const a=rally212
+ if(!a)return
+ panel(a.title,a.disc?'命中 '+a.left+' / '+a.attempts:'你　'+a.left+'　比　'+a.right+'　同学')
+ if(a.finished)p14(a.disc?'五次投掷结束。':a.left>a.right?'这局你赢了！':'这局同学领先，再来一局吧。')
+ else main('继续练习',close)
+ if(a.finished)modalClose=()=>{close();sportStop();after(1)}
+ button('重新开始',()=>startGame212(a.kind,a.x,a.z))
+ if(a.gym)button('换网',()=>{sportStop();netPanel212()})
+ button('结束运动',()=>{close();sportStop();after(1)})
+}
+function piece212(id){
+ const o=prefab5('球具212.'+id,()=>{
+  if(id==='disc'){
+   cyl(0,0,0,.148,.154,.036,0xea7434,32)
+   cyl(0,.019,0,.128,.128,.009,0xffb027,32)
+   cyl(0,.026,0,.081,.082,.009,0xfff0c1,28)
+  }else if(id==='target'){
+   add(cache.hoop212??=new T.TorusBufferGeometry(.769,.041,9,54),0,0,0,1,1,1,0xf59738)
+   for(let x of [-.767,.767])box(x,-.889,0,.042,1.801,.045,0x254c56)
+  }else if(id==='volley'){
+   orb212(0,0,0,.116,.116,.116,0xf4ca34)
+   const band=cache.stripes212??=new T.TorusBufferGeometry(.106,.012,6,32)
+   for(let i=0;i<3;i++)add(band,0,0,0,1,1,1,i===1?0xf4f4ef:0x2473ba,0,i*pi/3)
+  }else if(id==='badminton'){
+   orb212(0,0,0,.031,.034,.031,0xe6ce92)
+   for(let i=0;i<11;i++)rod5(0,.018,0,.062*sin(i*.571),.134,.062*cos(i*.571),.012,0xfffdec,5)
+   cyl(0,.099,0,.051,.048,.017,0xf5f5f1,12)
+  }else if(id==='ping')orb212(0,0,0,.042,.042,.042,0xffb327)
+  else if(id==='bat'){
+   box(0,0,-.055,.033,.042,.185,0xc18c5c)
+   orb212(0,.013,-.236,.104,.103,.017,0xd53429)
+   orb212(0,.013,-.242,.107,.106,.009,0x382722)
+  }else{
+   box(0,0,-.044,.033,.035,.216,0x134b4c)
+   rod5(0,0,-.119,0,.19,-.323,.009,0xe8edda)
+   add(cache.racket212??=new T.TorusBufferGeometry(.14,.013,7,30),0,.316,-.36,1,1.19,1,0x16788f)
+   for(let j=-3;j<=3;j++){
+    const v=j*.033,w=Math.sqrt(.139*.139-v*v)
+    box(v,.316,-.36,.004,2.25*w,.005,0xeef1e7)
+    box(0,.316+1.15*v,-.36,2*w,.004,.004,0xeff5f2)
+   }
+  }
+ })
+ o.visible=true;scene.add(o);return o
+}
+function courtPoint212(a,u,y,v){
+ return a.gym?vec(a.x-v,a.base+y,a.z+u):a.disc?vec(a.x-u,a.base+y,a.z-v):vec(a.x+u,a.base+y,a.z+v)
+}
+function startGame212(kind,x,z){
+ if(withTray20()||withBasket20()||duty20().gear>=0)return notify('请先把手上的东西收好')
+ const disc=kind==='disc',ping=kind==='ping',gym=!disc&&!ping
+ stand(true);close();sportStop();releaseInput()
+ if(gym){x=-79;z=-83.591;setNet212(kind)}
+ if(disc){x=76.74;z=-48.195}
+ const a=rally212={kind,title:titles212[kind],disc,ping,gym,x,z,base:gym?BASKET:.028,
+  yaw:gym?pi/2:disc?pi:0,u:0,cpu:0,left:0,right:0,hits:0,attempts:0,phase:'ready',time:0,
+  back:gym?5.29:disc?0:1.972,span:gym?2.69:disc?3.16:.858,reach:gym?1.09:.681,
+  touch:-10,rivalHit:-10,pending:0,ball:piece212(kind),shade:shadow14.scale.clone(),opacity:dotShadow.opacity,origin:p.clone(),viewYaw:yaw5,viewPitch:pitch5}
+ if(!disc){
+  const npc=a.npc=makeHero16({...default16(),hair:5,uniform:0,height:172,bag:false})
+  npc.name='球场 · 陪练同学';npc.rig16.props.victory.visible=false
+  npc.rotation.y=pi-a.yaw;scene.add(npc)
+  if(ping||kind==='badminton'){
+   a.bat=piece212(ping?'bat':'racket');a.other=piece212(ping?'bat':'racket')
+  }
+ }else{
+  a.goal=piece212('target');placeRing212(a)
+ }
+ p.copy(courtPoint212(a,0,0,a.back));feet4.floor=a.base;feet4.ground=true;feet4.vy=0
+ yaw5=A16.yaw=a.yaw;pitch5=-.091;A16.last.copy(p);A16.action=''
+ sports.kind=kind;sports.held=true;sports.charge=null
+ document.body.classList.add('playing20')
+ by('shoot').hidden=by('sport').hidden=shadow14.visible=false
+ by('aim').hidden=by('ball').hidden=true
+ by('sport').classList.remove('court20','inPractice20','run20')
+ matchTick212(0);after(1)
+}
+function endGame212(){
+ const a=rally212
+ for(const part of [a.ball,a.goal,a.bat,a.other])if(part)scene.remove(part)
+ if(a.npc)disposeHero16(a.npc)
+ yaw5=a.viewYaw;pitch5=a.viewPitch
+ shadow14.scale.copy(a.shade);dotShadow.opacity=a.opacity
+ // Leave on the current side of the net, including after a map jump.
+ if(dist(a.x,a.z)<8.1){
+  const foot=height4(a.origin.x,a.origin.z)
+  if(isFinite(foot)&&Math.abs(foot-a.base)<.22){
+   p.copy(a.origin);feet4.floor=p.y=foot
+  }
+ }
+ A16.last.copy(p);sports.held=false;rally212=null
+}
+function placeRing212(a){
+ a.mark=[0,1.2,-1.23,1.89,-.8][a.attempts]
+ a.goal.position.copy(courtPoint212(a,a.mark,1.72,-10.8))
+}
+function strike212(){
+ const a=rally212
+ if(!a||paused5()||a.phase==='point'||a.finished)return
+ if(a.phase==='ready'){
+  if(a.disc){a.charge??=a.time;return}
+  a.hits=0;hitBall212(a,true);return
+ }
+ if(a.phase==='in')a.pending=.252
+}
+function releaseDisc212(force){
+ const a=rally212
+ if(!a?.disc||a.charge==null||paused5())return
+ const power=force??clamp(.15+.85*(a.time-a.charge)/.99,.03,1)
+ a.charge=null;a.phase='out';a.touch=a.time;a.attempts++
+ a.pos=vec(a.u+.164,1.217,-.364)
+ a.vel=vec(-.167,1.065+1.69*power,-(6.91+10.41*power))
+ a.bank=(power-.64)*.33
+}
+function hitBall212(a,player){
+ const dir=player?-1:1
+ const x=player?a.u:a.cpu
+ if(player)a.touch=a.time
+ else a.rivalHit=a.time
+ a.hits++;a.bounced=false;a.pending=0
+ a.phase=player?'out':'in'
+ const r=a.gym?4.783:1.445,isServe=a.hits===1
+ const y=a.ping?1.182:a.kind==='volley'?1.884:1.641
+ // Pick a landing spot, solve the vertical launch speed under gravity.
+ // Table rallies have a separate rebound before the return window.
+ const limit=a.gym?2.377:.619
+ const aim=player?clamp(x*1.36+limit*.48*sin(a.hits*2.17),-limit,limit):
+  limit*sin(2.318*a.hits+1.41*a.left+2.92*a.right)
+ const start=isServe?x+.211:clamp(a.pos.x,x-.5,x+.5)
+ const h=isServe?y:clamp(a.pos.y,y-.19,y+.17)
+ const time=a.ping?.529:a.kind==='volley'?1.372:1.176
+ const endY=a.ping?.944:y
+ const endZ=a.ping?.794:r
+ const travel=time*(2*r)/(r+endZ)
+ a.pos=vec(start,h,-dir*r)
+ a.vel=vec((aim-start)/travel,(endY-h)/time+4.905*time,dir*(endZ+r)/time)
+ a.aim=aim
+}
+function point212(a,won,label){
+ a.phase='point';a.delay=1.25;a.pending=0
+ if(won)a.left++;else a.right++
+ a.msg=label
+ if(a.disc){
+  S.bestDisc212=Math.max(S.bestDisc212||0,a.left);store()
+ }
+ a.finished=a.disc?a.attempts===5:Math.max(a.left,a.right)>=5
+ a.ball.visible=false
+}
+function playable212(a){
+ if(a.phase!=='in')return false
+ const v=a.pos
+ return Math.abs(v.x-a.u)<a.reach&&(
+  a.ping?a.bounced&&v.z>1.058&&v.z<1.944&&v.y>.829:
+  v.z>3.977&&v.z<5.521&&v.y>1.003&&v.y<2.643)
+}
+function physics212(a,dt){
+ const q=a.pos,v=a.vel,incoming=a.phase==='in',old=q.clone()
+ if(a.disc){
+  // Lift falls with airspeed, bank curves the flight.
+  v.z*=Math.exp(-.258*dt);v.x+=a.bank*5.62*dt
+  v.y+=(.031*v.z*v.z-9.81-.35*v.y)*dt
+ }else v.y-=9.81*dt
+ q.addScaledVector(v,dt)
+ if(a.disc){
+  if(q.z<=-10.8){
+   const d=Math.hypot(q.x-a.mark,q.y-1.72)
+   point212(a,d<.701,d<.701?'穿过圆环！':Math.abs(q.x-a.mark)>.7?'左右偏了':q.y<1.72?'稍微多蓄一点力':'下次早点松手')
+  }else if(q.y<.05)point212(a,false,'飞盘提前落地了')
+  return
+ }
+ const top=a.ping?1.122:a.kind==='volley'?2.32:1.55
+ if(old.z*q.z<=0&&q.y<top+(a.ping?.041:.102)){point212(a,incoming,'触网');return}
+ if(a.ping&&!a.bounced&&q.y<=.944&&v.y<0){
+  if(Math.abs(q.z)>1.372||Math.abs(q.x)>.761){point212(a,incoming,'出界');return}
+  a.bounced=true;q.y=.944;v.y*=-.827
+ }
+ if(incoming){
+  if(a.pending>0&&playable212(a)){hitBall212(a,true);return}
+  if(q.z>(a.ping?1.965:5.625)||q.y<.211)point212(a,false,'没接住 · 对方得分')
+ }else{
+  const rate=a.gym?2.31:.952
+  a.cpu+=clamp(a.aim-a.cpu,-rate*dt,rate*dt)
+  if(q.z<-(a.ping?1.445:4.783)){
+   const stretched=Math.abs(a.cpu-q.x)
+   if(stretched>(a.gym?.932:.454)||a.hits>=7&&Math.abs(q.x)>.58*a.span)point212(a,true,'落点漂亮 · 得一分')
+   else hitBall212(a,false)
+  }
+ }
+}
+function matchTick212(dt){
+ const a=rally212
+ if(!a)return
+ if(fly5||dist(a.x,a.z)>8){sportStop();return}
+ a.time+=dt
+ if(a.phase==='point'){
+  if((a.delay-=dt)<0){
+   if(a.finished){matchPanel212();return}
+   a.phase='ready';if(a.disc)placeRing212(a)
+  }
+ }
+ const axis=clamp((keys5.has('KeyD')?1:0)-(keys5.has('KeyA')?1:0)+joyX5,-1,1)
+ const speed=a.ping?1.72:3.866
+ a.u=clamp(a.u+speed*dt*axis,-a.span,a.span)
+ yaw5=A16.yaw=a.yaw
+ p.copy(courtPoint212(a,a.u,0,a.back))
+ if(a.phase==='ready')a.pos=vec(a.u+.211,1.24,a.back-.45)
+ for(let t=dt;t>0&&['in','out'].includes(a.phase);t-=.009){
+  a.pending=Math.max(0,a.pending-.009)
+  physics212(a,Math.min(t,.009))
+ }
+ if(a.npc){
+  const g=a.npc
+  g.position.copy(courtPoint212(a,a.cpu,0,-a.back))
+  g.animate(clock,Math.abs(a.aim-a.cpu)>.1&&a.phase==='out',false,1.27)
+  playerHit212(g,true)
+ }
+ a.ball.visible=shadow14.visible=a.phase!=='point'
+ const b=a.ball.position.copy(courtPoint212(a,a.pos.x,a.pos.y,a.pos.z))
+ if(a.disc){a.ball.rotation.y+=dt*23;a.ball.rotation.z=a.bank||0}
+ else if(a.kind==='badminton'&&a.vel)a.ball.quaternion.setFromUnitVectors(vec(0,1,0),vec(a.vel.z,-a.vel.y,-a.vel.x).normalize())
+ else a.ball.rotation.x+=dt*6.7
+ const table=a.ping&&Math.abs(a.pos.z)<1.375&&Math.abs(a.pos.x)<.75
+ shadow14.position.set(b.x,a.base+(table?.89:.039),b.z)
+ shadow14.scale.setScalar(a.ping?.19:.43)
+ dotShadow.opacity=.51
+ const live=playable212(a)
+ by('sc').textContent=a.title+'　'+(a.disc?'命中 '+a.left+'　'+a.attempts+'/5':a.left+' : '+a.right+'　·　'+a.hits+' 拍')
+ by('shoot').textContent=a.disc?'蓄力投掷':a.phase==='ready'?'发球':a.ping?'挥拍':a.kind==='volley'?'接球':'回击'
+ by('coach').textContent=a.phase==='point'?a.msg:a.disc?'左右对准圆环，按住 J 在绿区松手':a.phase==='ready'?'按 J 或点发球':live?'现在接球！':a.phase==='out'?'观察对面的落点':a.pos.x<a.u-.42?'向左移动 ←':a.pos.x>a.u+.42?'向右移动 →':'准备回击'
+ const power=a.disc?(a.charge==null?0:clamp((a.time-a.charge)/.99,0,1)):live?.682:a.phase==='in'?.33:.059
+ by('power').style.width=power*100+'%'
+}
+function playerHit212(g,other=false){
+ const a=rally212,r=g.rig16
+ r.pack.visible=false
+ const age=a.time-(other?a.rivalHit:a.touch),f=clamp(age/.475,0,1),swing=sin(f*pi)
+ const net=a.kind==='volley',disc=a.disc
+ r.body.rotation.x-=.082+swing*.124
+ r.head.rotation.y+=clamp((other?-1:1)*(a.pos.x-(other?a.cpu:a.u))*.366,-.57,.57)
+ if(net){
+  for(const i of [0,1])reach20(g,i,vec((i?1:-1)*.121,1.351+.494*swing,-.479+.151*swing),.981)
+  g.position.y+=.238*swing
+ }else{
+  const wind=disc&&a.charge!=null?.411:0
+  reach20(g,1,vec(.352-.412*swing+wind,1.193+.131*swing,-.284-.261*swing+wind),.972)
+  if(!disc){
+   g.updateMatrixWorld(true)
+   const tool=other?a.other:a.bat
+   tool.position.copy(r.joints[1].elbow.localToWorld(vec(0,-.344,0)))
+   tool.quaternion.copy(g.quaternion);tool.rotateY(-.64+1.253*swing)
+  }
+ }
+}
+function gameCamera212(){
+ const a=rally212,wide=innerWidth>innerHeight
+ const z=a.gym?(wide?9.59:12.75):a.ping?(wide?3.698:4.768):wide?3.8:5.36
+ // Raised three-quarter view keeps the net and both baselines in frame.
+ cam.position.copy(courtPoint212(a,(wide?.799:.41)+a.u*.383,a.gym?3.20:a.ping?2.525:2.234,z))
+ cam.lookAt(courtPoint212(a,a.u*.314,a.gym?1.43:a.ping?.927:1.24,a.disc?-5.5:0))
+}
 const onPitch=(x,z)=>Math.hypot(Math.max(0,Math.abs(x)-50),z-7)<43.28
 
 function sportProps(kind){
@@ -1127,6 +1625,7 @@ const dotShadow=painted(128,128,(a,w)=>{
 dotShadow.depthWrite=false
 const shadow14=face5(scene,0,0,0,.57,.57,dotShadow,0,-pi/2);shadow14.visible=false
 function sportStop(){
+ if(rally212)endGame212()
  stopMotion20()
  for(let a of Object.values(balls14))a.visible=false
  shadow14.visible=false;sports.kind='';sports.charge=null;by('shoot').hidden=by('sport').hidden=by('aim').hidden=true
@@ -1141,6 +1640,7 @@ function hoop(){
  return result
 }
 function sportStart(kind){
+ if(kind==='basket')setNet212(null)
  stand();close();sportStop()
  const foot=kind==='foot'
  if(foot&&!onPitch(p.x,p.z))warp5(68)
@@ -1158,6 +1658,7 @@ function sportStart(kind){
  by('sport').classList.toggle('court20',!foot);sportTick(.001);after(1)
 }
 function startCharge(){
+ if(rally212){strike212();return}
  if(glide20)return chargeGlide20()
  if(sports.held&&sports.kind&&!paused5()&&sports.charge===null){
   sports.charge=clock
@@ -1165,6 +1666,7 @@ function startCharge(){
  }
 }
 function shoot(force){
+ if(rally212){if(rally212.disc)releaseDisc212();return}
  if(glide20)return launchGlide20(force)
  if(sports.charge===null&&force==null)return
  const k=sports.kind
@@ -1180,6 +1682,7 @@ function fieldBound(b,v){
  }
 }
 function sportTick(dt){
+ if(rally212){if(!paused5())matchTick212(dt);return}
  const t=sports,k=t.kind
  if(!k||paused5())return
  const foot=k==='foot'
@@ -1207,9 +1710,9 @@ by('ball').onclick=()=>{
 }
 by('shoot').onpointerdown=e=>{e.preventDefault();by('shoot').setPointerCapture(e.pointerId);startCharge()}
 by('shoot').onpointerup=()=>shoot()
-by('shoot').onpointercancel=()=>{if(glide20)glide20.charge=null;sports.charge=null}
+by('shoot').onpointercancel=()=>{if(rally212)rally212.charge=null;if(glide20)glide20.charge=null;sports.charge=null}
 addEventListener('keyup',e=>{if(e.code==='KeyJ')shoot()})
-addEventListener('blur',()=>{if(glide20)glide20.charge=null;sports.charge=null})
+addEventListener('blur',()=>{if(rally212)rally212.charge=null;if(glide20)glide20.charge=null;sports.charge=null})
 
 function goRoom(m){
  leave();menu5(false)
@@ -1245,7 +1748,7 @@ function deskPanel(m,d){
   for(const k of list)button(k,()=>{bookCount(k,-1);if(S.carry19===k)S.carry19=null;S.books[id]=k;progress19(2);applyBook(m,d);play16('放书',1.7);close();store('已放在桌上，可点击收回')},S.bag[k]+' 本')
   button('返回课桌',()=>deskPanel(m,d))
  },'从书包取出')
- button('换座位',()=>seatPanel(m),'全班 42 座')
+ button('换座位',()=>seatPanel(m),'全班 44 座')
  if(same){
   if(busy20)main('收好桌面',()=>putStudy20(),'恢复课本和信封')
   button('课桌自习',()=>studyPanel20(m,d),'读课本 · 抄板书 · 看信')
@@ -1255,14 +1758,17 @@ function deskPanel(m,d){
 function seatPanel(m){
  panel('挑一个座位',m.label+'　/　面向黑板')
  p14('前方是讲台。左侧靠窗，右侧靠走廊。')
+ const eggs=row()
+ for(const d of m.seats13.slice(42))button(deskName(d),()=>deskPanel(m,d),S.writing[deskKey(m,d)]?'有信件':'彩蛋座位','',eggs)
  const host=node('div',null,body,'seats')
- for(const d of m.seats13){
+ for(const d of m.seats13.slice(0,42)){
   const id=deskKey(m,d)
   button(String(d.i+1)+(S.writing[id]?' ✉':''),()=>deskPanel(m,d),'',seat?.id===id?'primary':'',host)
  }
 }
 function setEffect(m,k,v){
  if(av20?.m===m&&av20.dim&&['lamp','drape'].includes(k))return notify('演示正在遮光，先在投影菜单恢复教室灯光')
+ if(k==='vent'&&m.effects13.drape&&v)return notify('请先拉开窗帘')
  if(k==='open'&&m.kind==='class'&&tryDoor20(m,v))return
  if(k==='open'&&!v){
   const [x,z]=m.b.local(p.x,p.z)
@@ -1281,7 +1787,7 @@ function classPanel(m,d){
  button('课堂板书',()=>lessonMenu20(m),unit20(m).name+' · '+unit20(m).entry[0])
  button('窗边绿植',()=>gardenMenu20(m),gardenSeeds20[m.garden20.t][0]+' · '+growthLabel20(m))
  if(av20?.m===m&&av20.on)main('管理投影',()=>projectMenu20(m),'换页 · 关闭')
- else button('教室投影',()=>projectMenu20(m),S.deck20?.id===m.id13?'打开已备课件':'讲台电脑')
+ else button('教室投影',()=>projectMenu20(m),S.deck20?.id===m.id13?'打开已备课件':'吊装投影仪')
  button('卫生角',()=>cleanPanel20(m),'扫地 · 擦墙 · 拖地')
  if(!seat)button('亲手操作',()=>fittingPanel20(m,d),'去开灯 · 拉窗帘 · 推窗')
  button('班级板报',()=>bulletinMenu20(m),theme20(m)[0])
@@ -1290,7 +1796,7 @@ function classPanel(m,d){
  for(const [key,on,off] of [['open','关门','开门'],['vent','关窗','开窗'],['lamp','关灯','开灯'],['drape','拉开窗帘','合上窗帘']]){
   button(s[key]?on:off,()=>{setEffect(m,key,!s[key]);close()},'','',a)
  }
- button('全班座位表',()=>seatPanel(m),'42 座')
+ button('全班座位表',()=>seatPanel(m),'44 座')
  homework19(m)
 }
 function bedInfo(m,n){
@@ -1728,7 +2234,7 @@ function progress19(code){
 function journal19(){
  panel('一中足迹','个人手册　·　累计完成 '+(S.stamps19?.length||0)+' / 7')
  button('课后拾光',()=>cardBook20(),pinCount20()+' / 6　·　校园明信片')
- for(const [name,sub] of [['接一杯热水','启凤楼每层东翼都有水房'],['借一本课本','去办公室，打开工作台'],['把课本放到课桌','在座位上从书包取出课本'],['完成一次速印','组卷后到启凤楼一层西侧印刷室'],['把试卷发给全班','回到对应教室，发给 42 个座位'],['当一次课代表','从教室送作业到教务主任处'],['写给未来的自己','在任意座位写一封信']].entries()){
+ for(const [name,sub] of [['接一杯热水','启凤楼每层东翼都有水房'],['借一本课本','去办公室，打开工作台'],['把课本放到课桌','在座位上从书包取出课本'],['完成一次速印','组卷后到启凤楼一层西侧印刷室'],['把试卷发给全班','回到对应教室，发给 44 个座位'],['当一次课代表','从教室送作业到教务主任处'],['写给未来的自己','在任意座位写一封信']].entries()){
   p14((S.stamps19?.includes(name)?'✓　':'○　')+sub[0]+'　 ·　'+sub[1])
  }
  if(S.job19)track19()
@@ -1739,7 +2245,7 @@ function track19(){
  if(!m)return
  if(job.state==='ready')main('前往印刷室',()=>arrive19(printRoom19),job.title+'　·　待印')
  else if(job.state==='tray')main('去取卷',()=>arrive19(printRoom19),'印刷室 · 出纸托盘')
- else if(job.state==='bag')main('带试卷回班',()=>arrive19(m),m.label+' · 42 份　/　按 E 分发')
+ else if(job.state==='bag')main('带试卷回班',()=>arrive19(m),m.label+' · 44 份　/　按 E 分发')
 }
 function checkout19(m){
  panel('教材架',m.label+'　/　每科可借一本')
@@ -1864,7 +2370,7 @@ function pc19(m,i=0){
 }
 function prepare19(m){
  if(S.job19&&printTarget19()){
-  panel('印件管理',S.job19.title+'　/　42 份')
+  panel('印件管理',S.job19.title+'　/　44 份')
   track19()
   button('预览题目',preview19)
   button('取消这份印件',()=>{
@@ -1873,7 +2379,7 @@ function prepare19(m){
    button('确认取消',()=>{delete S.job19;store();tray19();prepare19(m)})
   });return
  }
- panel('组卷',m.label+'　/　全班 42 份')
+ panel('组卷',m.label+'　/　全班 44 份')
  const r=row(),year=node('select',null,r),num=node('select',null,r)
  for(let i=1;i<=3;i++)year.add(new Option('高'+cn5(i),i))
  for(let i=1;i<=20;i++)num.add(new Option(cn5(i)+'班',i))
@@ -1894,7 +2400,7 @@ function prepare19(m){
 }
 function preview19(){
  const job=S.job19
- panel(job.title,'印件预览　·　'+job.qs.length+' 题　/　42 份')
+ panel(job.title,'印件预览　·　'+job.qs.length+' 题　/　44 份')
  if(here13()===printRoom19)main('回到速印机',()=>printer19())
  else track19()
  for(let [i,q] of job.qs.entries()){
@@ -1908,7 +2414,7 @@ function printer19(i=S.job19?.machine??0){
  const job=S.job19
  if(!job||!printTarget19())return prepare19(myClass16(A16.style))
  panel('印刷室',job.title+'　·　'+job.qs.length+' 题')
- if(job.state==='ready')main('印 42 份',()=>{
+ if(job.state==='ready')main('印 44 份',()=>{
   job.machine=i;job.state='tray';tray19()
   const sheet=printRoom19.trays19[i]
   sheet.position.z=3.989;sync13(sheet)
@@ -1918,7 +2424,7 @@ function printer19(i=S.job19?.machine??0){
  },'速印机 '+(i+1))
  else if(job.state==='tray'&&i!==job.machine)main('查看 '+(job.machine+1)+' 号机的托盘',()=>printer19(job.machine),'试卷在另一台速印机上')
  else if(job.state==='tray')main('取走试卷',()=>{
-  job.state='bag';S.stow19=false;tray19();close();play16('收好物品',1.4);store('书包中已有 42 份试卷　·　按 B 回到'+printTarget19().label)
+  job.state='bag';S.stow19=false;tray19();close();play16('收好物品',1.4);store('书包中已有 44 份试卷　·　按 B 回到'+printTarget19().label)
  })
  else track19()
  button('预览题目',preview19)
@@ -1927,7 +2433,7 @@ function printer19(i=S.job19?.machine??0){
 function distribute19(m){
  const job=S.job19
  if(!job||job.state!=='bag'||printTarget19()!==m)return
- main('分发 42 份试卷',()=>{
+ main('分发 44 份试卷',()=>{
   if(S.pending?.room===m.id13)return notify('本班还有未交的答卷，请先完成')
   const give=()=>{
    const exam={title:job.title,qs:job.qs}
@@ -2976,6 +3482,7 @@ function lessonMenu20(m,view=null,answer=false){
  if(S.writing[m.id13]){
   p14('黑板正展示你写的粉笔字，清除原文后会显示课堂板书。')
  }
+ button('2026 辽宁高考 · 数学',()=>issue(m,seat?.m===m&&seat.d?seat.d:m.seats13[A16.style.desk],'全国Ⅱ卷'),'全国Ⅱ卷 · 到座位上答题')
  const details=node('div',null,body,'lessonSummary20')
  node('strong','想一想',details)
  node('span',entry[3],details)
@@ -3743,7 +4250,7 @@ function newGrading20(c,s){
  })
  const wrong=shuffled([0,1,2,3]).slice(0,1+Math.floor(Math.random()*3))
  const sample=qs.map((q,i)=>wrong.includes(i)?(1+Math.floor(Math.random()*3)+q.answer)%4:q.answer)
- S.grading20={to:c.id13,subject:s,index:(S.assisted20||0)%42,qs,sample,marks:[-1,-1,-1,-1],comment:'',stamp:stamp()}
+ S.grading20={to:c.id13,subject:s,index:(S.assisted20||0)%44,qs,sample,marks:[-1,-1,-1,-1],comment:'',stamp:stamp()}
  snd15('page');store();markSession20()
 }
 function assignment20(office,i=0,c=myClass16(A16.style)){
@@ -3934,13 +4441,6 @@ function installAV20(m){
   rod5(1.274,2.707,-.076,1.246,2.691,-.076,.036,0x8fa8b1,18)
  })
  fix5(m.model,unit,x,0,Z)
- const laptop=tex5('教学终端20',384,256,(c,W,H)=>{
-  c.fillStyle='#2c5464';c.fillRect(0,0,W,H)
-  ink5(c,'课堂投影',192,95,46,'#fff7e0',293)
-  ink5(c,'选课   /   显示课件',192,159,27,'#c2e2d7',294)
- })
- laptop.luminous20=true
- face5(m.model,x+1.268,1.247,Z,.398,.222,laptop,pi/2,.25)
  // The projector image faces the class; clamp the crop while the motor is rolling.
  sync13(m.model)
 }
@@ -4103,7 +4603,7 @@ function projectMenu20(m,office=null,view=null){
  slideDrawing20(c.getContext('2d'),m,u,page)
  const r=row()
  if(office){
-  main('带到教室',()=>{saveDeck20(m,u,page);goRoom(m);notify('讲台电脑已插入课件　·　按 E 选择教室投影')},m.label,r)
+  main('带到教室',()=>{saveDeck20(m,u,page);goRoom(m);notify('已连接教室投影　·　按 E 选择教室投影')},m.label,r)
   button('保存到书包',()=>{saveDeck20(m,u,page);store('课件已备好');close()},'','',r)
  }else if(!shown){
   main('降幕并遮光',()=>openProject20(m,u,page,true),'暂时关灯、合帘',r)
@@ -4501,6 +5001,9 @@ function refreshDuty20(m=null){
 }
 function setupDuty20(){
  if(!validDuty20(S,v=>v&&typeof v==='object'&&!Array.isArray(v)))delete S.duty20
+ // Tools belong to the live session. Clear only the old carry state, including imported V20 saves.
+ const d=duty20()
+ if(d.gear!==-1||d.wet||d.home!=null){d.gear=-1;d.home=null;d.wet=false;store()}
  for(const c of classes5)dutyCorner20(c)
  for(const m of rooms19)if(m.kind==='water')washMop20(m)
  refreshDuty20()
@@ -5994,7 +6497,7 @@ function fingerRig20(limb){
 }
 function flexHand20(hand,i,state,t,dt,power){
  const right=i===1,s=right?1:-1
- const hold=(fitUse20?.grip>.01?fitUse20.hand===i&&!fitUse20.wall:right&&['喝水','吃饭','吃东西','挂祈福牌','开柜','推门','开灯','收好物品','接热水'].includes(state))
+ const hold=phone211&&right|| (fitUse20?.grip>.01?fitUse20.hand===i&&!fitUse20.wall:right&&['喝水','吃饭','吃东西','挂祈福牌','开柜','推门','开灯','收好物品','接热水'].includes(state))
  const nib=!!seat?.d&&(state==='写字'||state==='答题'),pencil=right&&['写黑板','写字','答题'].includes(state)&&!(state==='写黑板'&&chalkActor20?.clear)
  const tool=!seat&&duty20().gear>=0&&(right||!!chore20)
  const peace=right&&state==='比耶',wave=right&&state==='挥手',book=state==='读书'||state==='拆信'
@@ -9116,7 +9619,7 @@ function fillQuilt20(a,g,f){
  if(!f?.mask||!a.cover?.visible)return
  const q=a.cover,t=bedInfo(f.s.m,f.s.n),m=f.s.m
  const {U,V,N,smooth,perimeter}=q.fill20
- const len=f.slot.L*.5-.031+.464*g.scale.y
+ const len=f.slot.L*.5-.031+.427*(1-Math.min(1,g.scale.y))+.515*g.scale.y
  const u=ease16((f.lie-.327)/.635)
  const drape=.331+(len-.331)*u
  const [x,z]=world(m,t.x,t.z-f.slot.L*.5+.057+drape*.5)
@@ -9124,7 +9627,7 @@ function fillQuilt20(a,g,f){
  q.scale.set(f.slot.W*.953,1+.0062*u*sin(clock*2.521),drape)
  sync13(q)
  const ID=f.s.id
- const awake=f.lie<.955
+ const awake=f.lie<.531
  if(a.drapeKey20===u&&ID===q.fill20.key&&(awake||q.fill20.steady===3))return
  if(awake||ID!==q.fill20.key)q.fill20.steady=0
  if(!awake){bedShape20(g,q);q.fill20.steady=(q.fill20.steady||0)+1}
@@ -9139,9 +9642,9 @@ function fillQuilt20(a,g,f){
   const dummy=.244+.04*cos(Z*4.46)+.048*sin(8*Z)
   const start=.014+dummy*(1-.95*edge)*(1-.455*tip)
   const end=awake?start:smooth[i]
-  const thickness=start+(end-start)*ease16((f.lie-.955)/.045)
+  const thickness=start+(end-start)*ease16((f.lie-.531)/.218)
   const edgeLine=.0073*Math.exp(-Math.pow((Z-.141)/.018,2))
-  const full=Math.max(.012,thickness+ripple+hem*.005+edgeLine)
+  const full=Math.max(.012,awake?0:q.fill20.src[i]-.009,thickness+ripple+hem*.005+edgeLine)
   const fold=(.194+.008*sin(X*10))*(1-ease16((Math.abs(X)-.716)/.28))*(1-ease16((Z-.787)/.21))*(.068+.932*ease16(Z/.155))
   const mid=.0027*sin(7*X+1.92)*hem
   b.setXYZ(i,X*.5+.007*sin(17*Z+.56*X)*edge*u,.007*(1-u)+fold*(1-u)+full*u,Z-.5+mid)
@@ -9215,24 +9718,33 @@ function classHardware20(m){
   cache.off20=new T.MeshBasicMaterial({color:0x95d943})
  }
  for(let t of m.panes19){
-  const w=t.w*.5,s=t.side,b=group5(f)
+  const w=Math.min(.638,t.w*.36),s=t.side,b=group5(f,t.x+s*t.w*.5,0,m.d-.221)
+  t.hinge211=b;t.span211=w
   // Fixed upper light and outer half of the window.
   face5(f,t.x,2.542,m.d-.087,t.w-.049,.472,t.o.material,pi)
-  t.o.scale.set(w,1.346,1);t.o.position.y=1.577
-  t.o.position.x=t.x+s*w*.5;sync13(t.o)
+  t.o.scale.set(t.w-w,1.346,1);t.o.position.y=1.577
+  t.o.position.x=t.x-s*w*.5;sync13(t.o)
+  const grille=prefab5('纱窗横栏211.'+w+'.'+s,()=>{
+   for(const j of [0,1]){
+    box(-s*j*w,1.576,.117,.044,1.36,.046,0xebe7db)
+    for(let y of [1.072,2.081])cyl(0,y,.003,.018,.018,.125,0xafbab6,9)
+   }
+   for(let j=1;j<=7;j++)box(-s*w*.5,.905+1.35*j/8,.134,w,.014,.023,0x344b4a)
+  })
+  fix5(f,grille,b.position.x,0,b.position.z)
   const o=t.sash20=group5(b)
   face5(o,0,1.579,.051,w-.042,1.338,t.o.material,pi)
-  o.name=s>0?'后窗推拉扇':'前窗推拉扇'
-  const edgeX=t.railX20=-s*Math.min(.17,w*.124)
-  const frame=prefab5('玻璃推拉框20.'+w+'.'+s,()=>{
+  o.name=s>0?'后窗内开扇':'前窗内开扇'
+  const edgeX=t.railX20=-s*(w*.5-.064)
+  const frame=prefab5('内开深绿铝框211.'+w+'.'+s,()=>{
    for(let side of [-1,1]){
     const u=(w*.5-.017)*side
-    box(u,1.575,.019,.043,1.367,.026,edge)
-    box(u,1.575,.005,.036,1.364,.024,warm)
+    box(u,1.575,.019,.043,1.367,.026,0x26413d)
+    box(u,1.575,.005,.036,1.364,.024,0x163932)
     box(u-side*.024,1.579,.031,.007,1.341,.011,0x535e60)
    }
    for(let y of [.919,2.239]){
-    box(0,y,.012,w,.045,.039,warm)
+    box(0,y,.012,w,.045,.039,0x163932)
     box(0,y-.019,.006,w,.006,.032,0xbabbba)
    }
    for(let y of [1.26,1.434]){
@@ -9257,8 +9769,9 @@ function classHardware20(m){
 function shiftSash20(m,t,v){
  if(!t.sash20)return
  t.shift20=v
- t.o.scale.x=t.w*.5;t.o.position.x=t.x+t.side*t.w*.25
- t.sash20.position.set(t.x+t.side*t.w*.5*(v-.5),0,m.d-.218)
+ t.sash20.position.set(-t.side*t.span211*.5,0,0)
+ t.hinge211.rotation.y=-t.side*1.39626*v
+ sync13(t.hinge211)
  sync13(t.sash20);sync13(t.o)
 }
 function syncFittings20(m,pull=0,press=0){
@@ -9277,22 +9790,22 @@ function syncFittings20(m,pull=0,press=0){
 // directly from a seat. Commit only after a hand reaches the physical control.
 let fitUse20=null
 function actionFitting20(k,v){
- return k==='drape'?v?'合上窗帘':'拉开窗帘':k==='vent'?v?'推开窗户':'关上窗户':v?'开灯':'关灯'
+ return k==='drape'?v?'合上窗帘':'拉开窗帘':k==='vent'?v?'向内开窗':'关上窗户':v?'开灯':'关灯'
 }
 function planFitting20(m,k,v,t){
  const F=m.hardware20,wall=k==='lamp',sash=k==='vent'
  const sign=wall?1:sash?t.side*(v?1:-1):-1
- const travel=sash?sign*t.w*.5:0
- const x=wall?F.x:sash?t.x+t.side*t.w*.5*((v?0:1)-.5)+t.railX20:F.cordX
+ const travel=sash?sign*(t.span211-.064)*.826:0
+ const x=wall?F.x:sash?t.hinge211.position.x-t.side*(t.span211-.064)*(v?1:.174):F.cordX
  const y=wall?1.325+(v?-.018:.018):sash?1.348:1.432
  const z=wall?.153:m.d-(sash?.277:.437)
  const at=(u,w)=>{const [X,Z]=world(m,u,w);return vec(X,level(m),Z)}
- const delta=wall?-.177:sash?-.169*sign:.399
+ const delta=wall?-.177:sash?-.423*t.side:.399
  const facing=wall?-1:1
  const hand=wall?1:sash?(sign>0?0:1):1
- // A window is wider than the arm. Reserve a strip for the sliding step
+ // Follow the latch along the aisle, leaving clearance for the inward arc
  // and validate its whole route before bringing the player to the latch.
- for(const dist of (wall?[.541,.491,.457]:[.571,.551,.502,.481])){
+ for(const dist of (wall?[.541,.491,.457]:sash?[.542,.502,.464]:[.571,.551,.502,.481])){
   const pz=wall?dist:m.d-dist
   for(const add of [0,.036,-.053,.089,-.112]){
    const px=x+delta+add,start=at(px,pz),end=at(px+travel,pz)
@@ -9334,7 +9847,7 @@ function fittingPanel20(m,d){
  const f=m.effects13
  p14('沿过道走到实物旁操作。按移动键或点一下画面，可以中途停下。')
  for(let k of ['lamp','drape'])button(actionFitting20(k,!f[k]),()=>{close();useFitting20(m,k)},k==='lamp'?'门边 · 墙上开关':'窗边 · 竹节拉坠')
- for(let t of m.panes19)button((t.side<0?'前窗':'后窗')+' · '+actionFitting20('vent',!f.vent),()=>{close();useFitting20(m,'vent',t)},f.drape?'先拉开窗帘':'两扇推拉窗一起开合')
+ for(let t of m.panes19)button((t.side<0?'前窗':'后窗')+' · '+actionFitting20('vent',!f.vent),()=>{close();useFitting20(m,'vent',t)},f.drape?'先拉开窗帘':'两扇窗向教室内开启')
  button('返回教室',()=>classPanel(m,d))
 }
 function stopFitting20(silent=false){
@@ -9380,6 +9893,9 @@ function fixtureTick20(dt){
  const pull=k==='drape'?ease16(T/.406)*(1-ease16((T-.517)/.483)):0
  syncFittings20(m,pull,wall?sin(T*pi):0)
  a.target=point.clone().addScaledVector(end.clone().sub(start),f)
+ if(sash){
+  a.target.copy(a.t.sash20.localToWorld(vec(a.t.railX20,1.349,-.059)))
+ }
  a.target.y-=.266*pull
  const dy=a.target.y-p.y-1.588
  turn(focus,clamp(Math.atan2(dy,dist(point.x+p.x-start.x,point.z+p.z-start.z)),-.971,.328),10.41)
@@ -10130,6 +10646,7 @@ function canteen(b){
    button('坐在门边',()=>cafeFind20(b,2),'','',r)
   }
  }else{
+  if(b===A5)button('汽水窗口',drinks211,'橘子味汽水、苹果味汽水、花生露')
   main('去窗口端餐',()=>windowOrder20(b),'选餐、取餐、落座，吃完后归还餐具')
   const host=node('div',null,body,'tableShort20')
   node('h3','快捷用餐',host)
@@ -12132,7 +12649,7 @@ function waste21(){
  const count=Number.isSafeInteger(S.bags21)?S.bags21:0
  if(inStation21()){
   panel('垃圾站','校园值日　·　累计投放 '+count+' 袋')
-  main('倒垃圾',()=>{
+  main('扔垃圾',()=>{
    if(!inStation21()||clock-V21.drop<1)return
    close()
    if(p.x<102.8){yaw5=Math.atan2(105.1-p.x,p.z+33.6);pitch5=-.09}
@@ -12141,7 +12658,13 @@ function waste21(){
   },S.carry21?'把篮球场收来的垃圾放进投放口':'把站内待处理的一袋垃圾投入收集箱')
  }else{
   panel('篮球场边 · 白漆垃圾箱','校园值日　·　累计投放 '+count+' 袋')
-  if(!S.carry21)main('收起一袋垃圾',()=>{S.carry21=true;close();store('已拎起垃圾袋　·　沿路向北走到垃圾站')},'沿东侧板油路向北走，进入垃圾站后投放')
+  main('扔垃圾',()=>{
+   if(!atBin21()||clock-V21.drop<1)return
+   const Z=V21.bins.reduce((a,z)=>Math.abs(z-p.z)<Math.abs(a-p.z)?z:a)
+   toss21({x:p.x,z:p.z,Z});S.bags21=count+1;S.carry21=false
+   close();store('已投入垃圾箱　·　累计 '+S.bags21+' 袋')
+  },'直接投入身边的垃圾箱')
+  if(!S.carry21)button('收起一袋垃圾',()=>{S.carry21=true;close();store('已拎起垃圾袋　·　沿路向北走到垃圾站')},'沿东侧板油路向北走，进入垃圾站后投放')
   button('前往垃圾站',()=>{close();warp5(80)},'从正面卷帘门进入')
  }
 }
@@ -12152,10 +12675,19 @@ function targets(){
   if(r<range)a.push({title,x,y,z,w,h,d,fn,kind,r})
  }
  if(fly5)return a
- if(!b&&!seat){
-  if(inStation21())add('倒垃圾',105.1,1.15,-33.6,2.02,1.833,2.925,waste21,'waste21',8.1)
-  for(const z of V21.bins)add('白漆垃圾箱',V21.bx,1,z,2.013,1.887,3.245,waste21,'waste21',3.99)
+ if(!seat&&!sports.kind){
+  if(!b){
+   for(const x of tableCourt43.cols)for(const z of tableCourt43.rows)add('打乒乓球',x,.785,z,1.66,.921,2.81,()=>tablePanel212(x,z),'ping212',3.48)
+   add('飞盘架',76.74,.663,-49.81,1.43,1.02,.65,discPanel212,'disc212',2.67)
+  }else if(b===A5&&f===2)add('共用球网',-79,BASKET+1.18,-79.68,1.632,2.041,1.14,netPanel212,'net212',5.21)
  }
+ if(!b&&!seat){
+  for(const d of campus211.phones)add('亲情电话',d.x+.21,1.46,d.z,.511,1.05,.837,()=>call211(d),'phone211',2.7)
+  for(let i=-3;i<=3;i++)add(S.airing211?'收被子':'晒被子',82.2,1.674,-23.5+i*2.306,.36,1.33,2.29,dry211,'dry211',2.75)
+  if(inStation21())add('扔垃圾',105.1,1.15,-33.6,2.02,1.833,2.925,waste21,'waste21',8.1)
+  for(const z of V21.bins)add('白漆垃圾箱',V21.bx,1,z,3.245,1.887,2.013,waste21,'waste21',3.99)
+ }
+ if(b===A5&&f===1&&!seat)add('汽水窗口',-84.95,1.33,-48.07,3.35,2.51,.89,drinks211,'soda211',4.32)
  if(!m&&b===Q5&&f===7)add('西窗 · 小相机',-43.128,Q5.base+6*Q5.H+1.493,-91.846,.5,1.852,2.72,westMenu20,'west',2.09)
  if(b===Q5&&!seat)liftTargets20(add,f)
  if(!m&&b?.bath20&&b.bath20[f-1])for(const m of b.bath20[f-1]){let [x,z]=world(m,0,0);if(p.z<z)add(m.label,x,level(m)+1.486,z,1.27,2.02,.25,()=>bathMenu20(m),'bathdoor',2.35)}
@@ -12181,7 +12713,7 @@ function targets(){
     loc(n,x,.725,z,.434,.21,.624,()=>deskPanel(m,d),'desk')
     loc('坐下 · '+n,x+.34,.541,z,.297,.53,.434,()=>seated(m,d),'chair')
    }
-   loc('讲台电脑',-m.w*.5+1.146,1.233,m.d*.5,.42,.366,.586,()=>projectMenu20(m),'lectern20')
+   loc('讲桌 · 投影',-m.w*.5+1.025,.92,m.d*.5,.6,.42,1.27,()=>projectMenu20(m),'lectern20')
    if(av20?.m===m&&av20.on)loc('投影 · 下一页',-m.w*.5+.531,1.639,m.d*.5,.14,1.394,3.469,()=>nextPage20(1),'slide20')
    loc('教室黑板',-m.w/2+.32,1.62,m.d/2,.136,1.43,4.79,()=>lessonMenu20(m),'board')
    loc('窗边绿植',m.w*.5-.313,1.071,m.d-.665,.49,1.21,.659,()=>gardenMenu20(m),'pot20')
@@ -12289,10 +12821,16 @@ function choose(){
  if(latched20)return [latched20.t>0?'门扇转动中':'正在走到门边',finishDoor20]
  if(chore20)return ['停止'+chore20.name,()=>stopChore20()]
  if(faucet19)return ['停止用水',()=>stopWater19()]
+ if(rally212)return ['比赛暂停 · '+rally212.title,matchPanel212]
  if(sports.kind)return ['球场操作',sportsPanel]
+ if(!seat&&!fly5){
+  const nearby=nearGame212()
+  if(nearby)return nearby
+ }
  if(fly5)return ['返回地面',takeoff5]
- if(!b&&!seat&&inStation21())return ['垃圾站 · 倒垃圾',waste21]
- if(!b&&!seat&&atBin21())return [S.carry21?'前往垃圾站':'白漆垃圾箱 · 收垃圾',waste21]
+ const special=nearby211();if(special)return special
+ if(!b&&!seat&&inStation21())return ['垃圾站 · 扔垃圾',waste21]
+ if(!b&&!seat&&atBin21())return ['白漆垃圾箱 · 扔垃圾',waste21]
  if(!b&&!seat&&isSnow20()&&nearSnow20())return [duty20().snow===7?'启凤楼前 · 雪人':'扫雪 · '+snowCount20()+' / 3',snowMenu20]
  if(!b&&!seat&&nearPond20())return [wintertime?'荷花池 · 冰窗花':'荷花池 · 寻锦鲤',pondMenu20]
  if(nearWest20()&&(sin(yaw5)<-.36||p.x< -42.28))return ['七楼以西 · 相机',westMenu20]
@@ -12316,6 +12854,11 @@ function choose(){
   return ['值日 · 归还工具或换工具',()=>cleanPanel20(m)]
  }
  if(m?.kind==='class')return [m.label+' · 课桌',()=>classPanel(m,nearestDesk(m))]
+ if(b===F15&&f===1)return ['静姝阁 · 一楼',()=>{
+  panel('静姝阁','高一女生宿舍　/　一楼')
+  p14('进门左手边是宿管室，右手边是黑板。走廊两侧的空房间里存放着旧桌椅。')
+  p14('二至四楼为寝室，走廊两端可以上楼。')
+ }]
  if(m?.kind==='bed')return ['寝室 · '+m.label,()=>dormPanel(m)]
  if(b===K20)return [shelfPlace20()===-1?'自助结账 · '+basketText20():'小卖部 · '+(basket20().length?'篮中 '+basket20().length+' 件':'逛逛货架'),shop]
  if(b===A5&&f===2)return ['篮球与百日誓师',gymPanel]
@@ -12347,11 +12890,13 @@ function home(){
 function gymPanel(){
  panel('二楼大礼堂','体育馆　/　双球场')
  main('打篮球',()=>sportStart('basket'),'两块场地 · 4 个篮筐')
+ button('羽毛球与排球',netPanel212,'共用绿场 · 换网或练习')
  if(targets().some(o=>o.kind==='sideline'))button('坐在场边',()=>sitNear('sideline'))
  button('百日誓师',ceremony,'在大屏留下口号')
  p14('拖动瞄准篮筐。按住 J 或投篮按钮，进绿区时松开，投中加 2 分。R 召回。')
 }
 function recall(){
+ if(rally212){matchPanel212();return}
  const t=sports
  if(!t.kind||t.motion20?.shot)return
  const held=t.held
@@ -12381,6 +12926,7 @@ function clickWorld(x,y){
  if(pool20.action)return tapPool20(x,y)
  if(chore20){stopChore20();return}
  if(E15.photo){aim15(x,y);return}if(latched20)return finishDoor20();if(fitUse20)return stopFitting20(true);if(paused5()||fly5||!hud5)return
+ if(rally212){strike212();if(rally212?.disc)releaseDisc212(.69);return}
  if(sports.kind){if(!sports.held&&!sports.motion20?.shot)recall();return}
  if(faucet19)return
  const t=aim19(x,y)
@@ -12400,6 +12946,7 @@ function after(dt){
  by('exit').textContent=glide20?'收好飞机':pool20.action?'离开池边':sports.kind?'结束运动':seat?.kind==='bunk'?'下床':'起身'
 }
 function leave(){
+ hang211()
  stopShop20(true);hideBasket20();refill20()
  if(serving20.shown)serving20.shown.o.visible=false
  stopDining20(true)
@@ -12421,6 +12968,8 @@ function leave(){
  hideMarkers19();stopWater19();resetActor16();stand(true);sportStop();modalClose=null;close();timer=0
 }
 function key(e){
+ if(phone211){if(e.key==='Escape'&&!e.isComposing)close();return true}
+ if(campus211.letter)return true
  if(shopKey20(e))return true
  if(plateKey20(e))return true
  if(fitUse20){
@@ -12709,7 +13258,7 @@ function frame15(dt){
  if(film.play||fly5)hideBasket20()
  if((film.play||fly5)&&serving20.shown)serving20.shown.o.visible=false
  cordPulse20.now.value=clock
- if(sports.kind&&!film.photo&&!film.play)gameLens20(dt)
+ if(sports.kind&&!rally212&&!film.photo&&!film.play)gameLens20(dt)
  if(west20)return westView20(dt)
  if(film.play){
   const u=film.play,t=clamp((clock-u.start)/u.length,0,1),s=t*t*(3-2*t)*(film.points.length-1),i=Math.min(Math.floor(s),film.points.length-2)
@@ -12934,7 +13483,11 @@ function resetActor16(){
 // the navigation radius into the seat. The reverse animation finishes on that tile.
 function staging20(m,x,z,d,n){
  const [ax,az]=m.b.local(x,z),u=(ax-m.x)*m.face,v=az*m.face-threshold19(m)
- if(m.kind==='class'&&d)return [[d.x+.364,d.z+d.side*.566],[d.x+.311,d.z+d.side*.567]]
+ if(m.kind==='class'&&d){
+  if(d.special)return [[d.x+.678,d.z],[d.x+.33,d.z+d.side*.656]]
+  const z=d.z+d.side*(d.col===0||d.col===5?.538:.631)
+  return [[d.x+.311,z],[d.x+.237,z]]
+ }
  if(m.kind==='office'){
   const X=Math.sign(u)*Math.max(.018,deskBank20(m)-1.341)
   return [[X,v],[X-.061*Math.sign(u),v]]
@@ -12978,7 +13531,7 @@ function bunkFrame20(s,k,lie,from,entryYaw,exit=false){
  const lerp=(a,b,u)=>a+(b-a)*u
  if(upper){
   const u=alpha(0,.176),drift=.021*Math.sin(4*pi*lift)*Math.sin(pi*lift)
-  const hipHeight=lerp(.923*sy,b.y+.201,lift-.013*sin(8*pi*lift))
+  const hipHeight=lerp(.923*sy,b.y+.275,lift-.013*sin(8*pi*lift))
   x=lerp(lerp(x0,lx-.299*sign,u),b.x,cross)
   z=lerp(lerp(z0,lz,u)+drift,b.z+.273,transfer)
   y=hipHeight-.031*sin(5*pi*lift)**2+.099*4*cross*(1-cross)
@@ -12987,20 +13540,20 @@ function bunkFrame20(s,k,lie,from,entryYaw,exit=false){
  }else{
   x=lerp(x0,b.x-.219*sign,cross)
   z=lerp(z0,b.z+.07,cross)
-  y=lerp(.923*sy,b.y+.199,sit)
+  y=lerp(.923*sy,b.y+.275,sit)
   yaw=turn16(entryYaw,room,alpha(.04,.769))
  }
- const hLie=b.y+.264
- x=lerp(x,b.x,ease16(lie*1.56))
- z=lerp(z,b.z+.026,lie)
+ const hLie=b.y+.283
+ x=lerp(x,b.x,ease16((lie-.24)*1.68))
+ z=lerp(z,b.z+.026+.427*(1-Math.min(sy,1)),lie)
  y=lerp(y,hLie,lie)
- yaw=turn16(yaw,forward,ease16(lie*1.44))
+ yaw=turn16(yaw,forward,ease16((lie-.204)/.482))
  const [wx,wz]=world(m,x,z)
  const hip=vec(wx,y+h,wz)
  const cameraH=hip.y+.638*sy*(1-lie)+.098*lie
  return {s,upper,k,lie,sit,hip,yaw,lift,cross,transfer,cameraH,exit,toward,room,lx,lz,sign,
   climb:upper?alpha(.043,.211)*(1-alpha(.64,.843)):0,
-  mask:upper&&n%4<2&&k>.674||lie>.308,
+  mask:k>.676||lie>.01,
   mat:b.y+.125+h,slot}
 }
 
@@ -13024,13 +13577,15 @@ function bedPosture20(g,f,dt){
  const loadY=.923-r.joints[0].leg.position.y
  r.body.position.y+=loadY
  const lean=(upper?.168:.104)*sitWeight+.202*climb+.135*sin(pi*cross)
- r.body.rotation.x=-lean
- r.head.rotation.x=lean*.45-.163*climb+.02*sin(clock*1.5)*sitWeight+.124*lie
+ // Support the neck on the pillow rather than rotating the head through the mattress.
+ const rest=ease16((lie-.41)/.59)
+ r.body.rotation.x=-lean-.197*rest
+ r.head.rotation.x=lean*.45-.163*climb+.02*sin(clock*1.5)*sitWeight+.035*rest
  r.head.rotation.y+=.129*lie
  for(const [i,j] of r.joints.entries()){
   const {arm,elbow,leg,calf,foot}=j,side=i*2-1
   arm.position.y+=loadY-.462*(1-cos(lean))
-  arm.position.z-=sin(lean)*.462
+  arm.position.z-=sin(lean+.197*rest)*.462
   leg.position.y=.923
   if(upper){
    let support=0,clear=0
@@ -13075,9 +13630,11 @@ function bedPosture20(g,f,dt){
    reach20(g,i,hand,sitWeight*(upper?f.transfer:1))
   }
   if(lie>.001){
-   leg.rotation.x+=(-.026-leg.rotation.x)*lie
-   leg.rotation.z+=(-side*.017-leg.rotation.z)*lie
-   calf.rotation.x+=(-.056-calf.rotation.x)*lie
+   const release=ease16((lie-.56)/.44),tuck=upper?1:ease16(lie/.194)
+   const angle=(1-lie)*pi*.5+.699*(1-release)-.025
+   leg.rotation.x+=(angle-leg.rotation.x)*tuck
+   leg.rotation.z+=(-side*.017-leg.rotation.z)*tuck
+   calf.rotation.x+=(-.056-1.334*(1-release)-calf.rotation.x)*tuck
    foot.rotation.x+=(.255-foot.rotation.x)*lie
    arm.rotation.x+=(-.015-arm.rotation.x)*lie;arm.rotation.z+=(-.087*side-arm.rotation.z)*lie
    elbow.rotation.x+=(.115-elbow.rotation.x)*lie
@@ -13313,9 +13870,14 @@ function expression19(g,t,dt,speed,state){
  const tired=state==='睡觉'||state==='趴桌'||state==='躺草坪'
  const lookDown=!!serving20.run?.meal||state==='答题'||state==='写字'||state==='打字'||state==='读书'||state==='拆信'
  const spark=state==='比耶'||state==='挥手'||state==='鼓掌'||state==='拍照'
- const smile=spark?1:tired?-.22:lookDown||r.look20.smile===2?-.54:r.look20.smile===1?.82:.08+.13*sin(t*1.71)
+ const smile=state==='打电话'?.42+.14*sin(t*3):spark?1:tired?-.22:lookDown||r.look20.smile===2?-.54:r.look20.smile===1?.82:.08+.13*sin(t*1.71)
  const gain=1-Math.exp(-dt*9)
  r.smile20=(r.smile20??smile)+(smile-(r.smile20??smile))*gain
+ if(r.lips){
+  const speaking=state==='打电话'&&phone211?.talk>clock
+  const v=speaking?.0025*(.58+.42*sin(21*t)):.00015*sin(t*2.8)
+  r.lips.position.y+=(-v-r.lips.position.y)*gain
+ }
  if(r.lips){
   const array=r.data.lips20.attributes.position
   r.restMouth20??=array.array.slice()
@@ -13332,7 +13894,8 @@ function expression19(g,t,dt,speed,state){
  }
  const gazeX=clamp(.00128*sin(t*1.96)+.00038*cos(t*5.13)+(r.gaze20||0),-.0036,.0036)
  r.iris.position.x+=(gazeX-r.iris.position.x)*(1-Math.exp(-dt*17))
- r.iris.position.y=lookDown?-.00112:.00029*sin(t*1.52);r.iris.position.z=-.0002
+ const focusY=lookDown?-.00112:.00029*sin(t*1.52)
+ r.iris.position.y+=(focusY-r.iris.position.y)*(1-Math.exp(-dt*15));r.iris.position.z=-.0002
  eyelid20(r,dt,t,tired,lookDown,state)
  const power=clamp(speed*.42,0,1)
  if(r.tail){
@@ -13350,7 +13913,10 @@ function expression19(g,t,dt,speed,state){
   }
  }
  if(r.fringe){
-  r.fringe.rotation.x=.006+.012*sin(t*1.802)+.045*power*sin(phase*2-.35)
+  const inertia=Math.min(dt,.048),goal=.006+.012*sin(t*1.802)+.045*power*sin(phase*2-.35)+clamp((power-(r.prevP211??power))*.26,-.073,.073)
+  r.prevP211=power
+  r.fringeV211=((r.fringeV211||0)+(goal-r.fringe.rotation.x)*inertia*287)*Math.exp(-15*inertia)
+  r.fringe.rotation.x+=r.fringeV211*inertia
   r.fringe.rotation.z=.012*sin(t*2.24)+.043*power*sin(phase-.17)
  }
  if(state==='站立'||state==='预览'){
@@ -13492,7 +14058,7 @@ function actionPose16(g,state,t,amt,sitting,lying,dt,walking){
  const moving19=state==='跑步'||state==='走路'||state==='带球'||state==='上楼'||state==='下楼'
  if(r.prev19!==state){r.prev19=state;r.changed19=clock}
  const response19=(moving19?36:19)*(1-.46*(1-ease16((clock-r.changed19)/.18)))
- const smoothing=dt<=0||A16.elapsed<.04?1:1-Math.exp(-dt*response19)
+ const smoothing=dt<=0||A16.elapsed<.04||A16.bed20?.lie>.001?1:1-Math.exp(-dt*response19)
  r.parts.forEach((o,i)=>{
   let [v,q]=r.old[i];o.position.lerp(v,1-smoothing);o.quaternion.slerp(q,1-smoothing);v.copy(o.position);q.copy(o.quaternion)
  })
@@ -13540,9 +14106,10 @@ function surface20(x,z,ground){
   const dx=u-flight.x,L=-v-flight.start
   if(Math.abs(dx)>=flight.sw*.5||L<0||L>flight.depth-.06)continue
   const f=clamp(L/flight.run,0,1),step=b.H/(flight.count*2)
-  const floor=Math.round((ground-b.base)/b.H-(dx>0?1-f*.5:f*.5))
+  const returning=flight.split?Math.abs(dx)>flight.sw*.19:dx>0
+  const floor=Math.round((ground-b.base)/b.H-(returning?1-f*.5:f*.5))
   if(floor<0||floor>=b.n-1)break
-  const tread=dx>0?2*flight.count-Math.floor(f*flight.count):Math.min(flight.count,1+Math.floor(f*flight.count))
+  const tread=returning?2*flight.count-Math.floor(f*flight.count):Math.min(flight.count,1+Math.floor(f*flight.count))
   return b.base+floor*b.H+tread*step+.01
  }
  if(b.kind==='school'&&Math.abs(u)>b.mid&&Math.abs(v)>b.cH&&A16.model.visible){
@@ -13809,12 +14376,14 @@ function actorView16(dt){
  diningPose20(g,sit,dt)
 
  shopPose20(g,dt)
- if(sports.kind)athletePose20(g,state,dt)
+ if(rally212)playerHit212(g)
+ else if(sports.kind)athletePose20(g,state,dt)
  if(g.rig16.tail)hairContact20(g,dt,lie)
  if(bedFrame20?.mask)fillQuilt20(a,g,bedFrame20)
  let lift=state==='投篮'&&!sports.kind?.17*Math.sin(pi*clamp(age/.64,0,1)):0
  g.position.y+=lift
  g.visible=true
+ if(phone211)receiver211(g)
  const shadow=a.shadow;shadow.visible=(!seat||approachWalk20)&&lie<.2
  shadow.position.set(base.x,feet4.floor+.017,base.z)
  shadow.material.opacity=.61/(1+Math.max(0,base.y-feet4.floor)*1.8)
@@ -13891,6 +14460,13 @@ function actorView16(dt){
  }
  if(first&&withTray20())eatLens20(cam,g)
  if(first&&withBasket20())storeLens20(cam,g)
+ if(phone211){
+  first=false
+  const d=phone211.d,portrait=innerWidth<innerHeight
+  cam.position.set(d.x+.52,1.67,d.z-2.042)
+  cam.lookAt(vec(d.x+(portrait?.63:1.027),portrait?1.012:1.34,d.z))
+ }
+ if(rally212){first=false;gameCamera212()}
  g.rig16.head.visible=!first
  g.rig16.body.visible=!(first&&(pitch5<-.524||withBasket20()||withTray20()||bell20.run?.t||chore20?.t>0||activeStudy20))
  if(first)g.rig16.pack.visible=false
@@ -13904,12 +14480,12 @@ function actorView16(dt){
 }
 
 
-const default16=()=>({name:'一中校友',year:2023,finish:2026,gender:0,hair:0,tint20:0,smile:0,skin:1,build:1,face:1,brow:0,uniform:1,glasses:false,watch:true,bag:true,bagColor:1,shoe:0,height:174,grade:1,num:1,desk:32,dorm:0,bed:1,locker:1})
-const options16={gender:1,hair:8,tint20:2,smile:2,skin:3,build:2,face:2,brow:1,uniform:1,bagColor:3,shoe:1,height:195,grade:3,num:20,desk:41,dorm:dorms5.length-1,bed:7,locker:8,year:2110,finish:2119}
+const default16=()=>({boarding:true,name:'一中校友',year:2023,finish:2026,gender:0,hair:0,tint20:0,smile:0,skin:1,build:1,face:1,brow:0,uniform:1,glasses:false,watch:true,bag:true,bagColor:1,shoe:0,height:174,grade:1,num:1,desk:32,dorm:0,bed:1,locker:1})
+const options16={gender:1,hair:8,tint20:2,smile:2,skin:3,build:2,face:2,brow:1,uniform:1,bagColor:3,shoe:1,height:195,grade:3,num:20,desk:43,dorm:dorms5.length-1,bed:7,locker:8,year:2110,finish:2119}
 function cleanProfile16(value){
  const a=default16()
  for(let [key,max] of Object.entries(options16))if(Number.isInteger(value?.[key]))a[key]=clamp(value[key],({height:150,grade:1,num:1,locker:1,year:1877,finish:1878})[key]||0,max)
- for(let k of ['glasses','watch','bag'])if(typeof value?.[k]==='boolean')a[k]=value[k]
+ for(let k of ['glasses','watch','bag','boarding'])if(typeof value?.[k]==='boolean')a[k]=value[k]
  if(typeof value?.name==='string'&&value.name.trim())a.name=value.name.trim().slice(0,14)
  a.finish=Math.max(a.finish,a.year+1)
  return a
@@ -13921,7 +14497,7 @@ function publicLook16(value){
 const myClass16=a=>classes5.find(m=>m.grade===a.grade&&m.num===a.num)
 function idLine16(a){
  const m=myClass16(a),q=dorms5[a.dorm]
- return m.label+' · '+deskName(m.seats13[a.desk])+'　'+q.b.name+' '+q.num+' · '+bedInfo(q,a.bed).label
+ return m.label+' · '+deskName(m.seats13[a.desk])+(a.boarding?'　'+q.b.name+' '+q.num+' · '+bedInfo(q,a.bed).label:'　走读')
 }
 function return16(){
  const a=A16.style,m=myClass16(a),d=m.seats13[a.desk],q=dorms5[a.dorm]
@@ -13937,7 +14513,7 @@ function return16(){
 function editor16(first){
  if(film.photo||A16.editor)return
  const a={...A16.style}
- A16.editor=true;panel(first?'欢迎回到凤城一中':'我的学生证','凤城一中　 /　校园档案　·　V21')
+ A16.editor=true;panel(first?'欢迎回到凤城一中':'我的学生证','凤城一中　 /　校园档案　·　V21.1')
  veil.classList.add('profile16')
  const frame=node('div',null,body,'photo16'),form=node('section',null,body,'form16'),foot=node('footer',null,body,'submit16')
  let label=node('span','',foot)
@@ -14034,7 +14610,12 @@ const display={
  const list=(n,fn,j=0)=>Array.from({length:n},(_,i)=>[i+j,fn(i+j)])
  title('我的班级与座位')
  const classroom=line()
- select(classroom,'grade',list(3,k=>'高'+cn5(k),1));select(classroom,'num',list(20,k=>k+' 班',1));select(classroom,'desk',list(42,i=>deskName(classes5[0].seats13[i])))
+ select(classroom,'grade',list(3,k=>'高'+cn5(k),1));select(classroom,'num',list(20,k=>k+' 班',1));select(classroom,'desk',list(44,i=>deskName(classes5[0].seats13[i])))
+ title('住宿方式')
+ const lodging=node('select',null,line());lodging.setAttribute('aria-label','住宿方式')
+ for(let name of ['住宿生','走读生'])node('option',name,lodging)
+ lodging.selectedIndex=a.boarding?0:1
+ lodging.onchange=()=>{a.boarding=lodging.selectedIndex===0;label.textContent=idLine16(a)}
  title('我的寝室与柜号')
  select(line(),'dorm',dorms5.map((m,i)=>[i,m.b.name+' · '+m.num+' 室']))
  const bedroom=line();bedroom.style.marginTop='8px'
@@ -14073,6 +14654,8 @@ function key16(e){
  return false
 }
 function init16(){
+ prepareGames212()
+ campus211.quilt.visible=S.airing211===true
  const a=A16,first=!S.profile16
  a.localId=S.localId16||('fc-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2))
  S.localId16=a.localId
@@ -14083,7 +14666,7 @@ function init16(){
   if(!a.third||paused5()||fly5)return
   e.preventDefault();a.distance=clamp(a.distance+e.deltaY*.0036,1.06,6.5)
  },{passive:false})
- if(first&&!location.hash)editor16(true)
+ admission211(first)
 }
 
 for(let m of [Q5,Z5].flatMap(b=>b.rooms.flat()))if(m.monitors19)drawerRig20(m)
@@ -14119,10 +14702,11 @@ window.FC1Campus=Object.freeze({
 })
 return {frame15,after,shiftSash20,syncFittings20,sportHint20(){
  if(glide20)return 'J 蓄力投掷　·　R 回到起点　·　Esc 收好飞机'
+ if(rally212)return 'A / D 横移　·　J '+(rally212.disc?'蓄力投掷':'挥拍或接球')+'　·　E 暂停　·　Esc 结束'
  if(!sports.kind)return ''
  const tip=sports.kind==='foot'?'J 射门':'J 投篮　·　K 换手'
  return 'E 球场　·　'+tip+'　·　R 召回或转向　·　Esc 结束'
-},nextWarm20,lensStep20:()=>west20?west20.vfov*.01745/west20.height:0,prepareRoom20,waterPass20,avatar20:()=>A16.model,busy:()=>locked||!veil.hidden||!markers19.hidden,key,leave,resting:()=>!!seat||!!A16.back||!!pool20.action||!!glide20||!!west20||!!sports.motion20?.shot||!!bell20.run||!!leafTrip20||!!faucet19||lift20.lock||!!washing20||!!chore20||!!chalkActor20||!!latched20||!!fitUse20||!!serving20.run||!!shopping20.run,view,tick(dt){
+},nextWarm20,lensStep20:()=>west20?west20.vfov*.01745/west20.height:0,prepareRoom20,waterPass20,avatar20:()=>A16.model,busy:()=>campus211.letter||locked||!veil.hidden||!markers19.hidden,key,leave,resting:()=>!!rally212||!!seat||!!A16.back||!!pool20.action||!!glide20||!!west20||!!sports.motion20?.shot||!!bell20.run||!!leafTrip20||!!faucet19||lift20.lock||!!washing20||!!chore20||!!chalkActor20||!!latched20||!!fitUse20||!!serving20.run||!!shopping20.run,view,tick(dt){
  paperFlight20(dt)
  tickLeaf20(dt)
  tickShop20(dt)

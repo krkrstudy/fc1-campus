@@ -504,7 +504,7 @@
     }
     const organic=seed=>.55*sin(seed*3.4781)+.26*cos(seed*1.72)+.19*sin(seed*11.15)
     for(const side of [-1,1]){
-     const broad=side*seam<0,count=broad?20:13
+     const broad=side*seam<0,count=broad?23:15
      for(let j=0;j<count;j++){
       const t=(j+.5)/count,noise=organic(j+7.14*side),f=organic(9.56*side+t*14)
       const A=side*.1-seam,wave=organic(t*23.47)
@@ -573,11 +573,18 @@
        path[3][0]+=.0047*side;path[4][0]+=.006*side
        path[3][2]-=.007;path[2][2]-=.006
       }
-      const width=line*(.853+.24*f+(broad?.16:0))
+      // Vary the split tips by tuft while keeping the hairline close to the scalp.
+      path[5][1]+=.0043*organic(3.17*j+side*1.9)
+      path[4][0]+=.0035*f;path[5][0]+=.0046*noise
+      const width=line*(.828+.20*f+(broad?.13:0))
       const tone=j%5===2?strand20:satin20
       // Shape the clumps with a thinning fan of wisps, and a few strands along each ridge.
       const rad=(p,t)=>[p.x*.93,(p.y-1.622)*.54,p.z-.011]
       lock20(path,width,tone,rad,21,.97)
+      if(j%3===1){
+       const fly=path.slice(1).map(([x,y,z,w],i)=>[x+.0038*side*i,y+.006*sin(pi*i/4)-.003*i,z-.003*sin(i),w*.84])
+       lock20(fly,.00121,strand20,rad,12,.74)
+      }
       for(let n=0;n<2;n++){
        let r=width*(n?.435:-.26),m=path.map(([x,y,z,R],i)=>{
         const thin=i===5
@@ -1771,8 +1778,6 @@ function grounds(){
  courts5()
  arc(0,7,9,0,tau,.16,white,.082,60);box(0,.082,7,.18,.016,62,white)
  for(let j=0;j<6;j++)box(-26+j*.45,.065,46,.15,.015,8.7,white)
- for(let k of [-1,1])for(let i=0;i<3;i++)box(k*26,.10+i*.19,-43.45-i*.79,34,.2+i*.38,.78,stone)
- for(let k of [-1,1])for(let i=0;i<3;i++)wall(26*k,-43.45-i*.79,34,.78,.20+i*.38)
  const tc=tableCourt43
  box(tc.x,.014,tc.z,tc.w,.018,tc.d,0x96b4a7)
  for(let x of tc.cols)for(let z of tc.rows){
@@ -1785,12 +1790,13 @@ function grounds(){
  flush()
 }
 function flag4(){
- cyl(21.91,7,-46,.075,.14,14,stone);cloth4()
- for(let i=0;i<3;i++){box(21.91,.14+i*.29,-46,3-i*.6,.3,2.6-i*.6,stone);wall(21.91,-46,3-i*.6,2.6-i*.6,.29*(i+1))}wall(21.91,-46,.18,.18)
+ cyl(21.91,7,-24,.075,.14,14,stone);cloth4()
+ flagBase211()
  flush()
 }
 const trees=[]
 function tree(x,z,h,kind){
+ if(x>106&&x<110&&z>-30&&z< -17&&kind==='elm'){trees.push([x,z,h,kind]);return}
  if(z>57&&z<66&&Math.abs(x-60)<7.1)return
  if(x>109&&z>-36.5&&z< -10.6&&x<114)return
  if(x>20&&x<44&&z< -100&&z> -116)return
@@ -1815,8 +1821,8 @@ function green(){
  for(let [x,z,h,kind] of [
  [21,-68,3.62,"votive"],[-58,-52,8],[-59,-59,10,'tall'],[-58,-66,8,'red'],[-58,-76,11],[-53,-77,8],[-42,-77,9],[-30,-77,7,'red'],
  [-48.5,-52,9,'elm'],[-43.6,-57,7,'willow'],[-41.3,-72,8],[-26,-72,6],[-21,-71,8],[-14,-73.3,8,'red'],
- [-20.4,-57,8,'willow'],[-51,-64,10],[-47.3,-47,7.1],[-17,-46.3,8.7],[-12.92,-60.85,14.6,'tall'],[-9.4,-63,8.3],[-9.4,-69,7.9],
- [12.28,-61.78,13.95,'tall'],[9,-64,7.4],[9,-69,9.1],[14,-46.8,8.9],[29,-47,8.5],[14,-72.3,9],[25,-72.6,8,'red'],[29,-66,7],[29,-78,8],[32,-54,9],
+ [-20.4,-57,8,'willow'],[-51,-64,10],[-46.11,-47.94,7.1],[-16.24,-48.1,8.7],[-12.92,-60.85,14.6,'tall'],[-9.4,-63,8.3],[-9.4,-69,7.9],
+ [12.28,-61.78,13.95,'tall'],[9,-64,7.4],[9,-69,9.1],[15.97,-48.1,8.9],[25.02,-47.98,8.5],[14,-72.3,9],[25,-72.6,8,'red'],[29,-66,7],[29,-78,8],[32,-54,9],
   [-97,-60,9],[-97,-72,8],[-97,-79,8]
  ])tree(x,z,h,kind)
  for(let x of [-51,-32,-15,15,32,57])for(let z of [-115,-106])if(x!==-51||z!==-106)tree(x,z,5+rnd()*4)
@@ -1861,7 +1867,7 @@ gym18();east18();planters21();green();shop4(0,-122,24,10,4.2,'一中小卖部')
  await FCStart20.step('校园绿地',38)
 teacherStone42(20.8,-60.32);flush();parks18();flowerBeds4()
  await FCStart20.step('道路和树木',41)
-site5();paths7();annex7();rear7();plantGardens43();district7();build21()
+site5();paths7();annex7();rear7();district7();build21();campusExtras211();plantGardens43()
  renderer.shadowMap.needsUpdate=true
 }
 const particles=new T.BufferGeometry(),snowArray=new Float32Array(1750*3)
@@ -2148,8 +2154,8 @@ function southExit8(){
 function kuixingCourt(){
  flush();southExit8();flush()
  const marker=walls.length,o=group5(campus,103,0,towerZ7,-pi/2)
- o.name='魁星楼 · 粉墙黛瓦'
- const H=2.46,ivory=0xeeeae0,tile=0x43484a
+ o.name='魁星楼 · 灰砖木门'
+ const H=2.46,ivory=0xa09d94,tile=0x43484a
  function sill(x,len,z){
   box(x,.142,z,len,.277,.346,0xa6a6a0)
   box(x,.296,z,len,.047,.369,0x828688)
@@ -2177,13 +2183,15 @@ function kuixingCourt(){
    box(s*7.36,.157,3.06,.378,.313,21.88,0x949794)
    box(s*7.36,H+.093,3.06,.535,.192,22.14,tile);wall(s*7.36,3.06,.36,21.88)
    let v=s===1?-5.75:7.77
+   if(s>0)continue
    box(s*5.39,.232,v,2.92,.451,2.93,0x675344);box(s*5.39,.445,v,2.976,.085,2.977,0x946c51)
    box(s*5.39,.492,v,2.46,.033,2.46,0x50422f)
-   tree(103-v,towerZ7+5.39*s,9.6,'elm');wall(s*5.39,v,2.95,2.95,.47)
+   if(s<0){tree(103-v,towerZ7+5.39*s,9.6,'elm');wall(s*5.39,v,2.95,2.95,.47)}
   }
   box(0,H*.5,-7.85,14.72,H,.3,ivory);sill(0,14.72,-7.85);wall(0,-7.85,14.72,.3)
   box(0,.031,3.06,14.72,.038,21.84,0xcbc5b7)
   for(let j=0;j<11;j++)for(let i=-2;i<=2;i++)box(i*.695,.043,6.481+.816*j,.686,.015,.803,(j+i)%2?0xbab8ae:0xb3b1a8)
+  courtGate211(o)
   pagoda4(0,0)
  },true)
  for(let w of walls.slice(marker)){
@@ -2265,11 +2273,12 @@ function calligraphy41(y,z){
 const qfDoors41=[]
 function slideQF41(){
  if(room)return
- const t=clamp((3.67-Math.hypot(p.x,p.z+81.4))/1.93,0,1)
+ const t=p.y>3.55?0:clamp((3.81-Math.hypot(p.x,p.z+81.13))/2.12,0,1)
  for(const leaf of qfDoors41){
+   leaf.matrixAutoUpdate=true
    const gate=leaf.userData.rear19
    if(gate){
-    let k=clamp((3-Math.hypot(p.x-gate.x,p.z+100))/1.685,0,1)
+    let k=p.y>2.79?0:clamp((3-Math.hypot(p.x-gate.x,p.z+100))/1.685,0,1)
     leaf.position.x=gate.s*gate.w*(.5+k*k*(3-2*k))
     continue
    }
@@ -4879,9 +4888,9 @@ function ling4(){
     box(b,p0+.399,z+s*(d-.08),.275,.131,.397,red)
     rosette(b,p0+.40,z+s*(d+.127),.132,.129,s)
    }
-   if(!part){
-    const y=5.575,q=z+s*2.67
-    for(let a of S)box(a*1.3,6.67,z+s*2.64,.162,.91,.44,0x603328)
+   if(!part&&s>0){
+    const q=z+2.67
+    for(let a of S)box(a*1.3,6.67,z+2.64,.162,.91,.44,0x603328)
     if(s>0){
      const cy=5.655
      box(0,cy,q,4.806,1.536,.249,0x251819)
@@ -4893,10 +4902,6 @@ function ling4(){
      }
      face(ebony43(),false)(0,cy,q+.191,4.595,1.38)
      goldScript43(work,cy-.049,q+.192)
-    }else{
-     box(0,y,q,3.945,1.384,.24,0x482a1d)
-     box(0,y,q+s*.12,3.892,1.333,.059,bright)
-     face(lacquer(),false)(0,y,q+s*.159,3.881,1.309,s)
     }
    }
   }
@@ -5213,10 +5218,10 @@ function garden4(){
  slab18(winter,edge.map(([u,v])=>[u+x,v+z]),.41,0xa4c9d7,'荷塘 · 冬冰')
  dest=campus
  // The arcade opens toward the water on the track side.
- const pos=(a,r)=>[x+r*sin(a),z-6.78+r*cos(a)],steps=12,d=1.915/steps
+ const pos=(a,r)=>[x+r*sin(a),z-7.64+r*cos(a)],steps=12,d=1.915/steps
  for(let i=0;i<=steps;i++){
   const a=-.9575+i*d,b=a+d
-  for(let r of [15.97,18.79]){
+  for(let r of [15.97,18.14]){
    const [X,Z]=pos(a,r)
    cyl(X,.17,Z,.315,.358,.344,0x9a998d,12);cyl(X,1.858,Z,.144,.186,3.05,0xe7e1d5,20)
    cyl(X,3.365,Z,.282,.214,.24,0xf3eedd,12);wall(X,Z,.344,.344)
@@ -5234,12 +5239,14 @@ function garden4(){
   if(i===steps)continue
   for(let j=0;j<5;j++){
    let c=a+d*(j+.5)/5
-   lintel18(...pos(c,15.49),...pos(c,19.25),3.794,.203,.128,0xf6efdc)
+   lintel18(...pos(c,15.49),...pos(c,18.49),3.794,.203,.128,0xf6efdc)
   }
-  if(i%2===1)seat18(...pos(a+d*.5,18.27),a+d*.5,'荷花池长椅')
+  if(i%2===1)seat18(...pos(a+d*.5,17.62),a+d*.5,'荷花池长椅')
  }
  for(let i=0;i<6;i++){
-  const [X,Z]=pos((i-2.5)*.24,20.01)
+  // Only the ends of the arcade have clearance behind the stands.
+  if(i!==0&&i!==5)continue
+  const [X,Z]=pos((i-2.5)*.24,19.36)
   shrub43(X,.087,Z,1.77,.61,1.02,4)
  }
  flush()
@@ -5256,10 +5263,10 @@ function parks18(){
   lintel18(X+cos(a),Z+sin(a),X+5.89*cos(a),Z+5.89*sin(a),.092,.014,.031,0x9e917e)
  }
  for(let sign of [-1,1]){
-  for(let t=-13;t<=13;t++)for(let k=0;k<=6;k++){
+  for(let t=-13;t<=12;t++)for(let k=0;k<=6;k++){
    let dx=sign*(2.53+1.72*k),dz=t
    if(dx*dx+dz*dz<44||Math.hypot(X+dx-21,Z+dz+68)<3.47)continue
-   if(k===0||k===6||Math.abs(t)===13||k===1&&Math.abs(t)>6&&t%2===0)shrub43(X+dx,.103,Z+dz,.997,.61,.74,5)
+   if(k===0||k===6||t===-13||t===12||k===1&&Math.abs(t)>6&&t%2===0)shrub43(X+dx,.103,Z+dz,.997,.61,.74,5)
   }
   for(let t of [-10.65,10.65])for(let k=0;k<3;k++){
    let x=X+sign*(4.69+2.91*k),z=Z+t
@@ -5270,11 +5277,6 @@ function parks18(){
  for(let k=0;k<10;k++){
   let x=-43.8+k*2.26
   shrub43(x,.125,-77.55,1.31,.695,.901,5);shrub43(x,.126,-66.82,1.32,.66,.78,3)
- }
- for(let s of [-1,1])for(let i=0;i<2;i++){
-  let x=s*(20.11+11.17*i)
-  box(x,.203,-44.39,2.49,.41,2.19,0xb4b096)
-  shrub43(x,.415,-44.39,1.51,1.23,1.38,5)
  }
  for(let side of [-1,1])for(let i=0;i<11;i++){
   let x=side*4.68,z=-51.38-2.46*i
@@ -5290,7 +5292,11 @@ const lawns18=[
  [-14.21,-61.1,5.94,28.6],[-9.25,-62.2,2.77,28.72],[9.17,-60.53,2.81,27.43],[12.97,-60.53,4.51,26.8],
  [17.03,-50.68,3.72,7.77],[17.03,-70.05,3.72,6.93],[24.67,-50.68,3.72,7.77],[24.67,-70.05,3.72,6.93],
  [30.34,-60.45,7.37,26.8],[36.24,-69.3,3.27,9.67],[36.17,-50.29,3.15,6.66]
-]
+].map(([x,z,w,d])=>{
+ // The last riser ends at -47.14. Keep even the outer blades inside the garden.
+ const trim=Math.max(0,z+d*.5+47.67)
+ return [x,z-trim*.5,w,d-trim]
+})
 function half18(x,z,t,e){
  const line=0xeee8d6,steel=0x23614d
  box(x,.078,z+19.27*e,12.88,.012,12.59,0xad5548)
@@ -5345,9 +5351,7 @@ function gym18(){
   box(x,15.336,z,3.07,.124,.79,0xabbfca,0,0,-s*.046)
   for(let j=-1;j<=1;j++)box(x+j*.958,15.409-j*.044*s,z,.898,.068,.604,0x7c969e,0,0,-s*.046)
  }
- box(-79,.052,-44.36,7.81,.085,5.91,0xb5b0a8)
- for(let s of wings5)box(-79+s*1.087,1.373,-44.3,.155,2.78,5.54,0xd1cbb8)
- box(-79,2.701,-44.28,2.3,.18,5.57,cream)
+ gymVest211(P)
  // The second-year residence has its own deep entrance canopy.
  const Z=-61.7
  box(45.23,4.214,Z,5.41,.205,8.78,0x48545b)
@@ -7038,18 +7042,6 @@ function gamesField4(){
   })
   
  }
- for(let s of S){
-  for(let j=0;j<3;j++){
-   const y=.2+.38*j,z=-43.45-j*.79
-   box(26*s,y-.034,z+.38,34,.069,.08,0x867d70)
-   for(let k=0;k<34;k++){
-    let x=s*(9.5+k)
-    box(x,y+.004,z,.019,.011,.78,0x9a9590)
-    if(k%8<2)box(x,y+.009,z+.285,.988,.014,.055,0xf7d36e)
-    else for(let q of S)box(x+q*.245,y+.013,z,.458,.029,.489,j===1?0x8baebe:0x557e97)
-   }
-  }
- }
  flush()
 }
 function flowerBeds4(){
@@ -7078,13 +7070,19 @@ function cloth4(){
  cloth.onBeforeCompile=s=>{
   s.uniforms.flagwind=wind4
   s.vertexShader='uniform float flagwind;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
-    float f=position.x/3.6;
-    transformed.z+=f*(.235*sin(7.6*f-.35*position.y-flagwind*2.4)+.081*sin(15.0*f-flagwind*3.9+.21*position.y));
-    transformed.y+=f*(.063*sin(6.*f-flagwind*2.4)-.175);`)
+    float u=position.x/3.6;
+    float gust=smoothstep(.32,.90,sin(flagwind*.34));
+    float a=gust*.935;
+    float drop=sqrt(1.-a*a);
+    float fold=sin(19.*u+position.y*3.2-flagwind*(.13+gust*2.));
+    transformed.x=.023+u*(.196+3.36*a)+.040*u*fold;
+    transformed.y=position.y-u*(3.15*drop+.095)+.071*u*gust*fold;
+    transformed.z=u*(.075+.105*drop)*fold+.173*gust*u*sin(7.6*u-flagwind*2.4);
+`)
  }
  let g=new T.PlaneBufferGeometry(3.6,2.4,40,10);g.translate(1.8,-1.20,0)
- let m=new T.Mesh(g,cloth);m.position.set(21.99,13.87,-46);campus.add(m)
- ball(21.91,14.08,-46,.121,.142,.121,0xd8b35e,1)
+ let m=new T.Mesh(g,cloth);m.position.set(21.99,13.87,-24);campus.add(m)
+ ball(21.91,14.08,-24,.121,.142,.121,0xd8b35e,1)
 }
 
 
@@ -7106,7 +7104,7 @@ function ground4(x,z){
  return d<33?wintertime?.124:.088:d<43.5?.058:.028
 }
 function height4(x,z){
- if(!room&&x> -95.78&&x< -62.22&&z>=-46.82&&z<-40.88-.335*(x+79))return Math.abs(x+79)>.86?Infinity:.089
+ if(!room){const y=outdoor211(x,z)??floor211(x,z);if(y!=null)return y}
  if(!room){const y=height5(x,z);if(y!=null)return y}
  if(!room&&(x>(z> -36.2&&z< -4.6?133:114)||x< -103||z>89||z< -135))return Infinity
  if(!room&&x<-49.88&&Math.abs(Math.hypot(x+50,z-7)-44.68)<.281)return Infinity
@@ -7847,9 +7845,9 @@ const Z5=base5('z','致远楼',68.5,-92,45,16,6,.087,3.26,0,'school',1.72,1.24)
 const M5=base5('m','思齐楼',103,-99.72,41.8,13.2,5,.52,3.16,-1,'dorm')
 const F35=base5('f3','洲慎居',103,-57.92,41.8,13.2,5,.52,3.16,-1,'dorm')
 const F25=base5('f2','惠然堂',54.4,-61.7,41.8,13.4,4,.52,3.16,-1,'dorm')
-const F15=base5('f1','静姝阁',-74.6,-105.2,41.8,12.8,5,.52,3.16,0,'dorm')
+const F15=base5('f1','静姝阁',-74.6,-105.2,41.8,12.8,4,.52,3.16,0,'dorm')
 const T5=base5('staff','教师食堂',75.33,-65.6,7.8,29.6,1,.12,3.94,1,'staff',0,1.1)
-const A5=base5('gym','体育馆',-79,-70,33,46,2,.091,4.16,0,'gym',1.23,1.2)
+const A5=base5('gym','体育馆',-79,-70,33,46,2,.091,4.16,0,'gym',1.23,2.76)
 const K20=base5('store','一中小卖部',0,-122,24,10,1,.087,4.113,0,'store',1.496,.976)
 function cn5(n){return n<10?'〇一二三四五六七八九'[n]:(n>=20?'二':'')+'十'+(n%10?cn5(n%10):'')}
 const majors5=n=>n<=15?'物化生':'历政地'
@@ -7861,6 +7859,7 @@ function schedule5(b){
  b.stairs=[-(b.w-sw)/2,(b.w-sw)/2];if(!dorm)b.stairs.push(0)
  for(let f=1;f<=b.n;f++){
   let list=[]
+  if(b===F15&&f===1){b.rooms.push(list);continue}
   for(let s of wings5)for(let face of [1,-1])for(let j=0;j<N;j++){
    let x=s*(mid+step*(j+.5)),grade=high?3:s<0?1:2
    const k=s<0?N-1-j:N+j
@@ -7903,7 +7902,10 @@ for(let f=0;f<5;f++)for(const s of wings5){
  }
 }
 const deskBank20=m=>Math.max(1.329,m.w*.265)
-const rowGap20=w=>(w-2.874)/6
+// One layout for furniture, books, seating, steering and collision.
+const deskFront212=1.754,deskPair212=1.866
+const deskAcross212=col=>(Math.floor(col/2)-1)*deskPair212+(col%2?.302:-.302)
+const rowGap20=w=>(w-deskFront212-1.292)/6
 const threshold19=m=>m.front19||m.b.cH
 const inRoom19=(m,x,z)=>Math.abs(x-m.x)<m.w*.5&&m.face*z>=threshold19(m)-.05&&m.face*z<threshold19(m)+m.d+.208
 const rooms19=[],pass19=Q5.mid+3.5*Q5.step
@@ -8266,6 +8268,7 @@ function decor19(m,o){
   let A=r+(m.kind==='class'?2.046:1.163),B=w-.388
   const t=phrases19[(m.f+m.j+(m.face>0?3:0)+(m.x<0?2:0))%phrases19.length]
   const L=Math.min(B-A-.143,t.length*.255+.45)
+  if(m.kind==="class"&&(m.num+m.grade)%3){major211(o,(A+B)/2,m.num+m.grade*2);return}
   box((A+B)/2,1.542,-.092,L+.053,.387,.038,0x937e59)
   text5(o,t,(A+B)*.5,1.541,-.115,L,.349,'#883323','#f7efd9',pi)
  }
@@ -8766,6 +8769,7 @@ function outside5(b){
     }
     box(0,y+.011,z,b.w+.18,.1,.253,0xc4c2b9)
     if(s5)continue
+    if(!f&&b===F15)for(let s of wings5)for(let i=0;i<4;i++)pane(s*(3.35+4.12*i),y+1.646,z,side,2.769,1.823)
     for(let m of b.rooms[f].filter(a=>a.face===side)){
      let x=m.x
      pane(x,y+1.633,z,side,m.w-.449,1.789)
@@ -9039,14 +9043,8 @@ function badge5(m,o){
  let xp=u-w*.5-.203
  box(xp,2.233,-.097,.231,.606,.08,0x313847)
  medallion5(o,xp,2.233,-.141,.207,.577,pi,m.sub)
- const screen20=x+1.343,xf=(u+w*.5+1.143+m.w*.5-.363)/2
- for(let s of wings5){
-  rod5(xf,2.669,-.123,xf+s*.255,2.512,-.123,.004,0xa4773c,4)
-  rod5(xf+s*.253,2.535,-.121,xf+s*.253,2.245,-.123,.007,0xc88b22)
-  cyl(xf+s*.253,2.257,-.127,.013,.025,.101,0xf7b231,7)
- }
- box(xf,2.508,-.118,.521,.019,.02,0xffc047)
- face5(o,xf,2.191,-.122,.566,.68,flag5(),pi)
+ const screen20=x+.58,xf=(u+w*.5+1.143+m.w*.5-.363)/2
+ banner211(o,u+w*.5+.753)
  box(screen20,1.425,-.126,.629,.443,.089,0x202125);box(screen20,1.656,-.133,.123,.052,.072,0x222629)
  m.display20=face5(o,screen20,1.424,-.176,.568,.355,classScreen5(m),pi)
 }
@@ -9081,10 +9079,10 @@ function divider5(o,m){
   box(J,2.25,0,G,.78,.145,pottery5)
   for(let s of wings5){
    const x=J+s*(V+G)*.5
-   for(let t of [-1,0,1])box(x+V*.5*t,2.25,0,.042,.76,.145,0xc3c5c3)
+   for(let t of [-1,0,1])box(x+V*.5*t,2.25,0,.052,.76,.145,0xf3f4f2)
    face5(o,x,2.25,0,V,.76,glass5)
   }
-  box((A+K)*.5,2.348,0,K-A,.04,.097,0xbac4c6)
+  box((A+K)*.5,2.633,0,K-A,.04,.097,0xf7f4ea)
 
  }
  for(let x of [L,R]){
@@ -9108,7 +9106,7 @@ function divider5(o,m){
   for(let s of wings5){
    let x=s*(G+V)/2
    face5(o,x,1.842,d-.095,V,1.899,window5(),pi).name=s>0?'paneR19':'paneL19'
-   for(let j of [-1,0,1])box(x+j*V*.5,1.846,d-.129,.062,1.934,.11,0xe8ebec)
+   for(let j of (m.kind==="class"?[-1,1]:[-1,0,1]))box(x+j*V*.5,1.846,d-.129,.062,1.934,.11,0xe8ebec)
    for(let y of [.874,2.287,2.804])box(x,y,d-.127,V+.073,.067,.121,0xf5f5f4)
    box(x,.816,d-.143,V+.144,.101,.298,0xc6c4bc)
   }
@@ -9154,14 +9152,16 @@ function class5(g,m){
   let z=Z-(i-3.5)*.459+(i<4?.194:-.194)
   omit7(()=>box(X+.141,2.568,z,.082,.56,.398,0xb11818))
  }
- box(X+.82,.077,Z,1.38,.151,4.71,0xa99075)
- box(X+.82,.152,Z,1.397,.048,4.73,0xddc8a9)
+ box(X+.82,.077,Z,1.38,.151,2.07,0xa99075)
+ box(X+.82,.152,Z,1.397,.048,2.09,0xddc8a9)
+ omit7(()=>{
  box(X+1.14,.594,Z,.474,.844,1.151,0xcccbc5)
  box(X+1.381,.64,Z,.021,.688,.639,0xd9d7cb)
  box(X+1.14,1.05,Z,.555,.098,1.24,0xe0e1d7)
  box(X+1.094,1.125,Z,.281,.067,.46,0x424441)
  box(X+1.23,1.253,Z,.039,.279,.438,0x4b5058,0,0,-.25)
  for(let i=0;i<7;i++)box(X+1.086,1.121+i*.012,Z-.479,.222,.01,.173,i%3?0xfffce3:0x359087)
+ })
  box(-X-.13,1.689,Z,.078,1.307,3.81,0x4e433d)
  box(-X-.174,1.69,Z,.024,1.236,3.716,0x274b3d)
  paperLife6(g,m,X,Z,seeded4(641))
@@ -9182,9 +9182,10 @@ function class5(g,m){
  // textbooks and open exercise books are merged once per school.
  let space=rowGap20(w)
  for(let row=0;row<7;row++)for(let col=0;col<6;col++){
-  let x=X+1.794+row*space,z=Z+(col-2.5)*.658+(Math.floor(col/2)-1)*.478
+  let x=X+deskFront212+row*space,z=Z+deskAcross212(col)
   const width=.624
   let drift=(r()-.5)*.046;z+=drift;x+=(r()-.5)*.027
+  omit7(()=>{
   box(x,.761,z,.428,.043,width-.005,0xb8824e)
   box(x,.783,z,.418,.007,width-.015,[0xd6a26e,0xc69365,0xe3ab73,0xdab485][(row*7+col)%4])
   for(let k of wings5){
@@ -9203,6 +9204,7 @@ function class5(g,m){
    box(x+.432,.429,z+k*.179,.032,.82,.028,0x40464b)
    box(x+.193,.22,z+k*.179,.029,.435,.029,0x515758)
   }
+  })
   let tone=[0x94afba,0x618b9e,0xc86759,0xeaba57,0x719478,0xc4bc9c]
   snacks18(x,z,row,col)
   let top=.789,side=col%2?1:-1
@@ -9401,7 +9403,7 @@ function paperLife6(g,m,X,Z,r){
  }
  geo.computeVertexNormals()
  for(let row=0;row<7;row++)for(let col=0;col<6;col++){
-  let x=X+1.794+row*rowGap20(m.w),z=Z+(col-2.5)*.658+(Math.floor(col/2)-1)*.478
+  let x=X+deskFront212+row*rowGap20(m.w),z=Z+deskAcross212(col)
   if((row+col)%3!==1){
    let paper=new T.Mesh(geo,ink);paper.name='练习册20.'+(row*6+col);paper.position.set(x+.031,.8156,z-(col%2?1:-1)*.076);paper.rotation.set(-pi/2,pi/2+r()*.122-.061,0,'YXZ');g.add(paper)
   }
@@ -9496,13 +9498,14 @@ function routes19(o,b,f){
 }
 function flight5(b,x,sw,start,depth){
  let r={b,x,sw,start,depth,run:Math.min(depth-1.394,3.658),count:b===A5?13:10}
+ r.split=b.kind==='school'&&x===0
  staircases5.push(r)
  let half=sw/2,H=b.H,d=r.run,nt=r.count
  for(let j=0;j<b.n-1;j++){
   const parent=group5(b.root,x,j*H,-start)
   sections5.push({b,o:parent,f:j+1,stair:true})
-  let basic=prefab5('flight'+b.kind+sw+H+depth,g=>{
-   if(b.kind==='school')return landing21(g,sw,H,depth,d,nt)
+  let basic=prefab5('flight'+b.kind+sw+H+depth+(r.split?'.split':''),g=>{
+   if(b.kind==='school')return landing21(g,sw,H,depth,d,nt,r.split)
    for(let s of wings5){
     box(s*(half-.051),H*.5,-depth/2,.102,H,depth,0xe9e8df)
     for(let k=0;k<nt;k++){
@@ -9541,16 +9544,18 @@ function flight5(b,x,sw,start,depth){
    ceiling5(g,0,-depth+.72,1.21,H*1.31)
   })
   parent.add(basic)
-  if(b.kind==='school'&&j===0&&x===0){
-   batch5(parent,()=>{
-    box(half*.5,1.15,-.195,half-.055,2.288,.105,0xd4d1c9)
-    box(half*.5,.594,-.124,half-.055,1.169,.038,0xaba799)
-    box(half*.5,.072,-.101,half-.049,.144,.039,0x514f49)
-    box(half*.5,1.175,-.101,half-.049,.035,.039,0x625d55)
-    box(half*.5,1.646,-.118,.967,.627,.059,0x836a41)
-    text5(parent,'静   以   修   身',half*.5,1.649,-.082,.912,.554,'#3a443e','#f6eedc')
-   })
-  }
+  // Close only the low spaces under the two return flights.
+  if(r.split&&j===0)batch5(parent,()=>{
+   for(const side of wings5){
+    const u=side*sw*.345,w=sw*.31-.035
+    box(u,1.14,-.195,w,2.28,.105,0xe3dfd6)
+    box(u,.548,-.124,w,1.096,.038,0xbba89d)
+    box(u,.072,-.101,w,.144,.039,0x514f49)
+    box(u,1.105,-.101,w,.035,.039,0x71554a)
+    box(u,1.658,-.118,w*.71,.443,.059,0x836a41)
+    text5(parent,side<0?'静以修身':'俭以养德',u,1.658,-.071,w*.66,.385,'#3a443e','#f6eedc')
+   }
+  })
   if(b===Z5&&j===0&&x===0){
     const sign19=group5(parent,0,.746,0);sign19.scale.set(.55,.758,1)
     batch5(sign19,()=>countdown5(sign19,-depth+.692))
@@ -9565,8 +9570,9 @@ function flight5(b,x,sw,start,depth){
     box(s*(half-.045),H*.5,-depth/2,.09,H,depth,pottery5)
     box(0,H*.5,-depth+.046,sw,H,.092,pottery5)
    }
-   for(let i=0;i<=7;i++)box(-half*i/7,.47,-.035,.041,.94,.049,iron5)
-   box(-half*.5,.955,-.035,half,.072,.075,walnut5)
+   const span=r.split?sw*.38:half,u=r.split?0:-half*.5
+   for(let i=0;i<=7;i++)box(u+span*(i/7-.5),.47,-.035,.041,.94,.049,iron5)
+   box(u,.955,-.035,span,.072,.075,walnut5)
   })
  }
 }
@@ -9584,7 +9590,7 @@ function report18(s,i){
  return {title:(s<0?'高一':'高二')+' · '+reportNames18[i],subjects,rows}
 }
 function ring18(o,H,C,d,mid){
- const w=1.67,L=1.91,R=5.94
+ const w=2.221,L=1.681,R=6.281
  function pad(x,z,W,D){
   box(x,-.116,z,W,.223,D,0xd4cfc3);paving5(o,x,.012,z,W,D,'foyer')
  }
@@ -9643,7 +9649,7 @@ function ring18(o,H,C,d,mid){
 
 function opening17(o,f,H,C,d,mid){
  const limestone=0xf1eae0,steel=0xb2b7b5,oak=0x512f27,edge=0x57565a
- const L=1.66,R=6.07,w=1.575
+ const L=1.66,R=7.224,w=1.693
  if(f===1){
   paving5(o,0,.017,(C+d+Z5.portal)*.5,2*mid,d-C+Z5.portal,'foyer')
   for(let s of wings5){
@@ -9680,14 +9686,14 @@ function opening17(o,f,H,C,d,mid){
  rail(-w,R,w,R)
  for(let s of wings5)rail(s*w,L,s*w,R)
  // Solid fascia below the open balustrade faces the entering student.
- box(0,-.24,L-.04,5.44,.836,.193,limestone)
- for(let y of [-.644,-.567,.144])box(0,y,L+.06,5.44,.019,.023,edge)
+ box(0,-.149,L-.04,5.44,.484,.193,limestone)
+ for(let y of [-.382,-.347,.083])box(0,y,L+.06,5.44,.019,.023,edge)
  rail(-w,L,w,L)
  const ink=tex5('motto17',2048,256,(a,W,H)=>{
   a.shadowBlur=4;a.shadowColor='#73655a77';a.shadowOffsetY=5
   ink5(a,'越拼搏越精彩，越努力越幸运',W/2,H*.496,155,'#26201d',W*.96,'"Kaiti SC","STKaiti","Songti SC",serif',800)
  },true)
- face5(o,0,-.288,L+.074,3.218,.51,ink)
+ face5(o,0,-.139,L+.074,3.218,.358,ink)
  for(let s of wings5)for(let i=0;i<2;i++){
   box(s*2.13,H-.19,2.62+2.69*i,.307,.021,1.24,0xfff8e2)
   box(s*2.13,H-.16,2.62+2.69*i,.399,.051,1.315,steel)
@@ -9695,7 +9701,7 @@ function opening17(o,f,H,C,d,mid){
  const z=3.91,x=0,brass=0xb09870
  cyl(x,H-.233,z,.214,.214,.135,brass,32)
  cyl(x,H-.512,z,.024,.026,.49,brass,12)
- let y=H-.763
+ let y=H-.498
  cyl(x,y,z,.77,.796,.082,brass,48)
  const gem=new T.OctahedronBufferGeometry(1,0)
  for(let [k,count] of [46,39,31,24,16,9,1].entries()){
@@ -9989,17 +9995,21 @@ function floor5(b,f){
  const o=group5(b.root,0,(f-1)*b.H,0)
  const d=b.d*.5,C=b.cH,H=b.H,w=b.w,school=b.kind==='school',mid=b.mid
  b.levels.push(o)
+ if(b===F15&&f===1)return dutyFloor212(o,b)
  batch5(o,()=>{
   box(0,-.055,0,w,.111,2*C,0xc6c6bf)
   if(school)granite21(o,0,.012,0,w,2*C);else paving5(o,0,.012,0,w,2*C)
   box(0,H-.045,0,w,.09,2*C,0xeae9e4)
   for(let s of wings5){
    for(let t of wings5)box((w/2-.11)*s,1.749,t*(C-.12),.191,1.969,.24,pottery5)
+   if(corridorEnd211(b,f,s))doorFrame211(o,b,f,s)
+   else{
    box((w/2-.11)*s,.395,0,.191,.79,2*C,pottery5);box((w/2-.11)*s,(H+2.71)/2,0,.191,H-2.71,2*C,pottery5)
    face5(o,(w/2-.215)*s,1.764,0,2*C-.49,1.913,window5(),-s*pi*.5)
    box((w/2-.25)*s,1.78,0,.044,1.923,.055,0xd1cec7)
    box((w/2-.245)*s,2.291,0,.049,.06,2*C-.462,0xd1cec7)
    box((w/2-.278)*s,.77,0,.19,.082,2*C-.393,0xbfc1b8)
+   }
    box(0,H-.137,s*(C-.174),w,.245,.353,0xe0ddd7)
    box(0,H-.175,s*(C-.386),w,.036,.063,0xa39e96)
    if(!school){
@@ -10018,8 +10028,13 @@ function floor5(b,f){
    let width=x===0?core19(b):b.sw
    box(x,H-.249,-C,width,.487,.218,0xddd8cf);box(x,H-.349,-C+.24,width-.065,.357,.267,0xddd8cf)
    text5(o,f+' F',x,H-.381,-C+.381,.679,.267,'#fff','#17466e')
+   if(!x){
+    if(f<b.n)text5(o,'↑ 上楼',0,H-.374,-C+.387,.856,.256,'#215566','#e8e8df')
+    if(f>1)for(const s of wings5)text5(o,'↓ 下楼',s*width*.342,H-.374,-C+.381,.795,.239,'#215566','#e8e8df')
+   }else{
    if(f<b.n)text5(o,'上楼 ↑',x-width*.272,H-.374,-C+.381,.873,.248,'#215566','#e8e8df')
    if(f>1)text5(o,'↓ 下楼',x+width*.277,H-.374,-C+.381,.873,.248,'#215566','#e8e8df')
+   }
   }
   if(b===Q5&&f===7)westSill20(o)
   if(school)routes19(o,b,f)
@@ -10030,7 +10045,12 @@ function floor5(b,f){
    face5(o,0,.873,-C+.099,1.62,.809,map5())
   }
   // Central lobby joins the two wings without a separate level or camera switch.
-  let ext=f===1?(b===Q5?2.23:b.portal):0
+  let ext=f===1?b.portal:0
+  if(school&&f===2)for(let s of wings5){
+   const z=(C+d)/2,x=s*(mid-.214)
+   box(x,H-.243,z,.211,.151,d-C-.27,0x99856f)
+   face5(o,x,H-.327,z,.177,d-C-.328,daylight5,0,pi/2)
+  }
   if(b===Q5&&f===2)ring18(o,H,C,d,mid)
   else if(b===Z5&&f<=2)opening17(o,f,H,C,d,mid)
   else paving5(o,0,.017,(C+d+ext)*.5,2*mid,d-C+ext,'foyer')
@@ -10039,6 +10059,10 @@ function floor5(b,f){
    box(s*(mid-.036),H*.5,(C+d)/2,.072,H,d-C,pottery5)
    if(school&&f===1)chalk5(o,s,b)
    let e=f===1?b.opening:0
+   if(f===1&&school){
+    if(b===Q5&&s>0)text5(o,'客梯  1–7 F  →',3.43,H-.451,.365,1.246,.285,'#fff9ec','#1c5555')
+    continue
+   }
    if(f===1)box(s*(e+mid)*.5,H*.5,d-.192,mid-e,H,.227,0xeae7db)
    else{
     box(s*mid*.94,H*.5,d-.192,mid*.12,H,.227,0xeae7db)
@@ -10056,7 +10080,8 @@ function floor5(b,f){
     for(let u of [2.92,3.94])box(u,H-.177,.311,.031,.343,.032,0x484e4d)
    }
   }
-  if(f===1)box(0,H-.494,d+ext*.5,b.opening*2,H>3?1:.879,ext+(b===Q5?.27:.791),0xcec9bb)
+  if(f===1&&school)foyer211(o,b,ext)
+  else if(f===1)box(0,H-.494,d+ext*.5,b.opening*2,H>3?1:.879,ext+(b===Q5?.27:.791),0xcec9bb)
   else face5(o,0,1.71,d-.325,mid*1.76,1.932,window5(),pi)
   if((b!==Z5&&b!==Q5)||f>2)for(let z of [3.75,6])ceiling5(o,0,z,1.2,H-.332)
  })
@@ -10096,6 +10121,7 @@ function floor5(b,f){
   }
   if(m.kind==='bed')furniture.name='八人寝 · 白漆铁床与储物柜'
   if(m.kind==='class'||m.kind==='bed')roomPair6(m,wallPart,furniture)
+  if(m.kind==='class')schoolKit211(m,furniture)
   m.wall13=wallPart;m.frame13=frame
   frame.add(furniture);m.model=furniture;m.panel=plaque
  }
@@ -10195,7 +10221,7 @@ function canteen5(b){
    }
    box(s*(W+b.opening)/2,H/2,D-.202,W-b.opening,H,.169,0xd5ddd9)
   }
-  box(0,H-.593,D-.201,2*b.opening,1.652,.156,0xe6e9e7)
+  box(0,H-.593,D-.201,2*b.opening,gym?1.33:1.652,.156,0xe6e9e7)
   box(0,H/2,-D+.107,b.w,H,.208,0xebeae2)
   const R=gym?11:6,X=gym?-12.804:-2.41,spacing=(b.d-5.78)/R
   for(let j=0;j<R;j++){
@@ -10256,6 +10282,7 @@ function canteen5(b){
    }
   }
   if(gym){
+   sodaWindow211(o)
    text5(o,'二楼  ·  大礼堂    ↑',13.19,3.58,20.8,2.392,.423,'#ffffff','#164669')
    b.barriers.push([11.095,15.38,11.48,20.776,0],[15.064,15.38,15.36,20.776,0])
   }
@@ -10313,14 +10340,16 @@ function classroomSolids20(m){
  if(m.solids20)return m.solids20
  const step=rowGap20(m.w)
  const a=[
-  [m.w-.624,m.d-1.137,m.w+1,m.d+1],
-  [m.w-.609,-1,m.w+1,.81],
+  ...[-1,1].map(side=>[.582,m.d/2+side*1.61-.385,1.289,m.d/2+side*1.61+.385]),
+  [m.w-.493,m.d-1.057,m.w+1,m.d+1],
+  [m.w-.481,-1,m.w+1,.77],
   [-1,-1,.518,m.d+1],
   [-1,2.411,1.61,3.88]
  ]
+ // Keep the rear cross aisle continuous around the plant stand.
  for(let i=-1;i<=1;i++){
-  const z=m.d*.5+i*1.794
-  a.push([1.492,z-.754,1.794+6*step+.607,z+.754])
+  const z=m.d*.5+i*deskPair212
+  a.push([deskFront212-.281,z-.663,m.w-1.292+.602,z+.663])
  }
  m.solids20=a
  return a
@@ -10364,7 +10393,7 @@ function roomHeight19(m,u,r,normal){
     const a=rects[j]
     if(bX>a[0]&&bX<a[2]&&r>a[1]&&r<a[3])return Infinity
    }
-   if(bX<1.68&&r>.80&&r<5.56)return normal+.184
+   if(bX<1.68&&Math.abs(r-m.d/2)<1.071)return normal+.184
   }else if(m.kind==='bed'){
    const {W,X:bx}=lodgings7(b,m)
    if(r>.156&&r<=1.057&&Math.abs(dx)>m.w*.5-.76)return Infinity
@@ -10428,6 +10457,10 @@ function height5(x,z){
     if(X>2.97)return Infinity
     return b.base-.128*clamp(Math.floor((v-D-2.57)/.359)+1,0,3)
    }
+   if(b.kind==='school'&&v<D+b.portal+.16&&X<b.mid+.15){
+    if(feet4.floor>b.base+2.4||X>b.mid-.232)return Infinity
+    return v>D+b.portal-.63&&X>b.opening-.173?Infinity:b.base
+   }
    if(v>D+b.portal+.29||X>b.opening+.35)continue
   }
   if(b.kind==='school'&&v< -C+.24&&X>core19(b)*.5&&X<b.mid){
@@ -10439,27 +10472,30 @@ function height5(x,z){
   if(X>W-.266||v< -D+.344)return Infinity
   const floor=feet4?.floor??b.base,hi=Math.max(0,Math.round((floor-b.base)/b.H)),level=clamp(hi,0,b.n-1)
   if(v>D-.541){
-   if(X>b.opening-.189||level>0)return Infinity
+   if(level>0||X>(b.kind==='school'?b.mid-.26:b.opening-.189))return Infinity
    return b.base
   }
   let normal=b.base+b.H*level
   for(let r of staircases5)if(r.b===b){
    let dx=u-r.x,L=-v-r.start,A=Math.abs(dx)
    if(L<=-.012||L>r.depth+.225||A>r.sw/2+.031)continue
-   if(A>r.sw/2-.231||L>r.depth-.233||L<r.run+.197&&A<.194)return Infinity
+   const seam=r.split?Math.abs(A-r.sw*.19):A
+   if(A>r.sw/2-.203||L>r.depth-.233||L<r.run+.349&&seam<.174)return Infinity
    let frac=clamp(L/r.run,0,1)*.5
-   if(dx>0)frac=1-frac
+   if(r.split?A>r.sw*.19:dx>0)frac=1-frac
    const base=Math.round((floor-b.base)/b.H-frac)
    if(base<0||base>=b.n-1)return Infinity
    return b.base+(base+frac)*b.H
   }
+  if(b===F15&&!level)return dutyHeight212(u,v)
+  if(b===A5&&level===1&&campus211.netMode&&X<.212&&Math.abs(v+13.591)<3.475)return Infinity
   if(b.kind==='staff'||b===A5||b===K20){
    for(let bBox of b.barriers)if(level===bBox[4]&&u>bBox[0]&&u<bBox[2]&&v>bBox[1]&&v<bBox[3])return Infinity
    if(b===A5&&level===1&&v< -17.2&&X<8.65)return normal+clamp((-17.2-v)*.76,0,1.05)
    return normal
   }
-  if(b===Q5&&level===1&&(X<1.897&&v>1.682&&v<6.16||Math.abs(v-6.94)<.482&&(Math.abs(X-1.87)<.462||Math.abs(X-3.04)<.462)))return Infinity
-  if(b===Z5&&level===1&&X<1.788&&v>1.379&&v<6.303)return Infinity
+  if(b===Q5&&level===1&&(X<2.412&&v>1.486&&v<6.491||Math.abs(v-6.94)<.482&&(Math.abs(X-1.87)<.462||Math.abs(X-3.04)<.462)))return Infinity
+  if(b===Z5&&level===1&&X<1.88&&v>1.446&&v<7.426)return Infinity
   let az=Math.abs(v)
   if(az<C-.259)return normal
   if(X<b.mid-.255){
@@ -10489,7 +10525,7 @@ function visibility5(){
   const y=Math.max(0,Math.round(eyeY/b.H))
   const approach=Math.abs(x)<18&&z>b.d/2-1&&z<b.d/2+24&&eyeY<8
   let back19=b.kind==='school'&&Math.abs(x)<b.mid+2&&z< -6&&z> -12&&eyeY<2
-  let interior=hit?.b===b||approach||back19||b===Q5&&Math.abs(x)<11&&z< -7&&z> -24
+  let interior=b.kind==='school'&&Math.abs(Math.abs(x)-b.w/2)<8&&Math.abs(z)<6||hit?.b===b||approach||back19||b===Q5&&Math.abs(x)<11&&z< -7&&z> -24
   if(b.shell7)b.shell7.visible=!back19&&!(hit?.b===b&&(b===Z5&&Math.abs(x)<b.mid||b===Q5&&Math.abs(z)<7.88||b===A5||b===T5||Math.abs(z)>b.cH-.23&&Math.abs(x)>b.mid||Math.abs(x)>b.w*.5-4.7||z< -b.cH+.1||eyeY>1.5))
   if(b.annex19)b.annex19.visible=!(hit?.b===b&&x>15.4)
   b.root.visible=interior
@@ -10657,6 +10693,7 @@ function sight20(){
   let y=b.H*i,h=y+b.H-.139
   for(let s of wings5){
    addShield20(0,s*(mid-.036),C,d,y,h)
+   if(i===0&&b.kind==='school')continue
    const gap=i===0?b.opening:.88*mid
    addShield20(1,d-.192,s<0?-mid:gap,s<0?-gap:mid,y,h)
   }
@@ -10908,6 +10945,11 @@ function gymFront7(x,z){
   let xx=i*1.277
   for(let j=0;j<4;j++){
    if(j===0&&Math.abs(xx)<3.92)continue
+   if(j===1||j===2){
+    face5(dest,xx,1.182+2.374*j,.029,1.279,2.391,glass5)
+    B(xx+.631,1.182+2.374*j,.082,.035,2.381,.082,metal)
+    continue
+   }
    B(xx,1.182+2.374*j,.029,1.272,2.39,.098,[0x284451,0x264651,0x315461,0x365765][Math.floor(rand()*4)])
   }
   if(Math.abs(i)>3)B(xx+.63,4.76,.14,.048,9.52,.16,0x617576)
@@ -10918,9 +10960,16 @@ function gymFront7(x,z){
   B(s*2.598,1.183,.054,2.79,2.37,.13,low)
   for(let j=0;j<=2;j++)B(s*(1.24+1.32*j),1.192,.151,.087,2.388,.195,metal)
   B(s*2.594,1.09,.156,2.718,.082,.193,metal)
-  B(s*1.229,1.204,.762,.069,2.324,1.233,metal)
-  face5(dest,x+s*1.178,1.196,z+.744,1.18,2.27,glass5,s*pi/2)
-  cyl(x+s*1.11,1.18,z+1.17,.023,.023,.55,0xdfc693)
+  const leaf=group5(dest,0,0,.267)
+  leaf.name='体育馆 · 前厅感应门'
+  batch5(leaf,()=>{
+   face5(leaf,s*.608,1.204,0,1.161,2.281,glass5)
+   for(let u of [.033,1.192])box(s*u,1.199,0,.056,2.312,.077,metal)
+   for(let h of [.072,1.065,2.321])box(s*.61,h,0,1.213,.084,.077,metal)
+   cyl(s*.154,1.146,.098,.023,.023,.55,0xe6dfd0)
+   text5(leaf,'小 心 玻 璃',s*.617,1.068,.048,.658,.111,'#fafafa','#224e56')
+  },true)
+  campus211.doors.push({o:leaf,t:s,gym:true})
  }
  B(0,2.42,.37,7.77,.112,.598,0xd2d4cf)
  B(0,.03,.98,8.03,.089,1.96,0xa8a7a2)
@@ -11239,7 +11288,7 @@ function classDetail7(o,m){
  // Bring the back row to life with handled bags, pencil cups, capped water flasks and covers.
  const covers=[0x3c5367,0x46566b,0x936753,0x667575,0xa47979,0x384751]
  for(let row=0;row<7;row++)for(let col=0;col<6;col++){
-  let x=X+1.794+row*rowGap20(m.w),z=Z+(col-2.5)*.658+(Math.floor(col/2)-1)*.478
+  let x=X+deskFront212+row*rowGap20(m.w),z=Z+deskAcross212(col)
   let side=col%2?1:-1
   if((row*5+col)%3!==1){
    const a=x+.432,b=z+side*.08,c=covers[(row+col*3)%covers.length]
@@ -11712,9 +11761,10 @@ function base13(m){return m.b===F35?'m':m.b.id}
 function seats13(m){
  const a=[]
  for(let row=0;row<7;row++)for(let col=0;col<6;col++){
-  const x=-m.w*.5+1.794+row*rowGap20(m.w),z=m.d*.5+(col-2.5)*.658+(Math.floor(col/2)-1)*.478
+  const x=-m.w*.5+deskFront212+row*rowGap20(m.w),z=m.d*.5+deskAcross212(col)
   a.push({x,z,i:a.length,row,col,side:col%2?1:-1})
  }
+ for(let side of wings5)a.push({x:-m.w/2+.703,z:m.d/2+side*1.61,row:-1,col:side<0?0:5,side,special:true,i:a.length})
  return a
 }
 function field20(m){
@@ -11904,12 +11954,6 @@ function equip13(){
    const g=prefab5('细节13'+b.id,r=>{
     for(const d of m.seats13){
      const {x,z,side,i}=d
-     for(let s of wings5){
-      box(x+.32,.409,z+s*.179,.31,.028,.026,0x4b4f52)
-      box(x+.191,.028,z+s*.179,.043,.044,.047,0x2d3134)
-      box(x+.461,.028,z+s*.179,.043,.044,.047,0x2d3134)
-      rod5(x+.456,.707,z+s*.167,x+.495,.707,z+s*.167,.009,0x898776)
-     }
      if(i%7===3){
       for(const s of wings5)for(let j=0;j<12;j++){
        const U=x+.171,V=z+side*.182+s*.03,t=j*tau/12
@@ -12108,7 +12152,7 @@ function quality13(v){autoScale15=1;
  lake4.rt.setSize(w,w);lake4.dirty=true
 }
 function configure13(){
- equip13();detailSite13();quality13(mode13)
+ equip13();detailSite13();portals211();quality13(mode13)
  $('quality').onclick=()=>quality13((mode13+1)%4)
 }
 
