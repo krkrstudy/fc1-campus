@@ -359,7 +359,7 @@
     }
     line(upper,.0017,0x35262b,8);line(crease,.00052,0xb27c67,7)
     line(lower,.00074,0x985f50,7)
-    
+
     for(let i=0;i<(girl17?4:1);i++){
      let t=1-i*.095,x=s*(.04+eyeW*t),y=ey20(t,1)
      line([[x,y,glassZ20(x,t)-.0016,.00094],[x+s*.0024,y+.0011,glassZ20(x,t)-.0002,.00061],[x+s*.0046,y+.0029,glassZ20(x,t)+.001,.00009]],.0009,0x3a2a2a,6)
@@ -1453,15 +1453,22 @@ renderer.shadowMap.enabled=false;renderer.shadowMap.type=T.PCFSoftShadowMap;rend
 const mobile=true
 let autoScale15=1,mode13=0;window.low4=true
 try{
- const last=Number(localStorage.getItem('fc1-quality-mobile-v20'))
+ const last=Number(localStorage.getItem('fc1.preview25.quality-mobile-v20'))
  if(!FCStart20.safe&&[1,2,3].includes(last)){mode13=last;window.low4=false}
 }catch{}
 function resize(){
  if(FCStart20.preview)return
  const w=Math.max(innerWidth,1),h=Math.max(innerHeight,1)
- const cap=FCStart20.safe?480000:[900000,1120000,1450000,1950000][mode13]
- const px=Math.min(devicePixelRatio||1,FCStart20.safe?1:[1.6,1.8,2,2.35][mode13],Math.sqrt(cap/(w*h)),renderer.capabilities.maxTextureSize/Math.max(w,h))
- renderer.setPixelRatio(autoScale15*px*(FCStart20.safe?.78:1));renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()
+ const cap=FCStart20.safe?480000:[1150000,1350000,1690000,2070000][mode13]
+ const px=Math.min(devicePixelRatio||1,FCStart20.safe?1:[1.88,2,2.22,2.45][mode13],Math.sqrt(cap/(w*h)),renderer.capabilities.maxTextureSize/Math.max(w,h))
+ const ratio=autoScale15*px*(FCStart20.safe?.78:1)
+ // r94 setPixelRatio also resizes the canvas. Allocate just once per change.
+ if(renderer.setDrawingBufferSize){
+  const size=renderer.getSize()
+  if(size.width!==w||size.height!==h||Math.abs(ratio-renderer.getPixelRatio())>.0001)
+   renderer.setDrawingBufferSize(w,h,ratio)
+ }else{renderer.setPixelRatio(ratio);renderer.setSize(w,h,false)}
+ cam.aspect=w/h;cam.updateProjectionMatrix()
 }
 resize();addEventListener('resize',resize)
 // Three r94 multiplies hemispheric and directional light by the same shadow mask.
@@ -1470,7 +1477,7 @@ const sun=new T.DirectionalLight(0xfff0d8,.47),hemisphere=new T.HemisphereLight(
 const ambient=new T.AmbientLight(0xfffbf6,.47),bounce=new T.DirectionalLight(0xffeed9,.07)
 bounce.position.set(4,2,-3)
 let roomGain=1
-try{roomGain=clamp(Number(localStorage.getItem('fc1-roomgain'))||1,.85,1.08)}catch{}
+try{roomGain=clamp(Number(localStorage.getItem('fc1.preview25.roomgain'))||1,.85,1.08)}catch{}
 sun.target.position.set(0,0,-32);scene.add(sun.target);sun.position.set(-73,88,27);sun.castShadow=true;const mapSize4=Math.min(mobile?2048:4096,renderer.capabilities?.maxTextureSize||4096);sun.shadow.mapSize.set(mapSize4,mapSize4)
 Object.assign(sun.shadow.camera,{left:-151,right:151,top:127,bottom:-127,near:.5,far:346});sun.shadow.camera.updateProjectionMatrix();sun.shadow.bias=-.000185*(4096/mapSize4);renderer.shadowMap.needsUpdate=true
 scene.add(sun,ambient,hemisphere,bounce);scene.fog=new T.FogExp2(0xc7e7f2,.0045)
@@ -1482,6 +1489,59 @@ const sky=new T.Mesh(new T.PlaneBufferGeometry(2,2),new T.ShaderMaterial({
 }));sky.renderOrder=-20;sky.frustumCulled=false;scene.add(sky)
 // Merge repeated geometry into small static batches, separating seasonal objects.
 const unitBox=new T.BoxBufferGeometry(),balls=[new T.IcosahedronBufferGeometry(1,0),new T.IcosahedronBufferGeometry(1,1)],cache={},M=new T.Matrix4(),N=new T.Matrix3(),Q=new T.Quaternion(),V=vec(),C=new T.Color(),E=new T.Euler()
+// Keep complete architectural pieces together. Sort only the unindexed,
+// static exterior batches once, then truncate their draw ranges at distance.
+// No duplicate vertex buffers or second draw per batch.
+const field23={building:false,parts:[],batches:[],last:vec(1e4,0,0),zoom:0}
+function tag23(start,w,h,d){
+ const a=Math.abs(w),b=Math.abs(h),c=Math.abs(d)
+ const longest=Math.max(a,b,c),middle=Math.max(Math.min(a,b),Math.min(b,c),Math.min(a,c))
+ // Keep long rails, walls, decking and large sheets at every distance.
+ const detail=longest<3.1&&(middle<.079||longest<.178)
+ const list=field23.parts
+ if(!list.length||Boolean((list.length-1)%2)!==detail){
+  if(!list.length&&detail)list.push(0)
+  list.push(start)
+ }
+}
+function compact23(mesh,plain){
+ const list=field23.parts,geo=mesh.geometry
+ if(plain&&list.length>1&&!geo.index&&fcCount20>4800){
+  list.push(fcCount20)
+  let retained=0
+  for(let i=0;i+1<list.length;i+=2)retained+=list[i+1]-list[i]
+  if(retained>0&&retained<.954*fcCount20){
+   for(const [key,src] of [['position',pos],['normal',norm],['color',cols]]){
+    let offset=0
+    const dst=geo.attributes[key].array
+    for(let k=0;k<=1;k++)for(let j=k;j+1<list.length;j+=2){
+     dst.set(src.subarray(list[j],list[j+1]),offset)
+     offset+=list[j+1]-list[j]
+    }
+   }
+   field23.batches.push({mesh,count:retained/3,far:false})
+  }
+ }
+ list.length=0
+}
+function distance23(){
+ const f=field23,eye=cam.position
+ const zoom=E15.photo||E15.play?0:cam.projectionMatrix.elements[5]
+ if(eye.distanceToSquared(f.last)<2.25&&f.zoom===zoom)return
+ f.zoom=zoom;f.last.copy(eye)
+ for(const q of f.batches){
+  const g=q.mesh.geometry
+  if(!q.bounds){
+   if(!g.boundingBox)g.computeBoundingBox()
+   q.bounds=g.boundingBox.clone().applyMatrix4(q.mesh.matrixWorld)
+  }
+  const far=zoom>0&&q.bounds.distanceToPoint(eye)>(q.far?49:56)*Math.max(.83,zoom/1.81)
+  if(far!==q.far){
+   q.far=far
+   g.setDrawRange(0,far?q.count:Infinity)
+  }
+ }
+}
 let fcCount20=0,pos=new Float32Array(440000),norm=new Int8Array(440000),cols=new Uint8Array(440000),walls=[],campusWalls=walls,stamp=[],windows=[],chunks=0
 function flush(material,shadow=true){
  if(!fcCount20)return
@@ -1489,9 +1549,10 @@ function flush(material,shadow=true){
  geo.addAttribute('position',new T.BufferAttribute(pos.slice(0,fcCount20),3))
  geo.addAttribute('normal',new T.BufferAttribute(norm.slice(0,fcCount20),3,true))
  geo.addAttribute('color',new T.BufferAttribute(cols.slice(0,fcCount20),3,true))
- trim7(geo);let mesh=new T.Mesh(geo,material||new T.MeshLambertMaterial({vertexColors:T.VertexColors}));mesh.castShadow=shadow&&!room;mesh.receiveShadow=!room;dest.add(mesh);chunks++;fcCount20=0;return mesh
+ trim7(geo);let mesh=new T.Mesh(geo,material||new T.MeshLambertMaterial({vertexColors:T.VertexColors}));mesh.castShadow=shadow&&!room;mesh.receiveShadow=!room;dest.add(mesh);if(field23.building)compact23(mesh,!material);chunks++;fcCount20=0;return mesh
 }
 function add(g,x,y,z,w,h,d,c,ry=0,rx=0,rz=0){
+ if(field23.building)tag23(fcCount20,w,h,d)
  M.compose(V.set(x,y,z),Q.setFromEuler(E.set(rx,ry,rz,'YXZ')),vec(w,h,d));N.getNormalMatrix(M)
  let p=g.attributes.position,n=g.attributes.normal,ix=g.index,r=ix?ix.count:p.count;C.set(c)
  if(fcCount20+r*3>pos.length){
@@ -1733,7 +1794,7 @@ function netFoot20(side){
  net.position.set(side*48,0,7)
 }
 
-function grounds(){
+async function grounds(){
  box(0,-.802,0,650,.36,610,0x8cba77)
  for(let [lo,hi] of [[-104,-18.54],[22.427,54],[66,115]]){
   let n=Math.ceil((hi-lo)/3.71),w=(hi-lo)/n
@@ -1760,14 +1821,11 @@ function grounds(){
  }
  outside20.finish()
  flush(undefined,false)
+ await buildStep25('跑道和球场',25)
  // Stadium, inset courts and a striped football pitch
  ringRoad();const track=0xc45e50
- 
- 
- for(let j=0;j<7;j++){let r=34+j*1.45
- for(let k of [-1,1])box(0,.046,7+k*r,100,.014,.109,white)
- lane7(50,r,-pi/2);lane7(-50,r,pi/2)}
- 
+
+
  for(let k of [-1,1]){
  box(0,.082,7+31*k,96,.016,.18,white);box(48*k,.082,7,.18,.016,62,white)
  box(34*k,.082,7,.18,.016,33,white);for(let a of [-1,1])box(41*k,.082,7+a*16.5,14,.016,.18,white)
@@ -1784,7 +1842,7 @@ function grounds(){
  turnTable7(x,z,()=>{
  for(let j of [-1,1]){box(x+2.48*j,.031,z,.055,.009,5,0xf9f5da);box(x,.031,z+2.48*j,5,.009,.055,0xf9f5da)}
  box(x,.83,z,2.75,.11,1.53,0x21659b);box(x,.984,z,.035,.21,1.7,white);box(x,.9,z,2.76,.015,.03,white)
- for(let k of [-1,1]){box(x,.9,z+k*.74,2.74,.013,.03,white);box(x+k*.98,.42,z,.09,.84,1.32,slate)} 
+ for(let k of [-1,1]){box(x,.9,z+k*.74,2.74,.013,.03,white);box(x+k*.98,.42,z,.09,.84,1.32,slate)}
   })
   wall(x,z,1.55,2.8,.89)}
  flush()
@@ -1806,13 +1864,15 @@ function tree(x,z,h,kind){
  trees.push([x,z,h,kind])
  if(z< -42||Math.abs(x)>99||z>58)wall(x,z,.42,.42)
 }
-function green(){
+async function green(){
  for(let k of [-1,1]){
  for(let i=0;i<17;i++)tree(k*((k>0?112:101)+rnd()*1.7),-31+i*5,6+rnd()*6)
  for(let i=0;i<14;i++)tree(k*(15+6*i),61+rnd()*2,6+rnd()*5)
  for(let i=0;i<11;i++)if(k<0||i<6)tree(k*(15+i*8),-132,9+rnd()*3)
  for(let i=0;i<7;i++){
  let x=k*(6+12*i);for(let z of [-36.45,56.9]){
+ if(z>0&&x===18)z=61.79
+ if(z>0&&x===6)z=63.26
  if(z<0&&Math.abs(x)<12)continue
  if(z<0&&Math.abs(x)>=54){if(x>0||Math.abs(x)===78)continue;z=Math.abs(x)===66?-43.35:-31.3}
  cyl(x,2.57,z,.075,.112,5.1,slate,7);cyl(x,5.2,z,.31,.16,.34,slate);ball(x,5.67,z,.38,.44,.38,0xfff2bc,1);cyl(x,6,z,.01,.5,.28,slate)
@@ -1828,14 +1888,14 @@ function green(){
  for(let x of [-51,-32,-15,15,32,57])for(let z of [-115,-106])if(x!==-51||z!==-106)tree(x,z,5+rnd()*4)
 
  for(let k of [-1,1])for(let i=0;i<6;i++){
- let x=k*(10+i*8),z=59
+ let x=k*(10+i*8),z=x>0&&x<28?60.91:59
  box(x,.57,z,3,.13,.7,0xa77040);for(let j of [-1,1])box(x+j,.27,z,.15,.54,.48,slate)
  box(x,1,z+.36,3,.56,.1,0xb37f48)
  }
  for(let s of [-1,1])for(let k=0;k<22;k++)trees.push([s<0?-112:k>=10&&k<=14?138:123,-132+k*9.16,6+(k%4)*1.53,k%3?"elm":"tall"])
  for(let n=0;n<8;n++)trees.push([136.4,-35+n*4,8+n%3*1.7,'elm'])
  tree(74.81,-134.54,18.66,'elm')
- exteriorBeds4();flush();grove4(trees.concat(Array.from({length:19},(_,i)=>[-101,-41-i*3.5,i%2?10:13,"elm"])));pavement4();dest=summer
+ exteriorBeds4();flush();await buildStep25('树木和枝叶',35);await grove4(trees.concat(Array.from({length:19},(_,i)=>[-101,-41-i*3.5,i%2?10:13,"elm"])));pavement4();dest=summer
  for(let k of [-1,1])for(let j=0;j<90;j++){
   const x=k*(14+j*.92)
   if(Math.abs(x-60)>6.97)shrub43(x,.041,63,.80,1.038+.228*rnd(),.713,5,j%6?0:5)
@@ -1849,25 +1909,38 @@ function green(){
  let x=-102+rnd()*204,z=rnd()*178-104
  if(Math.abs(x)<104&&z<57&&z> -84)continue
  ball(x,.01,z,1+rnd()*2,.18+rnd()*.25,1+rnd()*2,0xf3f7ff)}
- 
+
  box(0,.005,-31,208,.008,216,0xe5ebf2)
  for(let k of [-1,1])for(let i=0;i<32;i++)ball(k*(8+i*2.6),.11,51,2,.39,1.4,0xf3f8ff)
  flush();dest=campus
 }
+function buildStep25(name,value){return (window.CampusBoot||window.FCStart20).step(name,value)}
 async function makeScene(){
- installSky4();grounds();gamesField4()
- await FCStart20.step('教学区外墙',28)
-envelope5(Q5,qiFeng4,0)
+ installSky4()
+ await buildStep25('校园地形',23)
+ await grounds()
+ await buildStep25('运动场',26)
+ gamesField4()
+ await buildStep25('启凤楼外墙',28)
+ envelope5(Q5,qiFeng4,0)
+ await buildStep25('致远楼和连廊',29)
  envelope5(Z5,zhiyuan42,61,45/29.64,1.23)
+ await buildStep25('体育馆外墙',30)
  envelope5(A5,gym4,-79)
- await FCStart20.step('棂星门和花园',32)
-front4(66);ling4();kuixingCourt();garden4();flag4()
- await FCStart20.step('操场和荷花池',35)
-gym18();east18();planters21();green();shop4(0,-122,24,10,4.2,'一中小卖部')
- await FCStart20.step('校园绿地',38)
-teacherStone42(20.8,-60.32);flush();parks18();flowerBeds4()
- await FCStart20.step('道路和树木',41)
-site5();paths7();annex7();rear7();district7();build21();campusExtras211();plantGardens43()
+ await buildStep25('棂星门和魁星楼',32)
+ front4(66);ling4()
+ await buildStep25('魁星楼和花园',33)
+ kuixingCourt();garden4();flag4()
+ await buildStep25('荷花池和花坛',34)
+ gym18();east18();planters21();await green();shop4(0,-122,24,10,4.2,'一中小卖部')
+ await buildStep25('校园绿地',36)
+ teacherStone42(20.8,-60.32);flush();parks18();flowerBeds4()
+ await buildStep25('道路和附楼',39)
+ site5();paths7();annex7();rear7();district7()
+ await buildStep25('校园细节',41)
+ build21();campusExtras211()
+ await buildStep25('花园和树木',43)
+ plantGardens43()
  renderer.shadowMap.needsUpdate=true
 }
 const particles=new T.BufferGeometry(),snowArray=new Float32Array(1750*3)
@@ -2670,7 +2743,7 @@ function school41({face,finish,surface,gradient,classroom,batch,quad,emit}){
     const leaf=new T.Group();leaf.name='启凤楼 · 中央玻璃门扇';leaf.userData.side=s;dest.add(leaf);dest=leaf;qfDoors41.push(leaf)
    }
    face5(dest,x,2.091,z,.791,1.964,glass5)
-   
+
    for(let side of [-1,1]){
     box(x+side*.382,2.092,z+.035,.078,1.989,.077,0xf4f4ef)
     box(x,2.092+side*.946,z+.047,.791,.115,.109,0xe9e8e4)
@@ -3434,8 +3507,7 @@ function zhiyuan42(){
  for(let s of S){
   let xx=s*2.394
   wall(X+xx,-80.316,.472,.488)
-  b(xx,2.68,-80.312,.462,5.358,.486,0xe1e2de)
-  b(xx,.203,-80.312,.547,.406,.549,footing)
+  // The granite columns now start on the raised landing.
   b(xx,5.186,-80.312,.577,.351,.608,edge)
   b(s*2.315,5.923,-79.56,.017,.78,.034,0xd1d4d1)
   b(s*1.069,5.329,-80.653,.55,.058,.317,0xf6efe0)
@@ -3927,7 +3999,7 @@ function teacherStone42(X,Z){
 // Summer canopy. All texture atlases and branching patterns are original and seeded.
 // Each terminal shoot is anchored to a bough. The normals follow the crown envelope,
 // independent of the sides of the leaf cards. Only a small number of batches per grove.
-function grove4(trees){
+async function grove4(trees){
  const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),up=V(0,1,0),turn=Math.PI*2,cos=Math.cos,sin=Math.sin
  let seed=1565897
  function random(){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296}
@@ -3966,9 +4038,11 @@ function grove4(trees){
   }
   a.restore()
  }
- function sprayAtlas(){
-  const a=canvas(2048,1024);a.lineCap='round'
+ async function sprayAtlas(){
+  const ratio=FCStart20.safe?.5:1
+  const a=canvas(2048*ratio,1024*ratio);a.scale(ratio,ratio);a.lineCap='round'
   for(let key=0;key<8;key++){
+   if(key)await buildStep25('校园树叶 · '+(key+1)+' / 8',35)
    a.save();a.translate(key%4*512,key>3?512:0);a.beginPath();a.rect(5,5,502,502);a.clip()
    if(key===2){
     for(let i=0;i<11;i++){
@@ -4057,7 +4131,8 @@ function grove4(trees){
   if(depth){mesh.customDepthMaterial=depth;mesh.renderOrder=2}
   target.add(mesh)
  }
- const atlas=sprayAtlas()
+ const atlas=await sprayAtlas()
+ await buildStep25('树干纹理',35)
  const woodMaterial=new T.MeshLambertMaterial({map:barkAtlas(),vertexColors:T.VertexColors})
  const leafMaterial=new T.MeshLambertMaterial({map:atlas,vertexColors:T.VertexColors,side:T.DoubleSide,alphaTest:.408})
  // One pass per grove. Vertex normals follow each crown and then bend around
@@ -4153,7 +4228,9 @@ function grove4(trees){
  const willows=[byPond.find(t=>t[0]<-32),byPond.find(t=>t[0]>-32)]
  const palettes=[0x679554,0x79a747,0x90b653,0x66913b,0x55804e,0x649153,0x7e9d4a]
  const detailed=typeof mobile==='undefined'||!mobile
+ let lastSlice25=performance.now()
  for(let t of trees){
+  if(performance.now()-lastSlice25>16){await buildStep25('树木和枝叶',35);lastSlice25=performance.now()}
   seed=(1565897^Math.round(t[0]*127*9107)^Math.round(t[1]*110411))>>>0
   const [x,z,h,k]=t,focus=(z<=-38&&z>=-89||z< -90&&Math.abs(x)<95||z>57&&Math.abs(x)<49)
   const {bark,leaves}=cells(x,z),near=focus&&detailed,phase=random()*turn
@@ -4560,7 +4637,7 @@ function ling4(){
  function ebony43(){
   const a=tile(1024,512,'#18151c')
   const grain=a.createLinearGradient(0,0,0,512)
-  for(let [u,c] of [[0,'#100f15'],[.51,'#20191d'],[.91,'#1d181b'],[1,'#100d13']])grain.addColorStop(u,c)
+  for(let [u,c] of [[0,'#112039'],[.51,'#204476'],[.91,'#152e54'],[1,'#111b32']])grain.addColorStop(u,c)
   a.fillStyle=grain;a.fillRect(0,0,1024,512)
   for(let i=0;i<1100;i++){
    a.fillStyle=R()<.5?'rgba(12,8,3,.078)':'rgba(135,88,42,.026)'
@@ -4954,8 +5031,7 @@ function pondWater4(){
 
 
  const w=mobile?512:1536;
- l.rt=new T.WebGLRenderTarget(w,w,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,format:T.RGBAFormat,stencilBuffer:false});
- l.rt.texture.generateMipmaps=false;
+ l.size=w;l.rt=null;l.dirty=true;
  // Tileable waves. Independent swell and capillary components, each at a different bearing.
  const waves=genTex4(256,(a,size)=>{
    const data=a.createImageData(size,size),phases=[],rand=seeded4(801);
@@ -4976,7 +5052,7 @@ function pondWater4(){
    a.putImageData(data,0,0);
  });
  const material=new T.ShaderMaterial({
-  uniforms:{koi20:{value:null},koiFull20:{value:0},wave20:{value:new T.Vector3(0,0,40)},sampleMap:{value:l.rt.texture},flowMap:{value:waves},lotusMask:{value:aoLotus},reflectVP:{value:l.texture},now:{value:0},shine:sky.material.uniforms.dusk},
+  uniforms:{koi20:{value:null},koiFull20:{value:0},wave20:{value:new T.Vector3(0,0,40)},sampleMap:{value:null},pondReady:{value:0},flowMap:{value:waves},lotusMask:{value:aoLotus},reflectVP:{value:l.texture},now:{value:0},shine:sky.material.uniforms.dusk},
   vertexShader:`varying vec3 locationP;
    void main(){
     vec4 p=modelMatrix*vec4(position,1.0);
@@ -4987,7 +5063,7 @@ function pondWater4(){
    varying vec3 locationP;
    uniform sampler2D flowMap,lotusMask,sampleMap;
    uniform sampler2D koi20;
-   uniform float koiFull20;
+   uniform float koiFull20,pondReady;
    uniform vec3 wave20;
    uniform mat4 reflectVP;
    uniform float now,shine;
@@ -5009,7 +5085,7 @@ function pondWater4(){
     vec4 q=reflectVP*vec4(locationP,1.);
     vec2 uv=.5+.5*q.xy/q.w;
     uv+=vec2(.014,.021)*slope*(.48+facing)*smoothstep(0.,.043,min(min(uv.x,uv.y),min(1.-uv.x,1.-uv.y)));
-    vec3 reflection=texture2D(sampleMap,clamp(uv,.001,.999)).rgb;
+    vec3 reflection=pondReady>.5?texture2D(sampleMap,clamp(uv,.001,.999)).rgb:vec3(.34,.47,.53)*(1.-.62*shine);
     float dist=length(s);
     float rim=smoothstep(7.7,9.54,dist);
     float shade=texture2D(lotusMask,vec2(.5)+s*vec2(.05,-.05)).r;
@@ -5042,10 +5118,19 @@ function reflect4(now){
  if(cam.position.y<l.level+.026||cam.position.y<9&&Math.hypot(p.x+32,p.z+58.45)>48)return
  cam.updateMatrixWorld()
  if(!new T.Frustum().setFromMatrix(new T.Matrix4().multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse)).intersectsObject(l.surface))return
- if(!l.dirty&&now-l.last<[110,76,49,31][mode13])return
+ if(!l.dirty&&now-l.last<[146,99,74,48][mode13]*(autoScale15<.83?1.74:1))return
  if(!l.dirty&&now-l.last<750&&cam.position.distanceToSquared(l.eye)<.00001&&Math.abs(cam.quaternion.dot(l.face))>.9999998&&sunset===targetLight)return
  let dir=cam.getWorldDirection(vec())
  if(dir.dot(vec().subVectors(l.surface.position,cam.position)) < -9)return
+ if(!l.rt){
+  const rt=l.rt=campusResources.target(l.size,l.size,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,format:T.RGBAFormat,stencilBuffer:false})
+  rt.texture.generateMipmaps=false
+  const u=l.surface.material.uniforms
+  u.sampleMap.value=rt.texture;u.pondReady.value=1
+  campusResources.keep(rt,'target',()=>{
+   u.sampleMap.value=null;u.pondReady.value=0;l.rt=null;l.dirty=true;rt.dispose()
+  })
+ }else campusResources.touch(l.rt)
  l.last=now;l.dirty=false;l.eye.copy(cam.position);l.face.copy(cam.quaternion)
  const eye=l.mirror
  eye.position.copy(cam.position);eye.position.y=2*l.level-cam.position.y
@@ -5298,21 +5383,13 @@ const lawns18=[
  return [x,z-trim*.5,w,d-trim]
 })
 function half18(x,z,t,e){
- const line=0xeee8d6,steel=0x23614d
- box(x,.078,z+19.27*e,12.88,.012,12.59,0xad5548)
+ const steel=0x23614d
  for(let a of [-1,1]){
-  box(x+6.4*a,.089,z+19.27*e,.074,.011,12.54,line)
-  box(x,.089,z+(19.27+a*6.27)*e,12.86,.011,.076,line)
-  box(x+2.07*a,.089,z+15.43*e,.068,.011,4.86,line)
-  box(x+5.88*a,.089,z+13.65*e,.068,.011,1.3,line)
   box(x+a*.9,3.51,t+1.1*e,.047,1.17,.108,steel)
   box(x,3.51+a*.56,t+1.1*e,1.84,.047,.108,steel)
   box(x+a*.36,3.36,t+1.15*e,.04,.5,.037,red)
   box(x,3.36+a*.25,t+1.15*e,.765,.04,.037,red)
  }
- box(x,.089,z+17.86*e,4.2,.011,.076,line)
- arc(x,z+17.86*e,1.7,0,tau,.067,line,.093)
- arc(x,z+14.32*e,5.88,e>0?0:pi,e>0?pi:tau,.076,line,.094,56)
  rod5(x,2.27,t,x,3.48,t+1.08*e,.079,steel)
  box(x,3.48,t+.53*e,.15,.12,1.08,steel)
  box(x,3.51,t+1.1*e,1.83,1.12,.09,0xe4eade)
@@ -5325,10 +5402,11 @@ function half18(x,z,t,e){
 }
 function gym18(){
  const cream=0xede7d3,pearl=0xe7efef
- const front=group5(campus,-79,0,-41.45,.323)
+ const face=campusLayout.gymFront
+ const front=group5(campus,face.x,0,face.z,face.angle)
  front.name='体育馆 · 斜向玻璃前厅'
  batch5(front,()=>gymFront7(0,0),true)
- const P=[[-95.5,-47.66],[-62.49,-47.66],[-62.49,-46.14],[-94.5,-35.43],[-94.52,-38.88],[-95.5,-38.88]]
+ const P=face.outline.map(([x,z])=>[face.x+x,face.z+z])
  slab18(campus,P,16.446,pearl,'体育馆 · 梯形顶')
  for(let [i,[x,z]] of P.entries()){
   const [X,Z]=P[(i+1)%P.length]
@@ -5438,7 +5516,7 @@ function installSky4(){
    evening+=vec3(.48,.265,.195)*clouds;
    float sg=max(0.,dot(d,sol15));
    evening+=vec3(.62,.31,.125)*(pow(sg,15.)+pow(sg,68.))+vec3(1.,1.,.8)*smoothstep(.99970,.99992,sg);
-   
+
    float glow=pow(max(0.,dot(d,normalize(vec3(-.99,.81,.74)))),7.);
    a=mix(a,vec3(.764,.809,.853),.19);
    a+=vec3(1.,.862,.642)*glow*.22;
@@ -5487,20 +5565,96 @@ function noise4(s,r){
  x-=i;y-=j;i&=s-1;j=(j&(s-1))*s;x=x*x*(3-2*x);y=y*y*(3-2*y)
  return (a[i+j]*(1-x)+a[k+j]*x)*(1-y)+(a[i+l]*(1-x)+a[k+l]*x)*y}
 }
-function pavement4(){
- const r=seeded4(2142),noise=noise4(128,r)
- const pavement=genTex4(1024,(a,n)=>{
-  const data=a.createImageData(n,n),d=data.data
-  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
-   let k=(x+y*n)*4,u=x/8,v=y/8
-   let l=noise(u,v)*7+noise(u/8,v/8)*9+noise(u/32,v/32)*17+(r()-.5)*25+(r()>.95?-1:0)*r()*33
-   let c=((x%128===0||y%64===0)?-54:(x%128===1||y%64===1)?21:0)
-   let p=188+c+l+noise(x>>7,y>>6)*17
-   d[k]=p+10;d[k+1]=p+6;d[k+2]=p;d[k+3]=255
+// One tile atlas shared by the plaza, the side paths and the front of Zhiyuan.
+// All borders wrap. Surface wear does not change the walking surface.
+function stone24(){
+ if(stone24.map)return stone24.map
+ const c=document.createElement('canvas'),a=c.getContext('2d')
+ const lite=window.FCStart20?.safe,n=c.width=c.height=lite?512:1024
+ const r=seeded4(142245),noise=noise4(64,r)
+ a.scale(n/1024,n/1024)
+ a.fillStyle='#625f56';a.fillRect(0,0,1024,1024)
+ for(let j=0;j<16;j++){
+  let off=(j%2?-64:0)+r()*23-12
+  const cuts=[off]
+  for(let i=1;i<8;i++)cuts.push(off+i*128+Math.round(24*r()-12))
+  cuts.push(1024+off)
+  for(let i=0;i<8;i++){
+   const x=cuts[i],y=j*64,w=cuts[i+1]-x,tone=178+r()*23-(r()<.071?16:0)
+   const chip=()=>r()<.083?2.4+9*r():.15+1.9*r()
+   const tl=chip(),tr=chip(),bl=chip(),br=chip(),h=63.6-.9*r(),s=.3+r()*.78
+   const loose=r()<.053,bias=loose?1+r()*3:r()*.41
+   const rim=new Path2D()
+   rim.moveTo(tl,bias);rim.lineTo(w-tr,bias*.28);rim.lineTo(w-s,tr*.85)
+   rim.lineTo(w-s,h-br);rim.lineTo(w-1.45-br,h);rim.lineTo(s+bl,h-bias*.33)
+   rim.lineTo(s,h-bl);rim.lineTo(s,tl+bias);rim.closePath()
+   const warmth=Math.round(r()*6),t=Math.round(tone)
+   const split=r()<.045,seed=1+Math.floor(r()*100000)
+   for(const d of (x<0?[0,1024]:x+w>1024?[0,-1024]:[0])){
+    const rr=seeded4(seed)
+    a.save();a.translate(x+d,y);a.clip(rim)
+    a.fillStyle='rgb('+[t+warmth,t+1,t-warmth]+')';a.fillRect(0,0,w,64)
+    const g=a.createLinearGradient(0,0,w*.21,63)
+    g.addColorStop(0,'#54443624');g.addColorStop(.45,'#fffbf408');g.addColorStop(1,'#68584118')
+    a.fillStyle=g;a.fillRect(0,0,w,64)
+    a.strokeStyle=loose?'#31291c64':'#4d453829';a.lineWidth=loose?5:2;a.stroke(rim)
+    a.strokeStyle='#fff8de99';a.lineWidth=loose?1.8:1.12
+    a.beginPath();a.moveTo(s+1,h-bl-2);a.lineTo(s+1,tl+bias+1);a.lineTo(tl+1,bias+1);a.lineTo(w-tr,bias*.3+1);a.stroke()
+    if(split){
+     let u=rr()*w*.82,v=0
+     a.beginPath();a.moveTo(u,v)
+     for(let step=0;step<14;step++){u+=rr()*13-4;v+=rr()*7;a.lineTo(u,v)}
+     a.strokeStyle='#4d443797';a.lineWidth=.65+rr();a.stroke()
+    }
+    for(let k=0;k<38;k++){
+     a.fillStyle=k%4?'#42372b65':'#fef5d967'
+     a.fillRect(rr()*w,rr()<.5?h-rr()*4:rr()*4,rr()*2+.7,rr()*1.3+.4)
+    }
+    a.restore()
+   }
   }
-  a.putImageData(data,0,0);a.strokeStyle='rgba(81,77,80,.39)';a.lineWidth=2
-  for(let j=0;j<n;j+=512){a.strokeRect(j+3,0,6,n);a.strokeRect(0,j+3,n,6)}
- })
+ }
+ // Granite inclusions, ingrained dirt and pale wear underfoot.
+ const image=a.getImageData(0,0,n,n),p=image.data
+ for(let j=0,i=0;j<n;j++)for(let k=0;k<n;k++,i+=4){
+  const x=k*64/n,y=j*64/n
+  const l=noise(x,y)*14+noise(x*.25,y*.25)*22+noise(x*.125,y*.125)*11+(r()-.5)*26-(r()>.958?49:0)
+  p[i]+=l;p[i+1]+=l;p[i+2]+=l*.97
+ }
+ a.putImageData(image,0,0)
+ const m=new T.CanvasTexture(c)
+ m.wrapS=m.wrapT=T.RepeatWrapping;m.name='灰石 · 错缝与缺角';m.anisotropy=mobile?2:6
+ return stone24.map=m
+}
+function path24(o,x,y,z,w,d,map=stone24()){
+ const g=new T.PlaneBufferGeometry(w,d,Math.ceil(w/1.7),Math.ceil(d/1.7))
+ const a=g.attributes.uv,v=g.attributes.position
+ for(let i=0;i<v.count;i++)a.setXY(i,(x+v.getX(i))/5.6,(z-v.getY(i))/5.6)
+ const m=new T.Mesh(g,new T.MeshLambertMaterial({map,side:T.DoubleSide}))
+ m.name=map===pavement4.road?'柏油侧道':'林荫石板路';m.receiveShadow=true;m.rotation.x=-pi/2;m.position.set(x,y,z);o.add(m)
+ return m
+}
+function rubber24(a,n,r){
+ const img=a.createImageData(n,n),p=img.data,noise=noise4(64,r)
+ for(let j=0,i=0;j<n;j++)for(let k=0;k<n;k++,i+=4){
+  const x=k*64/n,y=j*64/n
+  const abrasion=noise(x*.125,y*.125)+.41*noise(x*.25,y*.25)
+  const g=(r()-.5)*46+noise(x,y)*18+(r()<.053?(r()-.58)*107:0)
+  p[i]=163+abrasion*24+g;p[i+1]=92+abrasion*30+g;p[i+2]=84+abrasion*23+g;p[i+3]=255
+ }
+ a.putImageData(img,0,0)
+ a.save();a.scale(n/1024,n/1024)
+ for(let i=0;i<126;i++){
+  const x=r()*1024,y=r()*1024
+  a.save();a.translate(x,y);a.rotate((r()-.5)*2.34)
+  a.strokeStyle=i%3?'#562c244c':'#ffeccf46';a.lineWidth=.5+2*r()
+  a.beginPath();a.moveTo(-5,0);a.quadraticCurveTo(0,1,2+35*r(),r()*6-3);a.stroke()
+  a.restore()
+ }
+ a.restore()
+}
+function pavement4(){
+ const r=seeded4(2142),noise=noise4(128,r),pavement=stone24()
  const turf=genTex4(512,(a,n)=>{
   a.fillStyle='#698142';a.fillRect(0,0,n,n)
   for(let i=0;i<125000;i++){
@@ -5515,7 +5669,7 @@ function pavement4(){
   for(let i=0;i<uv.count;i++)uv.setXY(i,(x+g.attributes.position.getX(i))/scale,(z+g.attributes.position.getZ(i))/scale)
   const a=new T.Mesh(g,new T.MeshLambertMaterial({map}));a.position.set(x,y,z);a.receiveShadow=true;campus.add(a)
  }
- plane(5.5,-31,225,216,.003,pavement,8)
+ plane(5.5,-31,225,216,.003,pavement,5.6)
  plane(5.5,-31,225,216,-.10,pavement,8.3)
  const road=genTex4(512,(a,n)=>{
   let dat=a.createImageData(n,n)
@@ -5524,8 +5678,9 @@ function pavement4(){
    dat.data[j*4]=v;dat.data[j*4+1]=v+3;dat.data[j*4+2]=v+5;dat.data[j*4+3]=255
   }
   a.putImageData(dat,0,0)
+  patina24(a,n,n,0)
  })
- road.name='细粒柏油'
+ road.name='细粒柏油';pavement4.road=road
  plane(5.5,9.5,219,113,.016,road,5.7)
  inlay4(road,r)
  function bed(x,z,w,d){
@@ -5574,7 +5729,7 @@ function pavement4(){
 // A small projected silhouette updates independently from the static sun map.
 function characterShadow4(){
  const layer=new T.Scene(),lightCam=new T.OrthographicCamera(-2.1,2.1,2.1,-2.1,.01,20)
- const target=new T.WebGLRenderTarget(256,256,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,stencilBuffer:false})
+ const target=campusResources.target(256,256,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,stencilBuffer:false})
  target.texture.generateMipmaps=false
  const cutout=new T.MeshBasicMaterial({color:0xffffff,side:T.DoubleSide,depthTest:false,depthWrite:false})
  const clones=[]
@@ -5639,14 +5794,10 @@ function hills4(){
  }
 }
 function inlay4(road,r){
- const rv=seeded4(794),track=genTex4(1024,(a,n)=>{
-  let im=a.createImageData(n,n)
-  for(let i=0;i<n*n;i++){let d=(rv()-.5)*49+rv()**8*47-(rv()>.945?55:0);im.data.set([177+d,76+d*.82,65+d*.76,255],4*i)}
-  a.putImageData(im,0,0)
- })
+ const rv=seeded4(794),track=genTex4(1024,(a,n)=>rubber24(a,n,rv))
  for(let [tex,ra,rb,h] of [[track,31.85,43.48,.034]]){
   let p=[],u=[],idx=[]
-  const pt=(x,z)=>{p.push(x,h,z);u.push(x*.53,z*.53);return p.length/3-1}
+  const pt=(x,z)=>{p.push(x,h,z);u.push(x*.184,z*.184);return p.length/3-1}
   // Subdivide both lanes and bends, including triangles crossing the near plane.
   for(let s of [-1,1])for(let j=0;j<8;j++){
    const inner=ra+(rb-ra)*j/8,outer=ra+(rb-ra)*(j+1)/8
@@ -5661,7 +5812,9 @@ function inlay4(road,r){
   }
   const g=new T.BufferGeometry()
   g.addAttribute('position',new T.Float32BufferAttribute(p,3));g.addAttribute('uv',new T.Float32BufferAttribute(u,2));g.setIndex(idx)
-  g.computeVertexNormals();tex.name='EPDM 塑胶';let m=new T.Mesh(g,new T.MeshLambertMaterial({map:tex,side:T.DoubleSide}));m.receiveShadow=true;m.name=tex.name;campus.add(m)
+  g.computeVertexNormals()
+  for(let i=0;i<g.attributes.normal.count;i++)g.attributes.normal.setXYZ(i,0,1,0)
+  tex.name='EPDM 塑胶';let m=new T.Mesh(g,new T.MeshLambertMaterial({map:tex,side:T.DoubleSide}));m.receiveShadow=true;m.name=tex.name;campus.add(m)
  }
 }
 
@@ -5957,10 +6110,19 @@ function shop4(x,z,w,d,h,label){
 // Three walk-through bays at the south entrance. Posts on the original fence
 // line stay outside the centre walk and the guard room's narrow approach.
 // Paifang at the main entrance. Four stone pylons, three independent bays.
-let track8,gateBlock8
+let track8,gateBlock8,rightGate23
 function slideEntry8(x,z){
  let open=clamp((8.1-Math.hypot(x,z-66))/5,0,1)
  let span=6.084-5.35*open*open*(3-2*open)
+ if(rightGate23){
+  const {mesh,block}=rightGate23
+  const k=clamp((5.47-Math.hypot(x-6.016,z-66))/3,0,1)
+  const width=3.201-2.791*k*k*(3-2*k)
+  if(mesh.scale.x!==width/3.201){
+   mesh.scale.x=width/3.201;block[0]=7.752-width;sync13(mesh)
+   renderer.shadowMap.needsUpdate=true
+  }
+ }
  if(track8.scale.x===span/6.084)return
  track8.scale.x=span/6.084;gateBlock8[0]=2.997-span
  renderer.shadowMap.needsUpdate=true
@@ -6161,7 +6323,7 @@ function front4(z){
    box(-d,.779,0,.258,1.518,.487,0x3c3630)
   },true)
   let b=wall(x-d*.5,66,d,.493)
-  if(x===3.002){track8=g;gateBlock8=b}
+  if(x===3.002){track8=g;gateBlock8=b}else rightGate23={mesh:g,block:b}
  }
  slideEntry8(0,82)
 }
@@ -6205,7 +6367,7 @@ window.auditorium4=function(type,label){
    const z=j*.17
    for(let x=-18-r()*2;x<18;){
     const len=1.65+r()*1.6
-    a.fillStyle='hsl('+(23+r()*5)+',36%,'+(64+r()*9)+'%)'
+    a.fillStyle='hsl('+(31+r()*5)+',48%,'+(69+r()*7)+'%)'
     a.fillRect(x,z,len-.006,.164)
     for(let k=0;k<6;k++){
      a.fillStyle=k%2?'#75451f1b':'#fff8c930'
@@ -6338,7 +6500,7 @@ window.auditorium4=function(type,label){
    a.fillStyle=tone(a,0,0,w,h,'#fcffffd6','#fbffff7d','#ffffff30');a.fillRect(0,0,w,h)
   })})
  }
- const panes=Array(5).fill(glass5)
+ const panes=Array(5).fill(athleticsGlass22())
  const cladding=new T.MeshLambertMaterial({map:paint(1024,512,(a,w,h)=>{
   a.fillStyle=tone(a,0,0,0,h,'#455356','#939990','#cbc4b9','#dedbce','#ded9ce','#b6b6ae');a.fillRect(0,0,w,h)
   for(let k=0;k<124;k++){let u=k*w/124;a.fillStyle='#3a474750';a.fillRect(u,0,.86,h);a.fillStyle='#fff6e773';a.fillRect(u+1,0,.84,h)}
@@ -6357,7 +6519,7 @@ window.auditorium4=function(type,label){
  for(let i of both){
   wall(i*X,0,.24,42.4);wall(0,i*Z,36,.24)
   gymSide7(i,X,H,cladding,sheet)
-  sheet('吸音板',0,H/2,i*Z,36,H,cladding,i<0?0:pi)
+  sheet('吸音板',0,H/2,i*Z,36,H,i<0?cladding:new T.MeshBasicMaterial({color:0xf1e8d9}),i<0?0:pi)
   box(i*17.9,.57,0,.13,1.14,42.4,0x758b82)
   box(i*17.83,.16,0,.13,.32,42.4,0x42575a)
   box(i*17.81,1.1,0,.22,.09,42.4,cream)
@@ -6381,7 +6543,7 @@ window.auditorium4=function(type,label){
     for(let l=-2;l<3;l++)box(i*17.71,8.15+.103*l,z,.12,.053,1.33,inox)
    }
   }
-  for(let x=-16;x<17;x+=4){
+  if(i<0)for(let x=-16;x<17;x+=4){
    box(x,5.32,i*21.05,.35,10.6,.28,0x9aa8a3)
    if(x===16)continue
    sheet('高窗',x+2,7.14,i*21.03,3.215,2.82,panes[(x+16)/4%5],i<0?0:pi)
@@ -6389,6 +6551,7 @@ window.auditorium4=function(type,label){
    for(let j=-2;j<=2;j++)box(x+2+.811*j,7.14,i*20.975,.06,2.84,.11,steel)
   }
  }
+ gymRig22(indoor,lines)
  // Steel roof. Deep green I-beams, corrugated deck, separate clerestories, galvanized ducts and service runs.
  sheet('钢承板',0,H,0,36,42.4,cladding,0,pi/2)
  const glow=new T.MeshBasicMaterial({map:paint(128,128,(a,w,h)=>{
@@ -6400,7 +6563,7 @@ window.auditorium4=function(type,label){
   a.fillStyle=tone(a,0,0,w,h,'#c5e7ed','#f9fffd','#a6c4ca');a.fillRect(0,0,w,h)
   for(let k=0;k<24;k++){a.fillStyle='#98b8b999';a.fillRect(k*5.333,0,1.16,h)}
  })})
- for(let i=-8;i<=8;i++)box(i*2.19,10.421,0,.119,.39,42.4,0x70867e)
+ for(let i=-8;i<=8;i++)box(i*2.19,10.421,0,.15,.39,42.4,0x314f4c)
  for(let j=-5;j<=5;j++){
   let z=j*3.6
   if(j<5){
@@ -6423,7 +6586,7 @@ window.auditorium4=function(type,label){
    cyl(x,8.129,z,.15,.39,.216,steel)
    cyl(x,8.02,z,.398,.4,.073,inox,18)
    cyl(x,7.965,z,.36,.316,.066,0xffffff,18)
-   for(let k=0;k<2;k++)sheet('顶灯',x,7.968,z,2.55,1.8,glow,k*pi/2)
+   for(let k=0;k<2;k++)sheet('顶灯',x,7.968,z,2.05,1.365,glow,k*pi/2)
   }
  }
  for(let s of both){
@@ -6469,8 +6632,13 @@ window.auditorium4=function(type,label){
   netBasket20(side,xx,z)
  }
  flush()
- sign(0,5.34,20.78,15.4,1.47,'快乐工作四十年','#933e39',null,pi)
- sign(0,3.52,20.78,15.4,1.47,'健康生活一辈子','#933e39',null,pi)
+ const motto22=new T.MeshBasicMaterial({map:paint(2048,512,(a,w,h)=>{
+  a.scale(1,4/3)
+  for(const [j,line] of ['快乐工作四十年','健康生活一辈子'].entries())for(let k=0;k<7;k++){
+    ink(a,line[k],(k+.5)*w/7,98+j*181,122,'#933e39',146,'"STKaiti","Songti SC",serif')
+  }
+ }),transparent:true,depthWrite:false})
+ sheet('体育馆 · 山墙标语',0,5.67,20.766,19.88,3.59,motto22,pi)
  // Front stage. Footlights, pleated valances and the red carpet stay in place between events.
  const curtainTex=paint(1024,512,(a,w,h)=>{
   a.fillStyle=tone(a,0,0,0,h,'#571727','#b52c33','#c63137','#93202a','#681423');a.fillRect(0,0,w,h)
@@ -6595,7 +6763,7 @@ window.auditorium4=function(type,label){
   }
   ink(a,'10:00',256,54,46,'#ff5142',152,'monospace');ink(a,'第 1 节',256,94,20,'#ffe9ab')
  })})
- sheet('计分牌',0,4.69,20.62,5.96,1.512,score,pi)
+ sheet('计分牌',13.58,5.25,20.62,4.97,1.24,score,pi)
  if(assembly)for(let s of both)for(let i=0;i<6;i++){
   const N=mobile?7:10,z=-14+1.43*i
   wall(s*(1.26+.395*(N-1)),z+.167,.79*N,1.01)
@@ -6618,8 +6786,8 @@ window.auditorium4=function(type,label){
 function pagoda4(x,z){
  const {surface,gradient}=fcArchitect4
  const r=seeded4(617),a=pi/8,b=cos(a),t=Math.tan(a),both=[-1,1]
- const paint=0xb13d33,red=0xc53730,mahogany=0x582b29,walnut=0x412822,
-  umber=0x392521,jade=0x213a33,gilt=0xcdac74,brass=0xa38355,black=0x251d1a,
+ const paint=0x884334,red=0x392f2f,mahogany=0x382c2c,walnut=0x332d2c,
+  umber=0x302a28,jade=0x17514e,gilt=0xcdac74,brass=0xa38355,black=0x251d1a,
   granite=0x958b7b,trim=0xb3a899
  const shape=new T.CylinderBufferGeometry(1,1,1,8)
  const blob=new T.SphereBufferGeometry(1,7,5)
@@ -6637,7 +6805,7 @@ function pagoda4(x,z){
  }
  const part=()=>{
   const m=flush(wood)
-  if(m)m.name='魁星楼 · 朱漆立柱与飞檐'
+  if(m)m.name='魁星楼 · 乌木立柱与飞檐'
  }
 
  const slab=(Y,R,H,col)=>add(shape,x,Y,z,R,H,R,col,a)
@@ -6668,7 +6836,7 @@ function pagoda4(x,z){
  const tiles=surface(512,512,(g,w,h)=>{
   for(let i=0;i<8;i++){
    const u=i*64
-   g.fillStyle=gradient(g,u,0,u+64,0,'#392823','#513a36','#765352','#5b403d','#382528','#201b20','#66504c','#958078','#5e4741','#2d211e')
+   g.fillStyle=gradient(g,u,0,u+64,0,'#a85b32','#db8d49','#f8bc75','#e49655','#bd7434','#955027','#e6914c','#ffd394','#e59753','#a76433')
    g.fillRect(u,0,64,h)
    for(let j=0;j<6;j++){
     const v=j*h/6
@@ -6713,13 +6881,13 @@ function pagoda4(x,z){
   M.i.push(n,n+1,n+2,n,n+2,n+3)
  }
  function emit(){
-  const tags=['花岗岩台基','琉璃灰瓦','描金梁枋','花窗窗芯']
+  const tags=['花岗岩台基','赭金筒瓦','描金梁枋','花窗窗芯']
   batches.forEach((M,k)=>{
    const geo=new T.BufferGeometry()
    geo.addAttribute('position',new T.Float32BufferAttribute(M.p,3))
    geo.addAttribute('uv',new T.Float32BufferAttribute(M.uv,2))
    geo.setIndex(M.i);geo.computeVertexNormals()
-   const mesh=new T.Mesh(geo,new T.MeshLambertMaterial({map:textures[k],side:T.DoubleSide,emissive:[0x16130f,0x120c09,0x231a0c,0x3b3029][k]}))
+   const mesh=new T.Mesh(geo,new T.MeshLambertMaterial({map:textures[k],side:T.DoubleSide,emissive:[0x16130f,0x281808,0x231a0c,0x3b3029][k]}))
    mesh.name='魁星楼 · '+tags[k];mesh.castShadow=k===1;dest.add(mesh)
   })
  }
@@ -6741,13 +6909,13 @@ function pagoda4(x,z){
   for(let i=0;i<facets;i++){
    let u=2*(i+.5)/facets-1,h=Y(u,0)
    const roll=Math.atan((Y(u+1/facets,0)-Y(u-1/facets,0))*facets/(2*lip)),w=2*lip/facets/cos(roll)
-   F.B(u*lip,h-.11,R-.046,w+.012,.185,.124,0x4a302e,0,roll)
+   F.B(u*lip,h-.11,R-.046,w+.012,.185,.124,0xb36d42,0,roll)
    F.B(u*lip,h-.193,R-.066,w+.012,.035,.157,0x291919,0,roll)
-   F.B(u*lip,h-.146,R+.03,w+.011,.019,.026,0x85554a,0,roll)
+   F.B(u*lip,h-.146,R+.03,w+.011,.019,.026,0xf3b976,0,roll)
    // End tiles, alternating exposed rafter tips and the joists behind them.
    let d=u*lip
-   add(endCap,F.X(d,R+.012),h-.049,F.Z(d,R+.012),.087,.076,.061,i%2?0x493230:0x4c302b,A)
-   F.B(d,h-.074,R+.077,.042,.036,.018,0x91756a,0,roll)
+   add(endCap,F.X(d,R+.012),h-.049,F.Z(d,R+.012),.087,.076,.061,i%2?0xd58b56:0xba7040,A)
+   F.B(d,h-.074,R+.077,.042,.036,.018,0xf5c989,0,roll)
    const arm=frame(A+Math.atan(t*u)),s=Math.hypot(R,d)
    for(let [l,h1,color] of [[.39,.235,0x4a302a],[.99,.261,0x543730]]){
     const ratio=l/s,rx=Math.atan((Y(u,(R/(R-D))*ratio)-h)/l)
@@ -6759,8 +6927,8 @@ function pagoda4(x,z){
   for(let j=0;j<N;j++){
    let v=(j+.5)/N,d=(R+(D-R)*v)/b,len=(R-D)/b/N
    let angle=Math.atan((Y(1,v+.5/N)-Y(1,v-.5/N))/len)
-   K.B(0,Y(1,v)+.018,d,.188,.244,len/cos(angle)+.032,0x45302d,angle)
-   K.B(0,Y(1,v)+.142,d,.12,.067,len/cos(angle)+.043,0x684740,angle)
+   K.B(0,Y(1,v)+.018,d,.188,.244,len/cos(angle)+.032,0xcd8243,angle)
+   K.B(0,Y(1,v)+.142,d,.12,.067,len/cos(angle)+.043,0xeab279,angle)
   }
   const tip=R/b,crest=Y(1,0)
   K.B(0,crest+.085,tip+.088,.127,.145,.332,0x452c28,-.60)
@@ -6834,7 +7002,7 @@ function pagoda4(x,z){
   }
   F.B(0,h,d+.02,1.129,1.129,.067,0x191311)
   patch(3,F,0,h,d+.067,.903,.903)
-  for(let args of [[.718,.073,.111,.153,0x27332b],[.686,.151,.028,.054,0x555444],[.644,.162,.081,.07,jade],
+  for(let args of [[.718,.073,.111,.153,0x174748],[.686,.151,.028,.054,0x356462],[.644,.162,.081,.07,jade],
    [.586,.125,.063,.099,0x131f1c],[.563,.187,.014,.054,0x9d8260],[.526,.133,.063,.109,black],
    [.437,.124,.051,.093,0x492e25],[.393,.128,.024,.093,0x73503c],[.198,.138,.056,.078,0x251816],
    [.157,.137,.021,.081,brass]])ring(...args)
@@ -6900,7 +7068,7 @@ function pagoda4(x,z){
  slab(2.256,(d+.066)/b,.078,umber)
  slab(5.928,3.794,1.22,black)
  slab(6.542,3.979,.223,walnut)
- slab(8.49,upper/b,2.441,0xc23628)
+ slab(8.49,upper/b,2.441,0x433837)
  slab(9.991,2.358,.348,walnut)
  part()
  for(let i=0;i<8;i++){
@@ -6912,12 +7080,17 @@ function pagoda4(x,z){
   }
   if(i)window8(F,d)
   if(i===1)firebox(F,d)
+  F.B(0,7.601,upper+.056,1.31,.184,.122,0x21625e)
+  for(const s of both){
+   F.B(s*.293,7.999,upper+.071,.53,.385,.124,0x2a2526)
+   F.B(s*.293,7.999,upper+.149,.431,.295,.044,0x463b3b)
+  }
   const h=8.612
-  F.B(0,h,upper+.008,1.092,.889,.111,0x5c1d17)
+  F.B(0,h,upper+.008,1.092,.889,.111,0x382f30)
   for(let s of both){
-   F.B(.263*s,h,upper+.091,.479,.788,.069,0x2b1818)
-   for(let k=-2;k<=2;k++)F.B(s*.263+k*.081,h,upper+.144,.029,.798,.031,0x8b4730)
-   for(let k=-3;k<=3;k++)F.B(s*.263,h+k*.111,upper+.149,.473,.031,.029,0x813d2f)
+   F.B(.263*s,h,upper+.091,.479,.788,.069,0x687371)
+   for(let k=-2;k<=2;k++)F.B(s*.263+k*.081,h,upper+.144,.029,.798,.031,0x282225)
+   for(let k=-3;k<=3;k++)F.B(s*.263,h+k*.111,upper+.149,.473,.031,.029,0x322b2d)
   }
   for(let k of [false,true]){beams(A,k);roof(A,k)}
   if(i)bow(F,0,4.876,3.558)
@@ -6931,14 +7104,21 @@ function pagoda4(x,z){
   F.B(u,2.597,3.133,1.012,3.179,.128,mahogany)
   F.B(u,3.116,3.213,.851,1.718,.049,0x1f211c)
   for(let j=-2;j<=2;j++){
-   F.B(u+j*.167,3.123,3.258,.039,1.774,.056,0x854935)
-   F.B(u,3.121+j*.32,3.262,.883,.046,.064,0x854935)
+   F.B(u+j*.167,3.123,3.258,.039,1.774,.056,0x503c34)
+   F.B(u,3.121+j*.32,3.262,.883,.046,.064,0x503c34)
   }
-  F.B(u,1.628,3.193,.844,.719,.089,0x8a3828)
+  F.B(u,1.628,3.193,.844,.719,.089,0x573c31)
   F.B(.176*side,2.098,3.232,.206,.206,.093,brass,0,pi/4)
   add(new T.TorusBufferGeometry(.106,.018,6,16),x+.176*side,2.003,z+3.312,1,1,1,0xd3a568)
  }
- for(let [Y,R,r,h,c] of [[11.759,.16,.287,.24,0x573a2d],[11.92,.078,.124,.19,0x422d27],[12.109,.024,.069,.224,walnut]])cyl(x,Y,z,R,r,h,c,12)
+ cyl(x,11.827,z,.395,.44,.475,0xcf874b,8)
+ cyl(x,12.128,z,.326,.411,.21,0x227e81,16)
+ for(let j=0;j<14;j++){
+  const q=j*tau/14
+  add(blob,x+.311*sin(q),12.221,z+.311*cos(q),.094,.196,.099,j%2?0x3caaa6:0x258988,q,.43)
+ }
+ add(blob,x,12.537,z,.319,.371,.319,0xe2a85e)
+ add(blob,x,12.937,z,.168,.181,.168,0xf1bd76)
  part();emit()
  // The curved lacquer catches a soft vertical reflection of the courtyard.
  const lacquer=new T.MeshPhongMaterial({vertexColors:T.VertexColors,specular:0x44271e,shininess:20})
@@ -6952,7 +7132,7 @@ function pagoda4(x,z){
    #include <envmap_fragment>`)
  }
  for(let [F,...args] of pillars)F.P(...args)
- flush(lacquer).name='魁星楼 · 朱漆檐柱' 
+ flush(lacquer).name='魁星楼 · 乌木檐柱'
  for(let j=0;j<3;j++)rnd()
 }
 
@@ -6974,11 +7154,8 @@ function surfaceStrip4(x,y,z,w,d,t,scale=0){
 }
 function gamesField4(){
  const r=seeded4(4426),S=[-1,1]
- const paint=genTex4(512,(a,n)=>{
-  let pixels=a.createImageData(n,n)
-  for(let k=0;k<n*n;k++){const d=(r()-.5)*28+r()**9*30;pixels.data.set([173+d,82+d,68+d,255],k*4)}
-  a.putImageData(pixels,0,0)
- })
+ const paint=genTex4(512,(a,n)=>rubber24(a,n,seeded4(651)))
+ paint.name='半圆塑胶缓冲区'
  const pitch=genTex4(1024,(a,n)=>{
   let pixels=a.createImageData(n,n)
   const noise=noise4(128,r)
@@ -7038,9 +7215,9 @@ function gamesField4(){
    const t=x<tableCourt43.x?0xb33b29:0x293b43
    cyl(x-1.05,.92,z+.16,.123,.12,.021,t,14);box(x-1.201,.918,z+.21,.177,.035,.055,0xcf965d,.311)
    ball(x+.445,.95,z+.15,.044,.044,.044,0xfffaee,1)
-  } 
+  }
   })
-  
+
  }
  flush()
 }
@@ -7162,15 +7339,21 @@ function stride4(dt,vx,vz){
   const top=height4(p.x,p.z)
   if(Number.isFinite(top))f.floor=top
   if((was&&p.y-f.floor<.307)||(!was&&f.vy<=0&&p.y<=f.floor)){
-   if(!was&&f.vy< -2)f.land=.135
+   if(!was&&f.vy< -2){f.land=.224;f.impact24=clamp(-f.vy/6.83,.35,1)}
    f.ground=true;p.y=f.floor;f.vy=0;f.grace=.078
   }else f.ground=false
  }
 }
+// Compress quickly on contact, let the knees and pack settle more slowly.
+function land24(f){
+ if(f.land<=0)return 0
+ const t=.224-f.land,x=clamp(t<.076?t/.076:(.224-t)/.148,0,1)
+ return x*x*(3-2*x)*(f.impact24??1)
+}
 function jumpPose4(){
  const f=feet4,shade=hero.children[5],dy=Math.max(0,p.y-f.floor)
  shade.position.y=.018-dy;shade.material.opacity=.62/(1+dy*2.2)
- const bend=f.ground?Math.sin(pi*f.land/.135):0
+ const bend=f.ground?land24(f):0
  if(f.ground&&!bend)return
  const power=f.ground?0:clamp((clock-f.jumpAt)*8+.12,0,1)*clamp(dy*4+.1,0,1)
  const body=hero.children[0]
@@ -7259,7 +7442,7 @@ function roomPair6(m,wall,model){
  const backing=face5(model,0,.005,m.d*.5,m.w,m.d,cache.base6||(cache.base6=new T.MeshBasicMaterial({color:0x92908a})),0,-pi/2)
  backing.geometry=cache.floorgrid6||(cache.floorgrid6=new T.PlaneBufferGeometry(1,1,14,14))
  for(let o of [wall,model])o.traverse(q=>{if(q.material===vcol5){
-  
+
   q.material=material
  }})
 }
@@ -7355,7 +7538,7 @@ for(const [key,url] of Object.entries({"q": "m20/ambient1.png", "qi": "m20/ambie
  const t=atlas15[key]=new T.TextureLoader().load(url,decodeBake20)
  t.flipY=false;t.generateMipmaps=false;t.minFilter=t.magFilter=T.LinearFilter
 }
-const allRooms15=()=>[...classes5,...dorms5]
+const allRooms15=()=>[...classrooms23,...dorms5]
 // Approximate outdoor horizons at each actual window with the exterior height atlas.
 function probe15(){
  const img=E15.roof?.image
@@ -7391,7 +7574,7 @@ function lamps15(){
   }
   glow(x,3.918,z,3.1)
  }
- for(let s of [-1,1])for(let j=0;j<3;j++)for(let k=-1;k<=1;k++)glow(Z5.x+s*((s<0?[3.12,6.35,24.52][j]:3.12+6.51*j))+k*.416,4.176-.273*Math.abs(k),s<0&&j>0?-78.51:-73.66,2.5)
+ for(let s of [-1,1])for(let j=0;j<3;j++)for(let k=-1;k<=1;k++)glow(Z5.x+s*((s<0?[6.38,5.92,24.52][j]:[5.91,9.63,16.14][j]))+k*.416,4.176-.273*Math.abs(k),s<0?[-72.95,-77.37,-78.51][j]:-73.66,2.5)
 }
 function particles15(){
  const rng=seeded4(1789),vis=[]
@@ -7436,7 +7619,7 @@ function particles15(){
 function setup15(){
  E15.vis=particles15();lamps15()
  E15.wetCam=new T.PerspectiveCamera()
- E15.rt=new T.WebGLRenderTarget(768,512,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,stencilBuffer:false});E15.rt.texture.generateMipmaps=false
+ E15.rt=null
  E15.init=true
 }
 function puddles15(now){
@@ -7445,6 +7628,13 @@ function puddles15(now){
   r.wetReady15.value=0;return
  }
  if(now-e.last<(mode13>1?.072:.16)&&r.wetReady15.value)return
+ if(!e.rt){
+  const rt=e.rt=campusResources.target(768,512,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,stencilBuffer:false})
+  rt.texture.generateMipmaps=false
+  campusResources.keep(rt,'target',()=>{
+   r.mirror15.value=null;r.wetReady15.value=0;e.rt=null;rt.dispose()
+  })
+ }else campusResources.touch(e.rt)
  e.last=now;cam.updateMatrixWorld()
  const eye=e.wetCam
  eye.position.copy(cam.position);eye.position.y=.08-cam.position.y
@@ -7487,7 +7677,6 @@ function tickWorld15(){
  let warm=-1
  if(!mobile&&mode13>1&&(e.prep??0)<4){
   warm=e.prep??0;e.prep=warm+1
-  if(warm===3){renderer.setRenderTarget(e.rt);renderer.setRenderTarget(null)}
  }
  let amp=[e.rain,e.flakes,e.season===2||!e.season?1:0]
  for(let [k,[o,n]] of e.vis.entries()){
@@ -7554,6 +7743,12 @@ vec3 glaze6(vec3 base,vec2 uv,vec3 grain){
  vec3 c=base*(.961+(grain.r-.5)*.139+(grain.b-.5)*.083+.052*variation);
  c*=.90+.1*smoothstep(.0,.0065,grout);
  c+=.023*band6(grout-.0065,.0012,.003);
+ // Uneven grey grout, faint polishing in traffic lanes, and shoe streaks.
+ vec2 wear24=texture2D(fibres,uv*.076).rb;
+ float dirt24=1.-smoothstep(.0,.024,grout);
+ float scuff24=smoothstep(.72,.94,grain.b+.35*wear24.x-.19);
+ c*=1.+.105*(wear24.r-.5)-.092*scuff24-.22*dirt24*wear24.g;
+
  return c;
 }
 `
@@ -7669,9 +7864,22 @@ void main(){
  float nl=max(0.,dot(L,n));
  float diffuse=visibility*sqrt(nl);
  float ambientOcc=.285+.715*pow(ao,1.18);
+ if(dims.w>.5 && P.y>.785 && P.y<1.06 && abs(P.x)<dims.x-.55){
+   ambientOcc=max(ambientOcc,.71);
+   day=max(day,vec3(.54,.53,.49)*(1.-night13)*(.95-.37*shade13));
+ }
  float slip17=fabric*smoothstep(.72,.9,min(b.r,min(b.g,b.b)));
  ambientOcc=mix(ambientOcc,max(.77,ambientOcc),slip17*.86);
  vec3 c=b*(day+lampColor)*ambientOcc;
+ if(dims.w>.5){
+  float window22=(1.-night13)*clearPane;
+  float side22=clamp(P.z/dims.y,0.,1.);
+  vec3 daylight22=mix(vec3(.91,.98,1.06),vec3(1.09,.91,.73),phase);
+  float tile22=(1.-smoothstep(.95,1.2,P.y))*(1.-smoothstep(.1,.24,P.z));
+  float wash22=.053+.117*side22*side22+.116*(1.-smoothstep(.08,.33,P.z));
+  c+=b*ambientOcc*(daylight22*window22*wash22+lit13*vec3(.036,.032,.023));
+  c+=tile22*window22*vec3(.084,.088,.091)*smoothstep(.32,.81,abs(sin(P.x*1.71)));
+ }
  c+=b*sunColor*diffuse*(1.09+.13*fabric);
  vec3 r=reflect(-v,n);
  float shine=pow(max(dot(r,L),0.),mix(37.,128.,steel));
@@ -7791,10 +7999,17 @@ function joinery6(b,ground){
      occl-=.5*exp(-max(0.,post-.21)*2.5)*exp(-abs(p.y)*4.);
      occl-=.22*exp(-abs(x)*3.);
      metal+=.38*step(.69,A.g)*step(.68,A.r);
+     if(abs(origin.w-4.16)<.01){
+      vec2 lamp22=p.xz+R.xz*(origin.w-.28-p.y)/max(.01,R.y);
+      float spot22=length(fract((lamp22+vec2(0.,19.175))/vec2(4.,4.93)+.5)-.5);
+      shine+=.245*exp(-spot22*spot22*56.)*step(.05,R.y);
+      light*=vec3(1.087,1.017,.949);
+     }
     }
     vec3 color;
     #ifdef TILE6
      glaze=.78;
+     if(abs(origin.w-4.16)<.01)base=vec3(.741,.687,.626);
      base=.638*glaze6(base,p.xz,g);base*=mix(.78+.22*smoothstep(.0,.009,border6(p.xz/.61)),1.,smoothstep(3.,10.,length(V)));
      base+=vec3(.005,.004,.006)*(texture2D(fibres,p.zx*.16).r-.4)*12.;
      occl-=.2*exp(-abs(abs(p.z)-data6.x)*8.)*(1.-lobby)*(1.-data6.w);
@@ -7816,8 +8031,11 @@ function joinery6(b,ground){
    }`})
  paints6.set(key,m);return m
 }
-function interiors6(){
+async function interiors6(){
+ let n=0
  for(let b of buildings5){
+  if(n%2===0)await buildStep25(b.name+'内饰',83+Math.floor(n*5/buildings5.length))
+  n++
   b.root.traverse(o=>{
    if(!o.isMesh)return
    if(o.material===vcol5)o.material=joinery6(b,false)
@@ -7840,28 +8058,34 @@ function base5(id,name,x,z,w,d,n,base,H,angle=0,kind='school',portal=0,opening=1
    world:(u,v)=>[x+c*u+s*v,z-s*u+c*v]}
  buildings5.push(b);return b
 }
-const Q5=base5('q','启凤楼',0,-92,87,16,7,1.068,3.29,0,'school',2.88,.82)
-const Z5=base5('z','致远楼',68.5,-92,45,16,6,.087,3.26,0,'school',1.72,1.24)
-const M5=base5('m','思齐楼',103,-99.72,41.8,13.2,5,.52,3.16,-1,'dorm')
-const F35=base5('f3','洲慎居',103,-57.92,41.8,13.2,5,.52,3.16,-1,'dorm')
-const F25=base5('f2','惠然堂',54.4,-61.7,41.8,13.4,4,.52,3.16,-1,'dorm')
-const F15=base5('f1','静姝阁',-74.6,-105.2,41.8,12.8,4,.52,3.16,0,'dorm')
-const T5=base5('staff','教师食堂',75.33,-65.6,7.8,29.6,1,.12,3.94,1,'staff',0,1.1)
-const A5=base5('gym','体育馆',-79,-70,33,46,2,.091,4.16,0,'gym',1.23,2.76)
-const K20=base5('store','一中小卖部',0,-122,24,10,1,.087,4.113,0,'store',1.496,.976)
+function buildingFromLayout(id){
+ const a=campusLayout.buildings[id]
+ return base5(id,a.name,a.x,a.z,a.w,a.d,a.n,a.base,a.H,a.angle,a.kind,a.portal,a.opening)
+}
+const Q5=buildingFromLayout('q')
+const Z5=buildingFromLayout('z')
+const M5=buildingFromLayout('m')
+const F35=buildingFromLayout('f3')
+const F25=buildingFromLayout('f2')
+const F15=buildingFromLayout('f1')
+const T5=buildingFromLayout('staff')
+const A5=buildingFromLayout('gym')
+const K20=buildingFromLayout('store')
 function cn5(n){return n<10?'〇一二三四五六七八九'[n]:(n>=20?'二':'')+'十'+(n%10?cn5(n%10):'')}
 const majors5=n=>n<=15?'物化生':'历政地'
 function schedule5(b){
  const dorm=b.kind==='dorm',high=b===Z5
- const sw=dorm?3.03:high?3.45:3.82,mid=dorm?1.35:high?2.75:3.8
+ const {stairs:sw,mid}=campusLayout.buildings[b.id]
  b.sw=sw;b.mid=mid
- let N=dorm?5:high?3:5,span=b.w*.5-sw-mid,step=span/N;b.step=step
+ const N=dorm?5:high?3:5,span=b.w*.5-sw-mid,step=span/N;b.step=step
  b.stairs=[-(b.w-sw)/2,(b.w-sw)/2];if(!dorm)b.stairs.push(0)
  for(let f=1;f<=b.n;f++){
   let list=[]
+  // Two full-width reading rooms per wing. Allow for the reading stools and all three stacks.
+  const bays=high&&f===6?2:N
   if(b===F15&&f===1){b.rooms.push(list);continue}
-  for(let s of wings5)for(let face of [1,-1])for(let j=0;j<N;j++){
-   let x=s*(mid+step*(j+.5)),grade=high?3:s<0?1:2
+  for(let s of wings5)for(let face of [1,-1])for(let j=0;j<bays;j++){
+   let x=s*(mid+(span/bays)*(j+.5)),grade=high?3:s<0?1:2
    const k=s<0?N-1-j:N+j
    let m={b,x,face,w:step,f,j,grade,kind:'office',num:0,sub:'',label:'',d:b.d/2-b.cH-.14}
    if(dorm){
@@ -7879,7 +8103,7 @@ function schedule5(b){
      const sub=f<=2?['语文','英语','政治','历史','地理']:['数学','物理','化学','生物']
      m.label=j===0&&face<0?'主任办公室':sub[(j+f+(s>0?2:0)+(face>0?2:0))%sub.length]+'办公室'
      if(f===6){m.label=j===0?'会议室':j%2?'教师办公室':'备课室';m.kind=j===0?'meeting':'office'}
-     if(f===7){m.kind='library';m.label=face>0?'图书馆':'阅览室'}
+     if(high&&f===6){m.w=span/bays;m.kind='library';m.label=face>0?'图书馆':'阅览室'}
     }
    }
    m.u=-m.w/2+(dorm?m.w/2:.94);m.door=dorm?.89:1.075
@@ -7932,7 +8156,12 @@ function assign19(){
    list.push(m);rooms19.push(m)
   }
  }
+ // Preserve the old study key of class 20. The annex no longer has a playable seventh floor.
+ const sixth=Q5.rooms[5]
+ study(sixth.find(m=>m.face>0&&m.x>0&&m.j===1))
+ Object.assign(sixth.find(m=>m.face<0&&m.x<0&&m.j===2),{label:'教研室',service19:true})
  for(let [i,list] of Z5.rooms.entries()){
+  if(i===5)continue
   let m=list.find(m=>m.face<0&&m.x>0&&m.j===0)
   if(m){m.label=[...staff19.slice(0,4),'高三年级组','教师办公室'][i];m.kind='office';m.service19=true}
  }
@@ -7940,6 +8169,20 @@ function assign19(){
  if(n!==20||classes5.length!==60)throw Error('班序错误')
 }
 assign19()
+// Shared study rooms use the same baked shell, desk and door as regular classes.
+// Keep the class register stable for old saves and classroom assignments.
+const study23=[]
+for(const b of [Q5,Z5]){
+ b.center23=[]
+ for(let f=3;f<=(b===Q5?6:5);f++){
+  const w=b.step
+  const m={b,x:0,face:1,w,f,j:23,grade:b===Z5?3:f<5?1:2,kind:'class',
+   num:20+f,sub:'自习',label:'自习教室',studyID19:b.id+'.study.'+f,
+   d:b.d/2-b.cH-.14,u:-w/2+.94,door:1.075}
+  b.rooms[f-1].push(m);study23.push(m);b.center23[f-1]=m
+ }
+}
+const classrooms23=classes5.concat(study23)
 // A two-leaf landing and an independent travelling cabin. Bay axes face the corridor.
 const lift20={x:5.25,z:Q5.z-Q5.cH,land:[],screens:[],buttons:[],floor:1,stop:1,pos:1,open:0,phase:'idle',lock:false}
 for(const list of Q5.rooms){
@@ -7983,7 +8226,7 @@ function directorySkin20(){
   a.fillStyle='#ede9de';a.fillRect(0,0,w,h);a.fillStyle='#204f53';a.fillRect(0,0,w,152)
   ink5(a,'启 凤 楼',246,66,56,'#fff',389,'serif',600)
   ink5(a,'Q I F E N G    /    0 1 – 0 7',254,119,21,'#d6c892')
-  for(const [i,row] of ['图书馆　教研室','会议室　教师办公室','教学区　年级办公室','教学区　政教处','教学区　教务主任处','教学区　学生发展处','大厅　印刷室　教导主任室'].entries()){
+  for(const [i,row] of ['暂不开放','会议室　教研室　西窗','教学区　年级办公室','教学区　政教处','教学区　教务主任处','教学区　学生发展处','大厅　印刷室　教导主任室'].entries()){
    const y=210+i*110
    a.fillStyle='#b6b8ad';a.fillRect(27,y+55,457,2)
    ink5(a,(7-i)+'F',75,y,47,'#875b3c',83,'serif',700)
@@ -8119,7 +8362,7 @@ function cabin20(){
   face5(g,.934,1.456,-.22,.346,.815,directorySkin20(),pi)
   box(-.929,1.307,-.218,.359,1.065,.032,0x303938)
   text5(g,'选 层',-.929,1.707,-.238,.277,.093,'#d6cec2',null,pi)
-  for(let i=0;i<7;i++){
+  for(let i=0;i<Q5.n;i++){
    const x=-.852-.147*(i%2),y=1.042+.151*Math.floor(i/2)
    box(x,y,-.252,.121,.125,.035,0x7b8381)
    L.buttons.push(face5(g,x,y,-.272,.099,.103,tex5('楼键'+i,128,128,(a,w,h)=>{
@@ -8602,17 +8845,18 @@ function ink5(a,t,x,y,h,col='#fff',max=5000,font='"Heiti TC","PingFang SC","Micr
 }
 function tex5(key,w,h,fn,alpha=false){
  if(!material5.has(key)){
-  let page=document.createElement('canvas')
- const dynamic=/^(?:hundred|penCard20|键盘备忘20|desktop20)/.test(key)
- const small=/^(?:班级课程表20|tx|classPoster20|classPrint20|classStrip20|tile|smart|洁净瓷砖|dados19|云灰大理石|porcelain|七层)/.test(key)
- const fine21=!FCStart20.safe&&/^(?:tx|placard-|桃花21|stone21-|stairPanel21|noSmoking21|smart|班级课程表20|classPoster20)/.test(key)
- const factor=dynamic?1:fine21?Math.min(1,512/Math.max(w,h),/^tx|^smart/.test(key)?.5:1):Math.max(w,h)>=512?(small||FCStart20.safe?.25:.5):Math.max(w,h)>=256?.5:1
- page.width=Math.max(1,Math.round(w*factor));page.height=Math.max(1,Math.round(h*factor))
- const ctx=page.getContext('2d');if(!ctx)throw Error('绘图内存不足')
- ctx.scale(page.width/w,page.height/h);fn(ctx,w,h)
-  const t=new T.CanvasTexture(page);t.anisotropy=1;if((page.width&(page.width-1))||(page.height&(page.height-1))){t.generateMipmaps=false;t.minFilter=T.LinearFilter}
+  const page=document.createElement('canvas'),factor=campusResources.scale(key,w,h)
+  page.width=Math.max(1,Math.round(w*factor));page.height=Math.max(1,Math.round(h*factor))
+  const ctx=page.getContext('2d')
+  if(!ctx)throw Error('绘图内存不足')
+  ctx.scale(page.width/w,page.height/h)
+  fn(ctx,w,h)
+  const t=new T.CanvasTexture(page)
+  t.anisotropy=mobile?1:4
+  if((page.width&(page.width-1))||(page.height&(page.height-1))){t.generateMipmaps=false;t.minFilter=T.LinearFilter}
   const mat=new T.MeshBasicMaterial({map:t,side:T.DoubleSide,transparent:alpha,alphaTest:alpha?.05:0,depthWrite:!alpha})
   material5.set(key,mat)
+  campusResources.noteCanvas(key,w,h,page)
  }
  return material5.get(key)
 }
@@ -8631,38 +8875,17 @@ function rod5(x,y,z,X,Y,Z,r,col,n=8){
 }
 function grain5(g,w,h,r,amp=18){w=g.canvas.width;h=g.canvas.height;
  let im=g.getImageData(0,0,w,h),d=im.data
- for(let i=0;i<d.length;i+=4){let s=(r()-.5)*amp;for(let j=0;j<3;j++)d[i+j]+=s}g.putImageData(im,0,0)
+ for(let i=0;i<d.length;i+=4){let s=(r()-.5)*amp;for(let j=0;j<3;j++)d[i+j]+=s}g.save();g.setTransform(1,0,0,1,0,0);g.putImageData(im,0,0);g.restore()
 }
 function paving5(o,x,y,z,w,d,type='hall'){
+ if(type==='path')return path24(o,x,y,z,w,d)
  if(type==='foyer')return granite21(o,x,y,z,w,d)
- let key='tile'+type+Math.round(10*w)+'_'+Math.round(10*d),W=w>20?2048:w<4?256:1024,H=d>17?2048:d<4?256:1024
- if(type==='hall'){W=2048;H=256}
- const m=(type!=='asphalt'&&type!=='path')?daylight5:tex5(key,W,H,(a,W,H)=>{
-  let r=seeded4(5296),gx=W/w,gz=H/d,stone=type==='asphalt',gray=stone?85:type==='hall'?177:type==='cafe'?172:type==='path'?184:159
-  a.fillStyle='#888782';a.fillRect(0,0,W,H)
-  const size=stone?55:type==='path'?1:.66
-  for(let j=0;j<d/size;j++)for(let i=0;i<w/size;i++){
-   let h=gray+12*r();a.fillStyle='rgb('+(h+2)+','+(h+1)+','+(h+(stone?4:-2))+')'
-   a.fillRect(i*size*gx,j*size*gz,size*gx-.009*gx,size*gz-.009*gz)
-  }
-  if(type==='hall'||type==='cafe'){
-   for(let i=0;i<w;i+=3.1){
-    let v=a.createRadialGradient(0,0,0,0,0,1)
-    v.addColorStop(0,'#fffffff0');v.addColorStop(.25,'#f6fbff68');v.addColorStop(1,'#e8eeff00')
-    a.save();a.translate((i+.6)*gx,H*.48);a.scale(gx*.72,1.82*gz);a.fillStyle=v;a.fillRect(-1,-1,2,2);a.restore()
-   }
-  }
-  if(!stone&&type!=='path')for(let i=0;i<4;i++){
-   let v=a.createLinearGradient(0,0,i<2?0:gx*.55,i<2?gz*.49:0);v.addColorStop(0,'#28201e95');v.addColorStop(.3,'#302c2727');v.addColorStop(1,'#312f2700')
-   a.save();if(i%2){a.translate(W,H);a.scale(-1,-1)}a.fillStyle=v;a.fillRect(0,0,W,H);a.restore()
-  }
-  grain5(a,W,H,r,stone?46:21)
- })
+ if(type==='asphalt')return path24(o,x,y,z,w,d,pavement4.road)
+ const m=daylight5
  let ob=face5(o,x,y,z,w,d,m,0,-pi/2)
- ob.userData.floorTile6=type!=='asphalt'&&type!=='path'
+ ob.userData.floorTile6=true
  const nx=Math.ceil(w/1.734),nz=Math.ceil(d/1.734),gridKey='tiles'+nx+'x'+nz
  ob.geometry=cache[gridKey]||(cache[gridKey]=new T.PlaneBufferGeometry(1,1,nx,nz))
- if(type==='path'||type==='asphalt'){ob.material=new T.MeshLambertMaterial({map:m.map,side:T.DoubleSide});ob.receiveShadow=true}
  return ob
 }
 function shade5(o,x,y,z,w,d,k=.55){
@@ -8680,24 +8903,9 @@ function envelope5(b,fn,x0,sx=1,sy=1){
  fn();flush()
  for(let k=0;k<parents.length;k++){
   let part=parents[k],objects=part.children.slice(sizes[k])
-  let g=group5(part,b.x-x0*sx,0,0);g.scale.set(sx,sy,1);g.name=b.name+" · 外立面";if(!k)b.shell7=g
-  for(let ob of objects){
-   g.add(ob)
-   if(!ob.isMesh || ob.position.lengthSq()>1)continue
-   let geo=ob.geometry;geo.computeBoundingBox();const bounds=geo.boundingBox
-   if(bounds.max.x<x0-2||bounds.min.x>x0+2||bounds.min.y>3.5||bounds.max.z<b.z||bounds.min.z>b.z+b.d/2+b.portal+.3)continue
-   const original=ob.material
-   const mat=original.clone()
-   let old=original.onBeforeCompile
-   mat.onBeforeCompile=function(sh,r){
-    if(old)old.call(original,sh,r)
-    sh.vertexShader='varying vec3 portalPos5;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nportalPos5=(modelMatrix*vec4(position,1.)).xyz;')
-    sh.fragmentShader='varying vec3 portalPos5;\n'+sh.fragmentShader.replace('void main() {','void main() {\nif(abs(portalPos5.x-('+b.x.toFixed(3)+'))<'+b.opening.toFixed(3)+' && portalPos5.y>'+ (b.base-.014).toFixed(3)+' && portalPos5.y<'+(b.base+(b===Q5?2.008:2.35)).toFixed(3)+' && portalPos5.z>'+b.z.toFixed(3)+' && portalPos5.z<'+(b.z+b.d/2+b.portal+(b===Z5?1.92:.24)).toFixed(3)+')discard;')
-   }
-   // Three r94 keys programs by onBeforeCompile.toString().
-   mat.onBeforeCompile.toString=()=>String(old)+'_'+b.id+'5'
-   ob.material=mat
-  }
+  let g=group5(part,b.x-x0*sx,b===Z5?b.base-.087:0,0);g.scale.set(sx,sy,1);g.name=b.name+" · 外立面";if(!k)b.shell7=g
+  for(const ob of objects)g.add(ob)
+  portals211(g,b,x0,!k)
  }
  for(let w of campusWalls.slice(start))for(let i of [0,2])w[i]=b.x+(w[i]-x0)*sx
 }
@@ -8708,22 +8916,74 @@ function envelope5(b,fn,x0,sx=1,sy=1){
 ;
 'use strict'
 const amulets5=[]
+// Paint across the entire court, so worn lines and rubber share the same
+// patches. Two batched skins replace hundreds of raised box and arc segments.
+function acrylic24(half){
+ const c=document.createElement('canvas'),a=c.getContext('2d')
+ const size=window.FCStart20?.safe?512:1024
+ const n=c.width=half?size:size/2,m=c.height=size
+ const w=half?12.88:13.95,d=half?12.59:25.75
+ const r=seeded4(half?7381:2199),noise=noise4(128,r)
+ a.save();a.translate(n/2,m/2);a.scale(n/w,m/d)
+ a.fillStyle=half?'#ae6357':'#657865';a.fillRect(-w/2,-d/2,w,d)
+ const stripe='#e7ddc7'
+ a.strokeStyle=stripe;a.lineWidth=.081
+ function circle(y,radius,from=0,to=tau,fill=false){
+  a.beginPath();a.arc(0,y,radius,from,to)
+  if(fill)a.fill()
+  a.stroke()
+ }
+ if(!half){
+  a.fillStyle='#74816c';a.fillRect(-6.4,-12.15,12.8,24.3)
+  a.fillStyle='#a95949';circle(0,1.71,0,tau,true)
+  a.fillStyle=stripe;a.fillRect(-6.4,-.043,12.8,.086)
+ }
+ for(const side of half?[1]:[1,-1]){
+  a.save();a.scale(1,side)
+  const end=half?6.235:12.15,free=end-4.86,rim=end-1.31
+  a.lineWidth=.073
+  if(!half){a.fillStyle='#ad5b4e';a.fillRect(-2.07,free,4.14,4.86)}
+  a.strokeRect(-2.07,free,4.14,4.86)
+  circle(free,1.7)
+  circle(rim,5.88,pi,tau)
+  for(const s of [-1,1]){a.fillStyle=stripe;a.fillRect(s*5.88-.036,rim,.072,1.31)}
+  a.restore()
+ }
+ a.strokeRect(-6.4,half?-6.235:-12.15,12.8,half?12.47:24.3)
+ a.restore()
+ // Sole scuffs follow turns at the key and free throw line.
+ a.save();a.scale(n/w,m/d)
+ for(let i=0;i<264;i++){
+  a.save();a.translate(w*(.5+(r()-.5)*(.41+r()*.68)),r()*d);a.rotate(r()*tau)
+  a.strokeStyle=i%4?'#48363047':'#eadfc64d';a.lineWidth=.011+.036*r()
+  a.beginPath();a.arc(0,0,.06+.17*r(),0,.43+1.16*r());a.stroke()
+  a.restore()
+ }
+ a.restore()
+ const frame=a.getImageData(0,0,n,m),p=frame.data
+ for(let j=0,i=0;j<m;j++)for(let k=0;k<n;k++,i+=4){
+  const x=k*w/n,y=j*d/m
+  const v=noise(x*.66,y*.66),b=noise(x*3,y*3),line=p[i+1]>157
+  const wear=clamp(.18+v*.51+b*.34+noise(x*19,y*19)*.22,0,.78)
+  const fade=line?(r()<wear*.63?.77:wear*.56):wear
+  const t=11*v+14*b+(r()-.5)*28+(r()<.013?-44:0)
+  p[i]+=(126-p[i])*fade+t;p[i+1]+=(111-p[i+1])*fade+t;p[i+2]+=(98-p[i+2])*fade+t
+ }
+ a.putImageData(frame,0,0)
+ const tex=new T.CanvasTexture(c);tex.anisotropy=mobile?2:5;tex.name='塑胶 · 磨损场线'
+ const patch=patch21(campus,half?'半场 · 旧漆':'篮球场 · 旧漆',new T.MeshLambertMaterial({map:tex}))
+ for(const s of wings5)for(const X of half?[s*57.85]:[s*57.85,s*72.12]){
+  for(const e of half?[-1,1]:[0])patch.plane(9,half?9:17,(u,v,i,j,out)=>{
+   out(X+w*(u-.5),half?.084:.089,7+e*19.27+d*(.5-v),0xffffff,1,s>0?u:1-u,e>0?v:1-v)
+  })
+ }
+ patch.end().receiveShadow=true
+}
 function courts5(){
- // Each pair now runs along z, leaving the goal nets clear.
+ acrylic24(false);acrylic24(true)
  for(let s of wings5)for(let x of [57.85*s,72.12*s]){
   let z=7
-  box(x,.053,z,13.95,.037,25.75,0x607f60)
-  box(x,.075,z,12.78,.012,24.3,0x678565)
-  cyl(x,.084,z,1.71,1.71,.008,0xaa5144,48)
-  arc(x,z,1.71,0,tau,.067,white,.093,40)
-  box(x,.091,z,12.8,.009,.091,white)
   for(let e of wings5){
-   box(x+6.4*e,.091,z,.083,.008,24.36,white);box(x,.091,z+12.15*e,12.79,.008,.08,white)
-   box(x,.085,z+9.69*e,4.1,.008,4.86,0xad5446)
-   for(let k of wings5)box(x+k*2.07,.095,z+9.68*e,.067,.01,4.84,white)
-   box(x,.095,z+7.24*e,4.2,.01,.075,white);arc(x,z+7.24*e,1.7,0,tau,.069,white,.093)
-   arc(x,z+10.84*e,5.88,e>0?pi:0,e>0?tau:pi,.078,white,.094,60)
-   for(let k of wings5)box(x+5.88*k,.096,z+11.48*e,.079,.01,1.32,white)
    let t=z+12.36*e
    if(Math.abs(x)<61)half18(x,z,t,e)
    box(x,1.76,t,.23,3.47,.22,0x165449);wall(x,t,.28,.26)
@@ -8871,7 +9131,202 @@ function outside5(b){
   face5(o,0,y,z,s5?3.5:3.03,s5?.774:.882,plate)
  },true)
  b.shell7=o;o.name=b.name+" · 外立面";cladding6(o,b);if(!s5)balcony7(b)
+ if(b===F25)blueCorner22(o,H,D,W)
 }
+// Stairs and collision use the same first tread, bounds and count.
+function entrances22(){
+ const a=campusLayout.zhiyuanSteps
+ return [[Z5.z+Z5.d/2+Z5.portal,1,a.frontHalf,a.frontLanding],[Z5.z-Z5.d/2,-1,a.backHalf,a.backLanding]]
+}
+const entries22=entrances22()
+function entryHeight22(x,z){
+ const a=campusLayout.zhiyuanSteps,w=a.west,b=a.bell,dx=Math.abs(x-Z5.x)
+ if(feet4.floor<2.5)for(const [edge,s,half,flat] of entries22){
+  const v=(z-edge)*s
+  if(v<.12||v>flat+a.count*a.tread||dx>half+.14)continue
+  if(dx>half-.15||s===1&&Math.abs(dx-a.postX)<a.postClear&&Math.abs(v-a.postDepth-.002)<a.postReach)return Infinity
+  return Z5.base-(Z5.base-a.ground)*clamp(Math.ceil((v-flat)/a.tread),0,a.count)/a.count
+ }
+ if(Math.abs(x-w.postX)<w.postHalfX&&Math.abs(Math.abs(z-w.z)-w.postZ)<w.postHalfZ)return Infinity
+ if(Math.hypot(x-b.x,z-b.z)<b.r)return Infinity
+ if(x>w.x-w.depth&&x<w.x&&Math.abs(z-w.z)<w.half)return a.ground+w.rise*clamp(Math.ceil((w.x-x)/w.tread),0,w.steps)
+ return null
+}
+// Repeating offset granite courses with narrow scored treads on the entrance apron.
+function slabs22(g,areas,tread=false){
+ const stone=!tread?{map:stone24()}:tex5('防滑条石22',1024,1024,(a,W,H)=>{
+  const r=seeded4(992)
+  a.fillStyle='#736e67';a.fillRect(0,0,W,H)
+  for(let j=0;j<8;j++)for(let i=-1;i<4;i++){
+   const x=(i+(j%2)*.5)*256,y=j*128,col=179+Math.floor(r()*25)
+   a.fillStyle='rgb('+[col+2,col+1,col+1]+')';a.fillRect(x+1,y+1,254,126)
+   a.fillStyle='#eeeae0be';a.fillRect(x+2,y+2,251,2);a.fillRect(x+2,y+2,2,122)
+   if(tread)for(let v=8;v<124;v+=7){
+    a.fillStyle='#524b483e';a.fillRect(x+8,y+v,240,2)
+   }
+  }
+  grain5(a,W,H,r,39)
+  patina24(a,W,H,2)
+ })
+ stone.map.wrapS=stone.map.wrapT=T.RepeatWrapping
+ const mat=new T.MeshLambertMaterial({map:stone.map,side:T.DoubleSide})
+ const surf=patch21(g,tread?'致远楼 · 拉槽条石':'致远楼 · 错缝花岗岩路面',mat)
+ for(const [x,y,z,w,d] of areas)surf.plane(Math.ceil(w/1.6),Math.ceil(d/1.6),(u,v,i,j,out)=>{
+  const X=x+(u-.5)*w,Z=z-(v-.5)*d
+  out(X,y,Z,0xffffff,1,X/(tread?3.2:5.6),tread?-Z/2.56:Z/5.6)
+ })
+ surf.end().receiveShadow=true
+}
+function drain22(g){
+ const x=68.994,z=-72.392,r=.37
+ cyl(x,.057,z,r,r,.017,0x605b52,32)
+ cyl(x,.067,z,r-.028,r-.028,.009,0x80796e,32)
+ for(let j=-5;j<=5;j++){
+  let h=Math.sqrt(.31*.31-(j*.055)**2)
+  box(x,.073,z+j*.055,h*2,.006,.014,0x504d44)
+ }
+}
+function forecourt22(){
+ const a=campusLayout.zhiyuanSteps
+ const g=group5(campus)
+ g.name='致远楼 · 门廊、花坛与校园钟'
+ const landings=[]
+ batch5(g,()=>{
+  for(const s of wings5){
+   const x=Z5.x+s*a.postX
+   cyl(x,Z5.base+3.15,entries22[0][0]+a.postDepth,.361,.368,6.31,0xbdbeb9,36)
+   for(let j=0;j<7;j++)cyl(x,Z5.base+.18+j*.967,entries22[0][0]+a.postDepth,.368,.37,.016,0x9d9d95,36)
+   cyl(x,Z5.base+.069,entries22[0][0]+a.postDepth,.391,.406,.138,0xa5a29b,36)
+  }
+  drain22(g)
+  box(Z5.x,.54,Z5.z,Z5.w-.03,1.089,Z5.d-.002,0x999c9b)
+  for(let side of wings5){
+   box(Z5.x,.933,Z5.z+side*(Z5.d/2+.017),Z5.w-.04,.097,.07,0xcacbc7)
+   box(Z5.x,.261,Z5.z+side*(Z5.d/2+.021),Z5.w-.02,.145,.07,0x777976)
+  }
+  for(const [edge,s,w,flat] of entries22){
+   const back=s>0?Z5.portal:.01
+   box(Z5.x,Z5.base/2,edge+s*(flat-back)*.5,w*2,Z5.base,flat+back,0xbcbcb9)
+   landings.push([Z5.x,Z5.base+.005,edge+s*(flat+.04)*.5,2*w-.143,flat-.04])
+   for(let j=0;j<a.count;j++){
+    const y=Z5.base-(Z5.base-a.ground)*j/a.count,z=edge+s*(flat+a.tread*(j-.5))
+    box(Z5.x,y/2,z,2*w,y,a.tread,0x898889)
+    box(Z5.x,y-.017,z,2*w+.03,.039,a.tread+.011,0xd0cfca)
+    landings.push([Z5.x,y+.005,z,2*w-.15,a.tread])
+    for(let off of [.113,.133])box(Z5.x,y+.008,z+s*off,2*w-.07,.005,.009,0x777674)
+    for(let side of wings5)box(Z5.x+side*(w-.064),y/2+.093,z,.148,y+.18,a.tread+.005,0xe6e5df)
+   }
+  }
+ },true)
+ // Keep a paved strip on both sides of each bed, and a clear sight line to the front door.
+ function border(x,z,w,d,rows,n){
+  box(x,.077,z,w,.124,d,0x77914f)
+  for(const s of wings5){
+   box(x+w*.5*s,.093,z,.096,.161,d+.083,0xc6c6be)
+   box(x,.093,z+d*.5*s,w,.161,.093,0xd6d3c9)
+   for(let j=1;j<d;j++)box(x+w*.5*s,.175,z-d/2+j,.096,.004,.013,0x828479)
+  }
+  bed43(x,.142,z,w-.16,d-.16)
+  const R=seeded4(Math.round(x*166))
+  for(let j=0;j<rows;j++)for(let i=0;i<n;i++){
+   const r=.34+R()*.22,u=x+(i-(n-1)/2)*(w-1.32)/Math.max(1,n-1),v=z+(j-(rows-1)/2)*(d-1.51)/Math.max(1,rows-1)
+   add(balls[1],u,.145+r*.78,v,r*.883,r*.776,r*.845,[0x466337,0x405d2f,0x557437][(i+j)%3])
+   shrub43(u,.145,v,r,r*1.79,r,5)
+   shade5(campus,u,.153,v,2.8*r,2.8*r,.43)
+  }
+  for(let i=0;i<Math.floor(w/.53);i++)shrub43(x-w/2+.32+i*.53,.159,z+d/2-.344,.28,.288,.237,2,5)
+ }
+ border(63.41,-77.693,3.66,2.435,1,3)
+ border(63.18,-72.51,3.25,2.115,1,3)
+ border(78.67,-77.516,10.12,8.25,3,5)
+ border(86.55,-77.516,2.73,8.25,4,1)
+ for(const z of [-79.51,-76.47,-73.69])tree(86.49,z,4.6+(z+80)*.18,'elm')
+ slabs22(g,landings,true)
+ slabs22(g,[
+  [74.93,.052,-71.187,27.6,4.168],
+  [67.35,.053,-78.638,12.47,10.738],
+  [84.47,.054,-77.51,1.39,10.28],
+  [80.642,.052,-82.704,14.121,1.62]
+ ])
+ stoneBell22()
+}
+function blueCorner22(o,H,D,W){
+ const a=campusLayout.zhiyuanSteps.west
+ const g=group5(o,-W+a.offset,0,-D-a.extension,pi)
+ g.name='惠然堂 · 钴蓝玻璃楼梯间'
+ const mirror=tex5('tx-蓝色楼梯玻璃22',256,1024,(a,w,h)=>{
+  const grad=a.createLinearGradient(0,0,w*.55,h)
+  for(const [k,c] of [[0,'#4575ae'],[.16,'#112852'],[.38,'#1b4891'],[.6,'#132d67'],[1,'#091b42']])grad.addColorStop(k,c)
+  a.fillStyle=grad;a.fillRect(0,0,w,h)
+  a.fillStyle='#c5efff30';a.fillRect(8,0,7,h);a.fillRect(227,0,12,h)
+  for(let i=0;i<13;i++){a.fillStyle=i%3?'#06102d53':'#bacde51c';a.fillRect(0,i*86,w,41)}
+  a.fillStyle='#92c1e42c';a.beginPath();a.moveTo(0,0);a.lineTo(156,0);a.lineTo(106,h);a.lineTo(0,h);a.fill()
+ })
+ batch5(g,()=>{
+  const h=H-.366
+  box(0,h/2+.47,-.187,1.736,h,.387,0x213b62)
+  const panes=patch21(g,'惠然堂 · 蓝玻璃分格',mirror)
+  panes.plane(3,24,(u,v,i,j,out)=>out((u-.5)*1.462,.47+h*v,.039,0xffffff,1,u,v))
+  panes.end()
+  box(0,3.641,1.391,3.68,.38,2.899,0xe7e7e3)
+  box(0,3.84,1.39,3.766,.053,2.991,0xc3c5c0)
+  for(let s of wings5){
+   box(s*a.postZ,1.873,a.postRun,.311,3.76,.317,0x464948)
+   box(s*a.postZ,3.883,a.postRun+.004,.315,.926,.322,0x464948)
+   for(let z of [.798,2.13])cyl(s*.911,3.443,z,.099,.09,.019,0xf8f8ea,12)
+  }
+  for(const s of wings5){
+   box(s*.832,h/2+.472,.012,.189,h+.274,.401,0xe7e7df)
+   box(s*.721,h/2+.47,.062,.043,h,.067,0x7b91a8)
+  }
+  for(let j=0;j<=8;j++)box(0,.47+j*h/8,.066,1.468,.043,.072,0x8cacc9)
+  box(0,h+.551,.032,1.912,.163,.53,0xeeefeb)
+  box(0,.265,-.04,2.093,.527,.551,0xa9a8a2)
+  for(let i=0;i<a.steps;i++){
+   let y=F25.base-i*a.rise
+   box(0,y*.5,.124+i*a.tread,2.413,y,a.tread+.001,0xb3b2b2)
+   box(0,y-.019,.124+i*a.tread,2.44,.043,a.tread+.006,0xe3ded8)
+  }
+ },true)
+}
+function stoneBell22(){
+ const bellSite=campusLayout.zhiyuanSteps.bell
+ const g=group5(campus,bellSite.x,bellSite.base,bellSite.z,.43)
+ g.name='致远楼前 · 莲瓣座校园钟'
+ const body=tex5('石钟回纹22',1024,512,(a,w,h)=>{
+  a.fillStyle='#a16553';a.fillRect(0,0,w,h);grain5(a,w,h,seeded4(325),31)
+  for(let i=0;i<8;i++){
+   const x=i*128
+   for(const [v,c] of [[2,'#f2bca1'],[0,'#703f35']]){
+    a.strokeStyle=c;a.lineWidth=2.3;a.strokeRect(x+5+v,106+v,118,226);a.strokeRect(x+16+v,132+v,96,175)
+    for(let j=0;j<4;j++){const u=x+32*j+v;a.beginPath();a.moveTo(u,65);a.lineTo(u+29,65);a.lineTo(u+29,89);a.lineTo(u+8,89);a.lineTo(u+8,72);a.lineTo(u+20,72);a.lineTo(u+20,81);a.stroke()}
+    for(let j=0;j<4;j++){a.beginPath();a.moveTo(x+v,350+21*j);a.lineTo(x+64+v,385+21*j);a.lineTo(x+128+v,350+21*j);a.stroke()}
+    ink5(a,'凤城一中'[i%4],x+64+v,218+v,64,c,90,'"Songti SC",serif')
+   }
+  }
+ })
+ const surf=patch21(g,'石钟 · 阴刻纹带',body)
+ surf.plane(64,12,(u,v,i,j,out)=>{
+  const t=u*tau,R=.51+.074*(1-v)**2
+  out(R*sin(t),.343+v*.789,R*cos(t),0xffffff,1,u,v)
+ });surf.end()
+ batch5(g,()=>{
+  cyl(0,.097,0,.849,.9,.194,0xbeb5a9,36)
+  cyl(0,.267,0,.612,.619,.137,0x7b4335,36)
+  for(let i=0;i<22;i++){
+   const a=tau*i/22
+   add(balls[1],.589*sin(a),.283,.589*cos(a),.088,.089,.105,0x975c4c,a,.23)
+  }
+  for(const [r,y] of [[.614,.351],[.581,.418],[.517,1.119],[.497,1.171]])cyl(0,y,0,r,r+.005,.031,0x854b3f,48)
+  cyl(0,1.209,0,.394,.513,.163,0xaa705d,48)
+  cyl(0,1.314,0,.185,.392,.048,0xb9806b,48)
+  cyl(0,1.34,.226,.103,.101,.009,0x452925,20)
+  for(const s of wings5)rod5(s*.136,1.333,0,s*.087,1.534,0,.047,0x754233)
+  rod5(-.093,1.54,0,.093,1.54,0,.047,0x804839)
+ },true)
+ shade5(campus,bellSite.x,bellSite.base,bellSite.z,2.55,2.55,.5)
+}
+
 function site5(){
  for(let b of [M5,F15,F25,F35,T5])outside5(b)
  paving5(campus,92.6,.034,-73,6.02,69,'asphalt')
@@ -8891,16 +9346,10 @@ function site5(){
   let r=seeded4(i+133)
   for(let t=0;t<45;t++)box(x+2.11*(r()-.5),.055,-38+r()*1.5,.123,.009,.091,t%2?0xeaae30:0xffcc42,r()*pi)
  }
+ forecourt22()
  for(let s of wings5){
-  let x=Z5.x+8.28*s
-  if(s<0)x=63.58
-  const span17=s<0?4.49:11.23
-  box(x,.082,-77.6,span17,.17,8.67,0x769455)
-  for(let i of wings5){box(x+span17*.5*i,.14,-77.6,.116,.24,8.7,stone);box(x,.14,-77.6+4.31*i,span17+.06,.24,.117,stone)}
-  bed43(x,.165,-77.6,span17-.27,8.44)
-  for(let j=0;j<5;j++)shrub43(x+(j-2)*span17*.172,.178,-78.6+j%2*2.27,1.3,1.62-j*.124,1.21,5)
   for(let j=0;j<3;j++){
-   let X=Z5.x+s*((s<0?[3.12,6.35,24.52][j]:3.12+6.51*j)),Z=s<0&&j>0?-78.51:-73.66
+   let X=Z5.x+s*((s<0?[6.38,5.92,24.52][j]:[5.91,9.63,16.14][j])),Z=s<0?[-72.95,-77.37,-78.51][j]:-73.66
    cyl(X,1.954,Z,.067,.117,3.92,0x384047)
    for(let k of [-1,0,1]){
     rod5(X,3.41,Z,X+.416*k,3.903-.273*Math.abs(k),Z,.05,0x4f4841)
@@ -9028,7 +9477,95 @@ function flag5(){
  },true)
 }
 function classScreen5(m){
- return tex5('smart'+m.label,512,320,()=>{})
+ return tex5('smart'+(m.studyID19||m.label),512,320,()=>{})
+}
+// Door leaf pivots on its left stile when viewed from the corridor.
+// The narrow light and the fixed transom remain independent panes.
+function doorLeaf23(L,glass){
+ const leaf=prefab5('枣红漆 · 四格竖窗门',g=>{
+  const slot=.159,x=-.689,red=0x983f36
+  box(-L/2,.403,0,L,.774,.061,red)
+  box(-L/2,1.963,0,L,.266,.061,red)
+  for(const s of wings5){
+   const end=s>0?0:-L,e=x+s*slot/2
+   box((end+e)/2,1.31,0,Math.abs(end-e),1.04,.061,red)
+   for(const [u,y,w,h] of [[-.31,1.72,.244,.268],[-.31,1.152,.244,.582],[-.31,.418,.244,.46],[x,.418,.212,.46],[x,1.31,slot+.047,1.084]]){
+    for(const k of wings5){
+     const color=k*s>0?0xbf6251:0x6d2725
+     box(u+k*w/2,y,s*.037,.027,h+.024,.026,color)
+     box(u,y+k*h/2,s*.037,w-.016,.027,.025,k>0?0xc27260:0x762827)
+     box(u+k*(w/2+.021),y,s*.032,.012,h+.046,.013,0x732323)
+     box(u,y+k*(h/2+.021),s*.032,w+.054,.012,.013,0x732323)
+    }
+   }
+   rod5(-L+.114,.809,.031*s,-L+.114,.809,.058*s,.035,0xd7c5ad,14)
+   box(-L+.114,.806,.06*s,.006,.022,.004,0x53352e)
+  }
+  face5(g,x,1.31,0,slot,1.04,glass).name='教室门 · 竖窗'
+  for(const y of [.38,1.05,1.795])cyl(.006,y,0,.018,.018,.19,0xb77054,8)
+ })
+ leaf.name='枣红漆 · 四格竖窗门'
+ leaf.traverse(q=>{if(q.material===vcol5)q.material=cache.red23??=new T.MeshPhongMaterial({vertexColors:T.VertexColors,emissive:0x32100c,specular:0x71413b,shininess:41})})
+ return leaf
+}
+function pull23(){
+ const pull=prefab5('银色弧形拉手',()=>{
+  for(const s of wings5){
+   rod5(0,-.038,.108*s,0,.269,.108*s,.016,0xe0e1df,10)
+   for(let k of wings5){
+    let y=k>0?.269:-.038
+    for(let i=0;i<4;i++){
+     let a=pi*i/8,b=pi*(i+1)/8
+     rod5(0,y+k*.059*sin(a),s*(.049+.059*cos(a)),0,y+k*.059*sin(b),s*(.049+.059*cos(b)),.0165,0xd2d4d0,8)
+    }
+    rod5(0,y+k*.059,.028*s,0,y+k*.059,.054*s,.025,0x9f9d92,10)
+   }
+  }
+ })
+ pull.traverse(q=>{if(q.material===vcol5)q.material=cache.chrome23??=new T.MeshPhongMaterial({vertexColors:T.VertexColors,specular:0xffffff,shininess:55,emissive:0x393939})})
+ return pull
+}
+function honors23(o,m){
+ const x=m.u-.947,wood=0x762e29
+ for(const s of wings5){
+  box(m.u+s*.553,1.319,-.123,.092,2.638,.054,wood)
+  box(m.u+s*.578,1.328,-.151,.023,2.656,.018,0xb35a45)
+  box(m.u,2.38+s*.232,-.121,1.203,.089,.058,wood)
+ }
+ const mat=tex5('状元风采23',512,1024,(a,w,h)=>{
+  const gold='#ffd381',font=undefined
+  const grad=a.createLinearGradient(0,0,w,0)
+  for(const [t,c] of [[0,'#af3727'],[.12,'#eb7b30'],[.5,'#b53d24'],[.85,'#f39543'],[1,'#b8341c']])grad.addColorStop(t,c)
+  function shield(k,dy,c){
+   a.fillStyle=c;a.beginPath();a.moveTo(k,0);a.lineTo(w-k,0);a.lineTo(w-k,dy-161)
+   a.bezierCurveTo(w-k,dy-36,319,dy-110,256,dy)
+   a.bezierCurveTo(192,dy-110,k,dy-36,k,dy-161);a.fill()
+  }
+  shield(5,1022,grad);shield(5,954,'#87211e');shield(20,944,gold);shield(26,930,'#942820')
+  const text=(t,x,y,n,m)=>ink5(a,t,x,y,n,gold,m,font,800)
+  text('厚积薄发的一家人',256,79,46,419)
+  text('状 元 风 采',256,354,62,331)
+  text('拼在平时　赢在高考',256,834,33,351)
+  ;['日新月异是金','名列前茅是银'].forEach((t,j)=>[...t].forEach((v,i)=>text(v,58+j*396,310+59*i,32,43)))
+  // Tiny illustrated school portraits, shared by all classrooms.
+  function portrait(x,y,r,i){
+   a.save();a.translate(x,y);a.scale(r,r)
+   a.fillStyle='#53191a';a.fillRect(-45,-46,94,101)
+   a.fillStyle='#fff2cd';a.fillRect(-45,-48,90,97)
+   a.fillStyle=i%3?'#abbec2':'#c9b4a4';a.fillRect(-41,-44,82,89)
+   const oval=(u,v,b,c,col)=>{a.fillStyle=col;a.beginPath();a.ellipse(u,v,b,c,0,0,tau);a.fill()}
+   oval(0,-10,23,i%2?29:25,'#38232a')
+   oval(0,-5,18,21,'#ebbd97');oval(-5,-22,16,7,'#38232a')
+   for(const s of wings5)oval(s*7,-5,1.6,1.3,'#543430')
+   a.fillStyle=i%3?'#244565':'#415b79';a.beginPath();a.moveTo(-37,45);a.quadraticCurveTo(0,-14,37,45);a.fill()
+   a.fillStyle='#f7efe4';a.beginPath();a.moveTo(-13,18);a.lineTo(0,39);a.lineTo(13,18);a.fill();a.restore()
+  }
+  portrait(256,212,1.68,0)
+  for(let j=1;j<=4;j++)for(let i=0;i<j;i++)portrait(256+(i-(j-1)*.5)*102,350+100*j,.89,i+j)
+ },true)
+ face5(o,x,1.562,-.172,.667,1.379,mat,pi).name='状元风采'
+ rod5(x-.366,2.267,-.165,x+.366,2.267,-.165,.022,0xe6a34a,10)
+ for(const s of wings5)ball(x+s*.37,2.267,-.165,.033,.033,.033,0xe8b557)
 }
 function badge5(m,o){
  let u=m.u,w=m.door,b=m.b
@@ -9040,11 +9577,12 @@ function badge5(m,o){
  let x=u+w*.5+.19
  o.userData.label7=m.label;prism7(o,x,2.244)
  if(m.kind!=='class')return
+ honors23(o,m)
  let xp=u-w*.5-.203
- box(xp,2.233,-.097,.231,.606,.08,0x313847)
- medallion5(o,xp,2.233,-.141,.207,.577,pi,m.sub)
- const screen20=x+.58,xf=(u+w*.5+1.143+m.w*.5-.363)/2
- banner211(o,u+w*.5+.753)
+ box(xp,2.461,-.097,.195,.325,.08,0x313847)
+ medallion5(o,xp,2.461,-.141,.183,.303,pi,m.sub)
+ const screen20=x+1.355,xf=(u+w*.5+1.143+m.w*.5-.363)/2
+ banner211(o,u+w*.5+1.541)
  box(screen20,1.425,-.126,.629,.443,.089,0x202125);box(screen20,1.656,-.133,.123,.052,.072,0x222629)
  m.display20=face5(o,screen20,1.424,-.176,.568,.355,classScreen5(m),pi)
 }
@@ -9206,14 +9744,18 @@ function class5(g,m){
   }
   })
   let tone=[0x94afba,0x618b9e,0xc86759,0xeaba57,0x719478,0xc4bc9c]
-  snacks18(x,z,row,col)
+  const pattern=(row*17+col*11+row*col*3)%13
+  if(pattern===1||pattern===8||row===6&&col===2)snacks18(x,z,row,col)
+  else omit7(()=>snacks18(x,z,row,col))
   let top=.789,side=col%2?1:-1
-  for(let j=0,n=1+Math.floor(r()*7);j<n;j++){
+  for(let j=0,n=1+Math.floor(r()*7),show=Math.min(n,[0,1,2,0,4,2,0,1,2,1,3,0,5][pattern]);j<n;j++){
    if(row===6&&col===2)break
    let a=r()*.26-.13,u=x-.064+.018*r(),v=z+side*.189+r()*.02
-   box(u,top+.014,v,.274,.029,.202,0xebe3cf,a)
-   box(u,top+.031,v,.279,.006,.209,tone[(j+row+col)%6],a);top+=.034
-   if(j===n-1)book7(g,u,top+.0034,v,a,row+col*3)
+   const slab=()=>{box(u,top+.014,v,.274,.029,.202,0xebe3cf,a)
+   box(u,top+.031,v,.279,.006,.209,tone[(j+row+col)%6],a)}
+   if(j<show)slab();else omit7(slab)
+   top+=.034
+   if(j===show-1)book7(g,u,top+.0034,v,a,row+col*3)
   }
   box(x+.031,.801,z-side*.076,.268,.019,.32,0xf3f0da,r()*.123)
   for(let t=0;t<5;t++)box(x-.043+t*.027,.812,z-side*.153,.002,.002,.11,0xa6a7aa)
@@ -9236,7 +9778,7 @@ const stackTitle20=[
  ['地理','等高线','风与云','地理考察','河流地貌','地球地图','自然地理']
 ]
 function spineAtlas20(){
- return tex5('七层 · 九科馆藏书脊',2048,1024,(a,w,h)=>{
+ return tex5('六层 · 九科馆藏书脊',2048,1024,(a,w,h)=>{
   const palette=['#1c5455','#994b32','#e1c689','#26466c','#743b36','#5e734f','#7d5a38','#d2c9a3','#aac0ba','#394044','#bd792e','#e8c99f']
   const r=seeded4(72)
   for(let j=0;j<128;j++){
@@ -9496,8 +10038,40 @@ function routes19(o,b,f){
   }
  }
 }
+// Top floor stair cores remain open on the downward side.
+function stairGate22(g,u,span,H){
+ const W=span-.048,h=2.29
+ for(const s of wings5){
+  box(u+s*span*.5,1.17,-.04,.078,2.34,.146,0x34494d)
+  const x=u+s*W*.25
+  box(x,1.144,-.076,W*.5-.011,h,.073,0x456260)
+  box(x,1.617,-.031,W*.5-.116,.787,.017,0x263c42)
+  for(let j=-2;j<=2;j++)box(x+j*W*.078,1.617,-.014,.012,.788,.014,0x93aaad)
+  for(let j=0;j<5;j++)box(x,.223+j*.167,-.03,W*.5-.142,.124,.014,0x506f6e)
+  rod5(u+.082*s,.935,.018,u+.082*s,1.265,.018,.016,0xd3d6cd)
+ }
+ box(u,h+.042,-.041,span,.089,.13,0x354044)
+ box(u,(h+H)*.5,-.09,span,H-h,.09,0xe3dfd5)
+ box(u,1.498,.008,1.05,.358,.04,0xeee5cf)
+ text5(g,'七楼暂不开放',u,1.498,.034,1.013,.327,'#972b20','#fff7df')
+ box(u,1.041,.052,.276,.047,.065,0x9c9b91)
+ box(u,1.003,.086,.073,.082,.047,0xb28341)
+}
+function endBay22(o,b,s){
+ const x=s*(b.w-b.sw)/2
+ batch5(o,()=>{
+  box(x,b.H/2,b.cH,b.sw,b.H,.163,0xeeeae1)
+  box(x,.584,b.cH-.096,b.sw,1.128,.032,0xbdb5ab)
+  box(x,1.167,b.cH-.11,b.sw,.031,.029,0x716c62)
+  box(x,.059,b.cH-.122,b.sw,.107,.037,0x504d49)
+  const sign=b.bath20?.length===5&&o===b.levels[5]?'图书馆  ·  请保持安静':'←  洗手间在东侧'
+  text5(o,sign,x,1.765,b.cH-.108,1.818,.38,'#fff9e9','#255259',pi)
+ })
+}
+
 function flight5(b,x,sw,start,depth){
- let r={b,x,sw,start,depth,run:Math.min(depth-1.394,3.658),count:b===A5?13:10}
+ const spec=campusLayout.stairs
+ let r={b,x,sw,start,depth,run:Math.min(depth-spec.landing,spec.maxRun),count:b===A5?spec.gymCount:spec.count}
  r.split=b.kind==='school'&&x===0
  staircases5.push(r)
  let half=sw/2,H=b.H,d=r.run,nt=r.count
@@ -9544,6 +10118,7 @@ function flight5(b,x,sw,start,depth){
    ceiling5(g,0,-depth+.72,1.21,H*1.31)
   })
   parent.add(basic)
+  if(b.kind==='school'&&x===0&&!(b===Z5&&j===0))stairMotto22(parent,sw,H*.5,depth,j+2)
   // Close only the low spaces under the two return flights.
   if(r.split&&j===0)batch5(parent,()=>{
    for(const side of wings5){
@@ -9571,6 +10146,7 @@ function flight5(b,x,sw,start,depth){
     box(0,H*.5,-depth+.046,sw,H,.092,pottery5)
    }
    const span=r.split?sw*.38:half,u=r.split?0:-half*.5
+   if(b===Q5)return stairGate22(top,u,span,H)
    for(let i=0;i<=7;i++)box(u+span*(i/7-.5),.47,-.035,.041,.94,.049,iron5)
    box(u,.955,-.035,span,.072,.075,walnut5)
   })
@@ -9719,8 +10295,8 @@ function opening17(o,f,H,C,d,mid){
 
 // End bays: corridor > wash area > privacy return > three separate stalls.
 function bathAt20(b,i,u,v){
- if(!b?.bath20||v<b.cH-.043||v>b.d/2+.016||Math.abs(u)<=b.w/2-b.sw)return null
- return b.bath20[i]?.[u>0?1:0]
+ const m=b?.bath20?.[i]?.[Number(u>0)]
+ return m&&Math.abs(u-m.x)<m.w/2&&v>=threshold19(m)-.043&&v<=threshold19(m)+m.d+.016?m:null
 }
 const bathList20=[],bathC20=[0x28736f,0x426783],bathTint20=['#285956','#2d506b']
 function bathTile20(side,floor=false){
@@ -9875,10 +10451,11 @@ function bathShell20(g,m){
 
 function installBath20(b,o,f,k){
  if(!b.bath20)b.bath20=[]
- const x=k*(b.w-b.sw)*.5,s=k>0?1:0,W=b.sw*.5
+ const x=k*(b.w-b.sw)*.5,s=b===Z5?Number(f!==1&&f!==3):Number(k>0),W=b.sw*.5
  const m={b,f,x,w:b.sw,d:b.d/2-b.cH-.129,kind:'bath',label:(s?'女':'男')+'卫生间',s,face:1,effects13:{lamp:true},locks:[],id13:'wash.'+b.id+'.'+f+'.'+k}
- ;(b.bath20[f-1]??=[])[s]=m
- const frame=m.frame13=group5(o,x,0,b.cH)
+ ;(b.bath20[f-1]??=[])[Number(k>0)]=m
+ if(b===Z5)m.front19=.68
+ const frame=m.frame13=group5(o,x,0,threshold19(m))
  frame.name=m.label+' · '+f+' 楼'
  frame.add(prefab5('洗手间'+b.id+s,g=>bathShell20(g,m)))
  m.mirror=face5(frame,W-.205,1.651,1.66,2.097,1.043,tex5('银镜20',128,64,(a,w,h)=>{
@@ -9915,7 +10492,9 @@ function installBath20(b,o,f,k){
  bathList20.push(m)
 }
 function bathHeight20(b,u,v,i,normal){
- const m=b.bath20[i][u>0?1:0],x=u-m.x,r=v-b.cH,W=m.w/2
+ const m=b.bath20[i]?.[Number(u>0)]
+ if(!m)return Infinity
+ const x=u-m.x,r=v-threshold19(m),W=m.w/2
  if(Math.abs(x)>W-.276||r<.315&&Math.abs(x)>.378||r>5.771)return Infinity
  if(r>.358&&r<2.973&&x>W-.962||r>.472&&r<2.161&&x< -W+.631)return Infinity
  if(x> -W+1.068&&r>2.803&&r<3.333)return Infinity
@@ -9933,15 +10512,20 @@ function reflection20(){
  if(!window.life14||!inside5?.bath20||fly5)return
  const m=here13()
  if(!m||m.kind!=='bath')return
- const e=cam.position,x=m.b.x+m.x+m.w/2-.205,z=m.b.z+m.b.cH+1.66,y=m.b.base+(m.f-1)*m.b.H+1.651,D=x-e.x
+ const e=cam.position,x=m.b.x+m.x+m.w/2-.205,z=m.b.z+threshold19(m)+1.66,y=m.b.base+(m.f-1)*m.b.H+1.651,D=x-e.x
  if(D<.18||e.z>z+1.346||e.z<z-1.807||cam.getWorldDirection(vec()).x<-.45)return
  if(!mirror20){
-  const rt=new T.WebGLRenderTarget(mobile?512:768,mobile?256:384,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,depthBuffer:true,stencilBuffer:false})
+  const rt=campusResources.target(mobile?512:768,mobile?256:384,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,depthBuffer:true,stencilBuffer:false})
   rt.texture.generateMipmaps=false;rt.texture.repeat.x=-1;rt.texture.offset.x=1
   const mat=new T.MeshBasicMaterial({map:rt.texture,color:0xe2eeed,side:T.DoubleSide})
   mirror20={rt,mat,eye:new T.PerspectiveCamera(),last:null,t:-5}
  }
  const M=mirror20
+ if(!campusResources.touch(M.rt))campusResources.keep(M.rt,'target',()=>{
+  if(M.last?.mirror.material===M.mat)M.last.mirror.material=M.last.baseMirror
+  M.mat.dispose();M.rt.dispose()
+  if(mirror20===M)mirror20=null
+ })
  if(M.last===m&&clock<M.t+(window.low4?.087:mobile?.046:.021)&&!E15.photo)return
  M.t=clock
  if(M.last&&M.last!==m)M.last.mirror.material=M.last.baseMirror
@@ -9986,7 +10570,7 @@ function westSill20(o){
  text5(o,'西窗  ·  落日观景处',-37.851,2.746,0,1.153,.311,'#fff3c6','#683f45',pi/2)
  for(let j of [-1,1])box(-37.894,3.036,j*.445,.026,.306,.027,0x9a927e)
  const plate=group5(o,x+.089,y+.089,-.493,pi*.5)
- text5(plate,'七楼以西',0,.026,.032,.372,.123,'#782b1c','#ffe4ab')
+ text5(plate,'六楼以西',0,.026,.032,.372,.123,'#782b1c','#ffe4ab')
  box(x+.092,y+.087,-.493,.055,.178,.401,0x554444)
  for(let i=0;i<3;i++)box(-43.118,.833,.179+i*.085,.146,.007,.078,[0xcdb391,0x9ebeca,0xc09690][i])
 }
@@ -10036,13 +10620,26 @@ function floor5(b,f){
    if(f>1)text5(o,'↓ 下楼',x+width*.277,H-.374,-C+.381,.873,.248,'#215566','#e8e8df')
    }
   }
-  if(b===Q5&&f===7)westSill20(o)
+  if(b===Q5&&f===Q5.n)westSill20(o)
   if(school)routes19(o,b,f)
   if(b===Q5)wing19(o,f)
   if(!school){
    box(0,H*.5,-C,mid*2,H,.174,pottery5)
    text5(o,b.name+'   '+f+' 楼',0,1.689,-C+.11,1.641,.477,'#fdf9ea','#174063')
    face5(o,0,.873,-C+.099,1.62,.809,map5())
+  }
+  // The upper landings open into the corridor opposite a real classroom.
+  const center=b.center23?.[f-1]
+  if(center){
+   const gap=mid-center.w/2
+   for(const s of wings5){
+    const x=s*(mid-gap/2)
+    box(x,H/2,(d+C)/2,gap,H,d-C,pottery5)
+    box(x,H/2,C-.038,gap+.003,H,.074,pottery5)
+    box(x,.582,C-.058,gap+.003,1.161,.039,0xc6b8a3)
+    box(x,.078,C-.069,gap+.003,.146,.045,0x504f4e)
+   }
+   return
   }
   // Central lobby joins the two wings without a separate level or camera switch.
   let ext=f===1?b.portal:0
@@ -10060,7 +10657,7 @@ function floor5(b,f){
    if(school&&f===1)chalk5(o,s,b)
    let e=f===1?b.opening:0
    if(f===1&&school){
-    if(b===Q5&&s>0)text5(o,'客梯  1–7 F  →',3.43,H-.451,.365,1.246,.285,'#fff9ec','#1c5555')
+    if(b===Q5&&s>0)text5(o,'客梯  1–6 F  →',3.43,H-.451,.365,1.246,.285,'#fff9ec','#1c5555')
     continue
    }
    if(f===1)box(s*(e+mid)*.5,H*.5,d-.192,mid-e,H,.227,0xeae7db)
@@ -10076,7 +10673,7 @@ function floor5(b,f){
    }
    if(b===Q5&&s>0){
     box(3.43,H-.456,.316,1.336,.32,.077,0x18393c)
-    text5(o,'客梯  1–7 F  →',3.43,H-.451,.365,1.246,.285,'#fff9ec','#1c5555')
+    text5(o,'客梯  1–6 F  →',3.43,H-.451,.365,1.246,.285,'#fff9ec','#1c5555')
     for(let u of [2.92,3.94])box(u,H-.177,.311,.031,.343,.032,0x484e4d)
    }
   }
@@ -10085,7 +10682,10 @@ function floor5(b,f){
   else face5(o,0,1.71,d-.325,mid*1.76,1.932,window5(),pi)
   if((b!==Z5&&b!==Q5)||f>2)for(let z of [3.75,6])ceiling5(o,0,z,1.2,H-.332)
  })
- if(school)for(let s of wings5)installBath20(b,o,f,s)
+ if(school)for(let s of wings5){
+  if(b!==Z5||s===1&&f<=5)installBath20(b,o,f,s)
+  else endBay22(o,b,s)
+ }
  for(let m of b.rooms[f-1]){
   let frame=group5(o,m.x,0,m.face*threshold19(m),m.face===1?0:pi)
   frame.name=m.label
@@ -10114,7 +10714,7 @@ function floor5(b,f){
   let plaque=group5(frame)
   batch5(plaque,()=>{badge5(m,plaque);if(m.kind!=='lift')decor19(m,plaque)})
   const furniture=prefab5(m.kind+b.id+m.w,g=>m.kind==='class'?class5(g,m):furniture5(g,m))
-  
+
   if(m.kind==='class'){
    const detail=prefab5('教室配套'+b.id,g=>classDetail7(g,m));detail.name='板书 · 钟表 · 书包文具'
    furniture.add(detail)
@@ -10131,7 +10731,7 @@ async function schools5(){
  let count=0
  for(let b of buildings5)if(b.rooms.length){
   for(let f=1;f<=b.n;f++){
-  if(f%2===1)await FCStart20.step(b.name+' · '+f+' 楼',45+Math.round(30*count/levels))
+  await buildStep25(b.name+' · '+f+' 楼',45+Math.round(30*count/levels))
   floor5(b,f);count++
  }
   for(let x of b.stairs)flight5(b,x,x===0?core19(b):b.sw,b.cH,b.d*.5-b.cH-.11)
@@ -10152,10 +10752,118 @@ function meal5(o){
  }
  for(let s of wings5)box(.077,.103,s*.012,.353,.008,.007,0x91734a,.212)
 }
+// Diffusing glass still shows the campus. Each group of light lenses and reflections uses one draw.
+function athleticsGlass22(){
+ const mat=tex5('乳白高窗22',256,512,(a,W,H)=>{
+  const g=a.createLinearGradient(0,0,W*.33,H)
+  for(const [t,c] of [[0,'#d5e8ffec'],[.23,'#f6ffffdd'],[.76,'#dae9f5b1'],[1,'#c5dbe787']])g.addColorStop(t,c)
+  a.fillStyle=g;a.fillRect(0,0,W,H)
+  for(let i=0;i<96;i++){a.fillStyle=i%3?'#fcffff0c':'#b8cbf51c';a.fillRect(W*i/96,0,1.5,H)}
+ },true)
+ return mat
+}
+function gymRig22(g,lines){
+ const led=tex5('高棚灯透镜22',128,128,(a,w,h)=>{
+  let r=a.createRadialGradient(64,64,3,64,64,62)
+  for(let [t,c] of [[0,'#ffffff'],[.65,'#fbffff'],[.92,'#d5ffff'],[1,'#aacfde00']])r.addColorStop(t,c)
+  a.fillStyle=r;a.fillRect(0,0,w,h)
+ },true)
+ const lenses=patch21(g,'体育馆 · 圆形工矿灯',led)
+ for(let j=-4;j<=4;j+=2)for(let i=-2;i<=2;i++){
+  const x=i*6.5,z=j*3.6
+  lenses.plane(1,1,(u,v,k,l,out)=>out(x+.73*(u-.5),7.929,z+.73*(v-.5),0xffffff,1,u,v))
+  for(let k=0;k<4;k++)cyl(x,8.321+.068*k,z,.18,.18,.025,0x4c5555,10)
+ }
+ lenses.end()
+ // Vertical fins between the full-height lights, duct branches, suspended speaker cabinets.
+ for(const side of wings5){
+  for(let i=-5;i<=5;i++){
+   const z=i*3.6
+   for(let s of wings5)box(side*17.803,4.19,z+s*.616,.071,6.09,.031,0xbcc5bf)
+   if(i%3===0){
+    box(side*17.15,6.86,z+1.16,.68,.847,.48,0x252824)
+    box(side*16.788,6.859,z+1.16,.044,.789,.431,0x181c1f)
+    for(let l=-2;l<=2;l++)box(side*16.76,6.857+l*.137,z+1.16,.029,.012,.38,0x484949)
+   }
+  }
+  for(let j=-2;j<3;j++){
+   const z=7.2*j+1.8
+   box(side*8.09,8.93,z,7.35,.33,.51,0x9aa39d)
+   for(let i=0;i<4;i++){
+    let x=side*(5.12+i*1.94)
+    box(x,8.921,z,.048,.364,.56,0x626f6c)
+    box(x,9.471,z,.028,1.064,.025,0x434c4c)
+   }
+  }
+ }
+ box(0,8.53,20.616,23.46,.081,.096,0x3f5955)
+ for(let i=0;i<8;i++){
+  const x=(i-3.5)*2.84
+  const mat=tex5('誓师绸带22'+i,128,1024,(a,w,h)=>{
+   const grad=a.createLinearGradient(0,0,w,0)
+   for(let [t,c] of [[0,'#b32c2c'],[.38,'#d54938'],[.79,'#bf302a'],[1,'#9f2723']])grad.addColorStop(t,c)
+   a.fillStyle=grad;a.fillRect(0,0,w,h)
+   const msg=lines[i]
+   Array.from(msg).forEach((c,j)=>ink5(a,c,w*.5,40+(j+.5)*913/msg.length,Math.min(86,865/msg.length),'#ffeaca',108,'"STKaiti","Songti SC",serif',700))
+  })
+  const ribbon=patch21(g,'体育馆 · 悬挂红幅',mat)
+  ribbon.plane(4,10,(u,v,k,l,out)=>out(x+(u-.5)*.69*(.81+.19*v)+.093*(1-v)*sin(i*4),1.19+v*7.28,20.49+.048*sin(u*7+v*4+i),0xffffff,1,1-u,v))
+  ribbon.end()
+ }
+}
+function dining22(o,H){
+ const lit=patch21(o,'食堂 · 三管格栅灯盘',daylight5)
+ const cover=tex5('食堂矿棉顶22',512,512,(a,W,h)=>{
+  a.fillStyle='#e4e1da';a.fillRect(0,0,W,h)
+  for(let i=0;i<4;i++){
+   a.fillStyle='#c0bbb4';a.fillRect(0,i*128,W,2.5);a.fillRect(i*128,0,2.5,h)
+  }
+  grain5(a,W,h,seeded4(22),9)
+ })
+ cover.map.wrapS=cover.map.wrapT=T.RepeatWrapping
+ const grid=patch21(o,'食堂 · 吊顶方板',cover)
+ for(let [x,z,w,d] of [[-2.61,0,27.78,45.94],[13.89,-3.845,5.22,38.31],[13.89,21.955,5.22,2.09]]){
+  grid.plane(5,8,(u,v,i,j,out)=>out(x+(u-.5)*w,H-.182,z+(v-.5)*d,0xffffff,1,u*w/2.4,v*d/2.4))
+ }
+ grid.end()
+ for(let x of [-10.14,-2.06,5.99,13.85]){
+  const D=x>11?37.4:45.72,z=x>11?-4.16:0
+  box(x,H-.489,z,.837,.405,D,0xbdb9af)
+  box(x,H-.686,z,.858,.036,D,0xe4e3db)
+  for(let k=0;k<13;k++){
+   let v=-21.3+k*3.59
+   if(v>15&&x>11)continue
+   box(x,H-.505,v,.878,.447,.057,0x8d8b84)
+   for(let s of wings5)box(x+s*.45,H-.444,v,.014,.537,.022,0x393d38)
+   if(k%2===0){
+    box(x,H-.712,v+.51,.445,.029,.619,0x575954)
+    for(let n=0;n<6;n++)box(x,H-.732,v+.3+n*.086,.455,.019,.034,0xb8bab5)
+   }
+  }
+ }
+ for(let z=-19.175;z<22;z+=4.93){
+  for(let x=-12;x<=12;x+=4){
+   if(z>14&&x>10)continue
+   box(x,H-.231,z,.663,.088,.66,0xaaa9a4)
+   for(let k=-1;k<=1;k++)lit.plane(1,1,(u,v,i,j,out)=>out(x+.161*k+.081*(u-.5),H-.281,z+.535*(v-.5),0xffffff,1,u,v))
+  }
+  box(-3.35,H-.423,z+.986,24.14,.315,.462,0xd4d0c6)
+  for(let x of [-8,-1.61]){
+   box(x,H-.438,z-.925,.758,.175,.745,0xe2ddd3)
+   box(x,H-.622,z-.925,.565,.256,.565,0xd8d4cb)
+   box(x,1.15,z-.925,.524,.033,.529,0xada89d)
+  }
+ }
+ lit.end()
+}
 function cafeRow5(o,b,x,z){
  const table=prefab5('fourleg',g=>{
-  box(0,.776,0,.97,.068,2.401,0x3a988a)
-  box(0,.818,0,.965,.024,2.398,0xf0f4f1)
+  box(0,.786,0,.963,.068,2.4,0xeeeae1)
+  box(0,.822,0,.97,.016,2.399,0xf9f6eb)
+  for(const s of wings5){
+   box(s*.484,.793,0,.013,.069,2.407,0x247362)
+   box(0,.793,s*1.197,.961,.069,.016,0x247362)
+  }
   box(0,.703,0,.885,.069,2.328,0xc2c7c1)
   for(let s of wings5){
    rod5(0,.064,.82*s,0,.761,.82*s,.056,0x3e4a48)
@@ -10165,10 +10873,17 @@ function cafeRow5(o,b,x,z){
    }
    for(let j=-1;j<=1;j++){
     let v=j*.795
-    rod5(.812*s,.076,v,.812*s,.439,v,.039,0x323e3d)
-    rod5(.812*s,.077,v,.609*s,.069,.807*(j===-1?-1:1),.027,0x344341)
-    cyl(.812*s,.443,v,.181,.174,.061,0x2e7069,16)
-    cyl(.812*s,.477,v,.181,.184,.021,0x73bfb3,16)
+    const u=.812*s,tone=0x222f2d
+    rod5(u,.063,v,u,.445,v,.032,tone)
+    rod5(u,.102,v,s*.622,.102,v,.037,tone)
+    rod5(s*.622,.102,v,s*.562,.082,v,.037,tone)
+    rod5(s*.562,.082,v,s*.484,.039,v,.036,tone)
+    rod5(s*.484,.039,v,0,.039,v,.036,tone)
+    if(j===0)rod5(0,.04,-.82,0,.04,.82,.035,tone)
+    cyl(u,.421,v,.114,.041,.044,0x1c453e,12)
+    cyl(u,.449,v,.188,.179,.053,0x175548,16)
+    cyl(u,.477,v,.181,.188,.021,0x2d8170,16)
+    cyl(u,.488,v,.164,.167,.006,0x368c78,16)
    }
   }
   shade5(g,0,.024,0,2.63,3.682,.45)
@@ -10187,7 +10902,7 @@ function cafeRow5(o,b,x,z){
    cyl(i*.026,.086,-.055,.019,.019,.022,0xece2bd)
   }
  })
- fix5(o,little,0,.831,.398)
+ if(b!==A5||b.tables14.length%5===2)fix5(o,little,0,.831,.398)
 }
 function canteen5(b){
  const gym=b===A5,D=b.d/2,W=b.w/2,H=b.H
@@ -10222,7 +10937,10 @@ function canteen5(b){
    box(s*(W+b.opening)/2,H/2,D-.202,W-b.opening,H,.169,0xd5ddd9)
   }
   box(0,H-.593,D-.201,2*b.opening,gym?1.33:1.652,.156,0xe6e9e7)
-  box(0,H/2,-D+.107,b.w,H,.208,0xebeae2)
+  if(gym){
+   for(const s of wings5)box(s*(W+1.417)/2,H/2,-D+.107,W-1.417,H,.208,0xebeae2)
+   box(0,(H+2.49)/2,-D+.107,2.834,H-2.49,.208,0xebeae2)
+  }else box(0,H/2,-D+.107,b.w,H,.208,0xebeae2)
   const R=gym?11:6,X=gym?-12.804:-2.41,spacing=(b.d-5.78)/R
   for(let j=0;j<R;j++){
    const z=-D+2.86+spacing*(j+.5)
@@ -10274,22 +10992,25 @@ function canteen5(b){
    box(0,H-.262,j,b.w-.37,.288,.278,0xe2e0d9)
    for(let x of gym?[-12,-8,-4,0,4,8,12]:[0]){
     if(gym&&x===12&&j>13)continue
-    ceiling5(o,x,j+.925,1.49,H-.395)
+    if(!gym)ceiling5(o,x,j+.925,1.49,H-.395)
    }
    if(gym)for(let x of [-8,-1.61]){
-    box(x,H*.5,j,.475,H,.464,0xf2f4f1);box(x,.564,j,.52,1.13,.52,0xa4b8b1)
+    box(x,H*.5,j,.475,H,.464,0xf6f5ef);box(x,.564,j,.52,1.13,.52,gym?0xe2dbd3:0xa4b8b1)
     b.barriers.push([x-.451,j-.444,x+.451,j+.444,0])
    }
   }
   if(gym){
+   dining22(o,H)
    sodaWindow211(o)
    text5(o,'二楼  ·  大礼堂    ↑',13.19,3.58,20.8,2.392,.423,'#ffffff','#164669')
    b.barriers.push([11.095,15.38,11.48,20.776,0],[15.064,15.38,15.36,20.776,0])
   }
  })
 }
-function foodAndHall5(){
- canteen5(T5);canteen5(A5)
+async function foodAndHall5(){
+ canteen5(T5)
+ await buildStep25('学生食堂',79);canteen5(A5)
+ await buildStep25('大礼堂',81)
  const b=A5
  const old=dest,former=indoor,previous=walls
  flush()
@@ -10302,16 +11023,17 @@ function foodAndHall5(){
  indoor.scale.set(.899,.91,1.061)
  indoor.traverse(o=>{if(o.isMesh){o.castShadow=o.receiveShadow=false;if(o.material.emissive)o.material.emissive.set(0x16171a)}})
  b.levels.push(indoor);indoor=former;dest=old;walls=previous
- flight5(b,13.21,3.72,-20.91,5.52)
+ const a=campusLayout.stairs.gym,end=-a.start-a.depth
+ flight5(b,a.x,a.w,a.start,a.depth)
  batch5(b.root,()=>{
   for(let s of wings5){
-   for(let i=0;i<=11;i++)box(13.21+s*1.86,4.727,20.9-i*.492,.048,.984,.05,iron5)
-   box(13.21+s*1.86,5.218,18.157,.067,.068,5.534,0x664338)
-   b.barriers.push([13.21+s*1.86-.19,15.28,13.21+s*1.86+.19,20.94,1])
+   for(let i=0;i<=11;i++)box(a.x+s*a.w/2,4.727,-a.start-.01-i*(a.depth-.108)/11,.048,.984,.05,iron5)
+   box(a.x+s*a.w/2,5.218,-a.start-a.depth/2+.007,.067,.068,a.depth+.014,0x664338)
+   b.barriers.push([a.x+s*a.w/2-.19,end-.11,a.x+s*a.w/2+.19,-a.start+.03,1])
   }
-  box(13.21,4.719,15.37,3.755,.98,.114,0xa7a7a6)
-  box(13.21,5.242,15.37,3.79,.073,.139,0x6c4f3c)
-  b.barriers.push([11.27,15.19,15.18,15.57,1])
+  box(a.x,4.719,end-.02,a.w+.035,.98,.114,0xa7a7a6)
+  box(a.x,5.242,end-.02,a.w+.07,.073,.139,0x6c4f3c)
+  b.barriers.push([a.x-a.w/2-.08,end-.2,a.x+a.w/2+.11,end+.18,1])
  })
 }
 
@@ -10431,7 +11153,7 @@ function height5(x,z){
  // keep a walking camera level between successive 16 cm risers.
  for(let b of buildings5){
   const [u,v]=b.local(x,z),D=b.d/2,C=b.cH,X=Math.abs(u),W=b.w*.5
-  if(b.kind==='school'&&X>b.mid-.1&&X<W&&doorLeaf20(b,u,v))return Infinity
+  if(b.kind==='school'&&X<W&&doorLeaf20(b,u,v))return Infinity
   if(b===Q5&&u>=Q5.mid&&u<=lift20.x+1.554&&v< -C+.368&&v> -C-2.97)return sillHeight20(u,v)
   const gate=outdoorRoom7(b,u,v)
   if(gate){
@@ -10479,6 +11201,7 @@ function height5(x,z){
   for(let r of staircases5)if(r.b===b){
    let dx=u-r.x,L=-v-r.start,A=Math.abs(dx)
    if(L<=-.012||L>r.depth+.225||A>r.sw/2+.031)continue
+   if(b.kind==='school'&&!r.split&&Math.hypot(A-r.sw/2+.421,L-r.depth+.574)<.351)return Infinity
    const seam=r.split?Math.abs(A-r.sw*.19):A
    if(A>r.sw/2-.203||L>r.depth-.233||L<r.run+.349&&seam<.174)return Infinity
    let frac=clamp(L/r.run,0,1)*.5
@@ -10497,7 +11220,9 @@ function height5(x,z){
   if(b===Q5&&level===1&&(X<2.412&&v>1.486&&v<6.491||Math.abs(v-6.94)<.482&&(Math.abs(X-1.87)<.462||Math.abs(X-3.04)<.462)))return Infinity
   if(b===Z5&&level===1&&X<1.88&&v>1.446&&v<7.426)return Infinity
   let az=Math.abs(v)
+  if(b===Z5&&u>W-b.sw&&level<5&&v>.442)return bathHeight20(b,u,v,level,normal)
   if(az<C-.259)return normal
+  if(v>0&&X<b.mid&&b.center23?.[level])return roomHeight19(b.center23[level],u,az-C,normal)
   if(X<b.mid-.255){
    if(v>0)return normal
    if(b.kind==='school'&&az<C+.03)return normal
@@ -10523,7 +11248,7 @@ function visibility5(){
   let [x,z]=b.local(cam.position.x,cam.position.z)
   let eyeY=cam.position.y-b.base-1.58
   const y=Math.max(0,Math.round(eyeY/b.H))
-  const approach=Math.abs(x)<18&&z>b.d/2-1&&z<b.d/2+24&&eyeY<8
+  const approach=b===A5&&Math.abs(x)<5&&z< -22&&z> -30&&eyeY<2.66||Math.abs(x)<18&&z>b.d/2-1&&z<b.d/2+24&&eyeY<8
   let back19=b.kind==='school'&&Math.abs(x)<b.mid+2&&z< -6&&z> -12&&eyeY<2
   let interior=b.kind==='school'&&Math.abs(Math.abs(x)-b.w/2)<8&&Math.abs(z)<6||hit?.b===b||approach||back19||b===Q5&&Math.abs(x)<11&&z< -7&&z> -24
   if(b.shell7)b.shell7.visible=!back19&&!(hit?.b===b&&(b===Z5&&Math.abs(x)<b.mid||b===Q5&&Math.abs(z)<7.88||b===A5||b===T5||Math.abs(z)>b.cH-.23&&Math.abs(x)>b.mid||Math.abs(x)>b.w*.5-4.7||z< -b.cH+.1||eyeY>1.5))
@@ -10611,7 +11336,7 @@ function prepareLens6(){
     }
     vec3 light=(rgb6(st+px*vec2(3.,2.))+rgb6(st+px*vec2(-2.,3.))+rgb6(st-px*vec2(3.,2.))+rgb6(st-px*vec2(-2.,3.)))*.25;
     rgb+=max(light-.762,vec3(.0))*.094;
-    
+
     vec3 fog13=rgb6(st+px*vec2(10.,5.))+rgb6(st-px*vec2(9.,6.))+rgb6(st+px*vec2(-5.,11.))+rgb6(st+px*vec2(6.,-10.));
     rgb+=vec3(1.,.88,.67)*pow(max(0.,luma6(fog13)*.25-.68),2.)*.32;
     float lum13=luma6(rgb);
@@ -10622,7 +11347,7 @@ function prepareLens6(){
     rgb+=rgb*(1.-rgb)*(rgb-.422)*.34;
     rgb=rgb*vec3(1.009,1.001,.99)+vec3(.007,.011,.018)*pow(max(.0,1.-Y),2.);
     rgb-=max(rgb-.889,vec3(0.))*.278;
-    
+
     float glow13=smoothstep(.73,.94,max(rgb.r,rgb.g))*(1.-smoothstep(.0,.12,rgb.b-rgb.r));
     float outside13=max(1.-indoor,smoothstep(9.,15.,z));
     vec3 dark13=mix(vec3(.57,.64,.83),vec3(.165,.223,.396),outside13);
@@ -10757,6 +11482,7 @@ function through20(o,frustum){
 }
 
 function frame6(){
+ distance23()
  frame21()
  window.life14?.waterPass20()
  window.life14?.prepareRoom20()
@@ -10770,7 +11496,7 @@ function frame6(){
  if(!w||!h)return
  if(!lens6.rt||lens6.rt.width!==w||lens6.rt.height!==h){
   if(lens6.rt)lens6.rt.dispose()
-  const rt=new T.WebGLRenderTarget(w,h,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,stencilBuffer:false,depthBuffer:true})
+  const rt=campusResources.target(w,h,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,stencilBuffer:false,depthBuffer:true})
   rt.texture.generateMipmaps=false;rt.depthTexture=new T.DepthTexture(w,h,T.UnsignedIntType)
   renderer.setRenderTarget(rt)
   const ok=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE
@@ -10890,8 +11616,8 @@ function rear7(){
      box(s*3.81,2.396,2.816,.201,3.122,.201,0xb3b7b6)
     }
    }
-   box(0,h+2.791,.741,b.mid*2+.39,.474,2.24,0x999d9b)
-   box(0,h+3.046,.741,b.mid*2+.55,.072,2.31,0xd6d7d0)
+   box(0,h+2.791,.897,b.mid*2+.39,.474,1.928,0x999d9b)
+   box(0,h+3.046,.897,b.mid*2+.55,.072,1.998,0xd6d7d0)
    text5(o,b.name.split('').join(' '),0,h+2.789,1.871,1.655,.381,'#84352a',null)
    if(q){
     box(0,.531,1.602,7.73,1.07,3.21,0xafafb0)
@@ -10916,6 +11642,43 @@ function rear7(){
  }
 }
 // Cream ribbed metal fascia, six high windows, a tall recessed glazed wall and a bronze portal.
+// Distances from the slanted glass wall, in metres. The side flights and
+// the main entrance meet on a single raised apron with an inside return.
+const gym23=campusLayout.gymFront
+function frontSteps23(){
+ const {rise,landing,tread,wide,count,ground,insideRise,insideTread,returnHalf,threshold}=gym23
+ for(let j=0;j<count;j++){
+  const v=landing+j*tread,y=ground+(count-j)*rise,w=2*(wide+j*tread)
+  box(0,y/2,v/2,w,y,v,0x898987)
+  box(0,y-.024,v/2,w+.014,.048,v+.014,0xcac6bc)
+  for(const s of wings5){
+   box(s*(w/2-.06),y+.002,v/2,.036,.004,v-.093,0x5c5b5b)
+   box(s*(w/2-.155),y-.071,v,.235,.089,.036,0x5c5653)
+  }
+  for(let d of [.057,.097])box(0,y+.002,v-d,w-.17,.004,.013,0x555353)
+  for(let i=-10;i<=10;i++)box(i*1.132,y+.002,v-(j?.195:.89),.009,.005,j?.39:1.78,0x777973)
+ }
+ box(0,.225,-.405,2*returnHalf+.006,.45,.82,0xccc8bd)
+ for(let i=0;i<count;i++){
+  const h=A5.base+(count-1-i)*insideRise
+  box(0,h/2,-threshold-(i+.5)*insideTread,2*returnHalf+.006,h,insideTread,0xaaa9a5)
+  box(0,h-.018,-threshold-(i+.5)*insideTread,2*returnHalf+.006,.036,insideTread+.001,0xe0dcce)
+  box(0,h+.002,-threshold-(i+1)*insideTread+.05,2*returnHalf-.003,.004,.029,0x6e655f)
+ }
+}
+function frontFloor23(x,z){
+ const g=gym23,c=cos(g.angle),s=sin(g.angle),X=x-g.x,Z=z-g.z
+ const t=Math.abs(X*c-Z*s),v=X*s+Z*c
+ if(v>-g.backGap&&v<g.frontGap&&t>=g.doorway&&t<g.post)return Infinity
+ if(v>=0){
+  const i=Math.max(0,Math.ceil(Math.max(v-g.landing,t-g.wide)/g.tread))
+  if(i<g.count)return g.ground+(g.count-i)*g.rise
+ }else if(t<g.returnHalf&&v>-g.returnDepth){
+  if(v>-g.threshold)return g.ground+g.count*g.rise
+  return A5.base+g.insideRise*clamp(g.count-1-Math.floor((-v-g.threshold)/g.insideTread),0,g.count-1)
+ }
+ return null
+}
 function gymFront7(x,z){
  const cream=0xede7d3,metal=0xb4bfc2,low=0x355361,bronze=0x75483a
  const B=(u,y,v,w,h,d,c)=>box(x+u,y,z+v,w,h,d,c)
@@ -10955,12 +11718,12 @@ function gymFront7(x,z){
   if(Math.abs(i)>3)B(xx+.63,4.76,.14,.048,9.52,.16,0x617576)
   else B(xx+.63,6.14,.14,.069,6.72,.15,metal)
  }
- for(let j=1;j<=4;j++)B(0,2.374*j,.119,24.19,.062,.16,0x839192)
+ for(let j=1;j<=4;j++)B(0,2.374*j+(j===1?.371:0),.119,24.19,.062,.16,0x839192)
  for(let s of wings5){
   B(s*2.598,1.183,.054,2.79,2.37,.13,low)
   for(let j=0;j<=2;j++)B(s*(1.24+1.32*j),1.192,.151,.087,2.388,.195,metal)
   B(s*2.594,1.09,.156,2.718,.082,.193,metal)
-  const leaf=group5(dest,0,0,.267)
+  const leaf=group5(dest,0,.371,.267)
   leaf.name='体育馆 · 前厅感应门'
   batch5(leaf,()=>{
    face5(leaf,s*.608,1.204,0,1.161,2.281,glass5)
@@ -10971,8 +11734,8 @@ function gymFront7(x,z){
   },true)
   campus211.doors.push({o:leaf,t:s,gym:true})
  }
- B(0,2.42,.37,7.77,.112,.598,0xd2d4cf)
- B(0,.03,.98,8.03,.089,1.96,0xa8a7a2)
+ B(0,2.791,.37,7.77,.112,.598,0xd2d4cf)
+ frontSteps23()
 }
 function gymSide7(i,X,H,cladding,sheet){
  const part=(z,y,w,h)=>sheet('体育馆 · 吸音墙板',i*X,y,z,w,h,cladding,-i*pi/2)
@@ -11031,18 +11794,6 @@ function district7(){
   }
  }
 }
-function lane7(X,r,start){
- const pts=[],idx=[]
- for(let i=0;i<=256;i++){
-  const a=start+pi*i/256
-  for(let R of [r-.0545,r+.0545])pts.push(X+cos(a)*R,.053,7+sin(a)*R)
-  const k=2*i;if(i)idx.push(k-2,k-1,k,k,k-1,k+1)
- }
- const g=new T.BufferGeometry();g.addAttribute('position',new T.Float32BufferAttribute(pts,3));g.setIndex(idx);g.computeVertexNormals()
- const o=new T.Mesh(g,new T.MeshLambertMaterial({color:white,side:T.DoubleSide}))
- o.receiveShadow=true;o.name='跑道分道线';campus.add(o)
-}
-
 // Keep V6 lighting chart coordinates for the unchanged desks and joinery.
 // Omitted faces are excluded from both web rendering and Blender transfer.
 let cuts7=[]
@@ -11059,9 +11810,10 @@ function trim7(geo){
 function marble7(g,x,y,z,w,d,k){
  let m=tex5('云灰大理石'+k%4,512,128,(a,W,H)=>{
    const r=seeded4(912+k%4),N=noise4(128,r)
+   W=a.canvas.width;H=a.canvas.height
    let im=a.createImageData(W,H)
    for(let i=0;i<W;i++)for(let j=0;j<H;j++){
-    let u=i/62,v=j/48,t=N(u,v)+.29*N(u*3,v*3)+.08*N(u*15,v*15)
+    let u=i*512/(W*62),v=j*128/(H*48),t=N(u,v)+.29*N(u*3,v*3)+.08*N(u*15,v*15)
     let c=137+t*28-27*Math.exp(-74*Math.abs(t-.146))+(r()-.5)*15
     im.data.set([c,c+3,c+5,255],(j*W+i)*4)
    }a.putImageData(im,0,0)
@@ -11180,7 +11932,7 @@ function posters18(o,m){
   for(let [i,t] of ['年少有为','乘风破浪'].entries()){
    let x=512,y=i?195:61
    if(!i){a.fillStyle='#963f36';a.fillRect(x-209,y-50,418,100)}
-   ink5(a,t,x,y,84,i?'#893629':'#fff5df',411,'"STKaiti",serif',800)
+   ink5(a,t,x,y,84,i?'#893629':'#fff5df',411,'"STKaiti","Songti SC",serif',800)
   }
   for(let s of wings5){
    let X=512+s*369
@@ -11211,6 +11963,7 @@ function classDetail7(o,m){
    a.beginPath();let x=r()*W,y=r()*H;a.moveTo(x,y);a.bezierCurveTo(x+89,y-25,x+126,y+34,x+216,y-17);a.stroke()
   }
   function chalk(t,x,y,h,c='#f6f6e1d9'){
+   if(x<200)x+=70
    a.font=h+'px '+serif;a.fillStyle=c
    for(let word of t){
     a.save();a.translate(x,y+3*r());a.rotate((r()-.5)*.075);a.fillText(word,0,0);a.restore()
@@ -11255,7 +12008,7 @@ function classDetail7(o,m){
   }
  },true)
  box(X+.103,2.686,Z,.027,.642,4.742,0xf1eee6)
- face5(o,X+.122,2.691,Z,4.65,.574,motto,pi/2)
+ face5(o,X+.122,2.59,Z,4.65,.435,motto,pi/2)
  const clockface=layer('圆形挂钟',512,512,(a,W,H)=>{
   for(let [r,c] of [[255,'#686f70'],[246,'#d3d4c9'],[231,'#fcfcf4']]){
    a.fillStyle=c;a.beginPath();a.arc(256,256,r,0,tau);a.fill()
@@ -11266,7 +12019,7 @@ function classDetail7(o,m){
    if(j%5===0)ink5(a,String(j/5||12),256+171*sin(t),256-171*cos(t),43,'#2c3031',60)
   }
  },true)
- face5(o,X+.194,2.701,Z,.432,.432,clockface,pi/2)
+ face5(o,X+.194,2.597,Z,.398,.398,clockface,pi/2)
  // A plaque on solid plaster, between the two high corridor windows.
  box(1.014,2.08,.045,.918,1.248,.091,0xf3efe6)
  const field=layer('流动红旗',512,896,(a,W,H)=>{
@@ -11690,7 +12443,7 @@ function textile7(o,m,items){
 function dorm7(o,m){
  let {W,X,L}=lodgings7(m.b,m)
  const {w,d}=m,A=0xeeeae0,B=0xd3d2c8,C=0x899091,ivory=0xeae9df,parts=[]
- 
+
  box(0,-.05,d*.5,w,.119,d,0xaca99e)
  ceiling5(o,0,d*.47,1.18,2.824)
  for(let s of wings5){
@@ -11887,17 +12640,19 @@ function curtains13(m){
  }
  return root
 }
-function equip13(){
+async function equip13(){
+ let units25=0
  const glass=glass13()
  scene.traverse(o=>{if(o.material===glass5)o.material=glass})
  for(const b of buildings5)for(const list of b.rooms)for(const m of list){
+  if(units25++%12===0)await buildStep25(b.name+'门窗与陈设',89+Math.min(2,Math.floor(units25/80)))
   m.id13=(m.kind==='office'||m.kind==='press'?'staff.':m.kind==='lift'?'lift.':'')+roomKey13(m);m.effects13={lamp:true,drape:false,open:true,vent:false}
   const isClass=m.kind==='class',bed=m.kind==='bed'
   const f=m.frame13
   if(!bed){
    const L=m.door-.043
    const door=m.door13=group5(f,m.u+m.door*.5,.0,isClass?-.183:.145)
-   const leaf=prefab5('胡桃木窄窗门19',g=>{
+   const leaf=isClass?doorLeaf23(L,glass):prefab5('胡桃木窄窗门19',g=>{
     const u=-L/2,slot=.173,xc=u-.149,wood=0x54291f
     box(u,.511,0,L,1.022,.059,wood)
     box(u,1.995,0,L,.187,.059,wood)
@@ -11923,9 +12678,9 @@ function equip13(){
      for(let k of wings5)box(-.042,y,k*.032,.076,.098,.011,0x816547)
     }
    })
-   leaf.traverse(o=>{if(o.material===vcol5)o.material=cache.wood13||(cache.wood13=new T.MeshBasicMaterial({vertexColors:T.VertexColors,color:0xc4b4a7}))})
+   if(!isClass)leaf.traverse(o=>{if(o.material===vcol5)o.material=cache.wood13||(cache.wood13=new T.MeshBasicMaterial({vertexColors:T.VertexColors,color:0xc4b4a7}))})
    door.add(leaf);door.rotation.y=isClass?-pi:pi
-   const lever=m.lever20=prefab5('门内外 · 压把20',g=>{
+   const lever=m.lever20=isClass?pull23():prefab5('门内外 · 压把20',g=>{
     for(const s of wings5){
      box(.06,0,s*.09,.179,.026,.033,0xa78154)
      box(.069,.006,s*.093,.16,.019,.035,0xdcbc87)
@@ -11939,6 +12694,7 @@ function equip13(){
   m.draw13=[];m.lamps13=[]
   for(const q of [m.wall13,m.model])q.traverse(o=>{
    if(!o.isMesh)return
+   if(isClass&&o.parent.name==='课堂陈设22')furnitureLight22(m,o)
    if(o.geometry.bedChart)m.draw13.push([o,o.material.map])
    else if(o.material===paints6.get(base13(m)))m.draw13.push([o,null])
    if(o.material===daylight5)m.lamps13.push(o)
@@ -12003,7 +12759,7 @@ function detailSite13(){
   if(!m||checked.has(m)||!m.isMeshLambertMaterial)return
   checked.add(m)
   const tag=m.map?.name||'',old=m.onBeforeCompile
-  const spec=tag.includes('草丝')?1:tag.includes('塑胶')?2:tag.includes('柏油')?3:o.name==='荷叶'?4:o.name==='荷花与花苞'?5:0
+  const spec=tag.includes('灰石')||tag.includes('六角砖')?-1:tag.includes('草丝')?1:tag.includes('塑胶')?2:tag.includes('柏油')?3:o.name==='荷叶'?4:o.name==='荷花与花苞'?5:0
   if(m.map&&m.map.generateMipmaps)m.map.anisotropy=Math.min(2,renderer.capabilities.getMaxAnisotropy())
   if(m.transparent||!o.geometry.attributes.normal)return
   m.onBeforeCompile=function(shader,ctx){
@@ -12048,19 +12804,78 @@ function detailSite13(){
     if(w13.y<.29&&n.y>.64&&type13<3.5){
      vec2 at=w13.xz;
      vec2 wash=texture2D(grain13,at*.026).rg;
-     float patch15=smoothstep(.46,.63,wash.x+.052*sin(at.x*2.7));
+     // Physical footprints on the rectangular courts and the two semicircles.
+     vec2 local24=vec2(max(abs(at.x)-50.,0.),at.y-7.);
+     float radius24=length(local24);
+     bool lane24=type13==2.&&abs(w13.y-.034)<.003&&radius24>31.84&&radius24<43.5;
+     if(lane24){
+      float ring24=clamp(floor((radius24-34.)/1.45+.5),0.,6.);
+      float delta24=abs(radius24-(34.+ring24*1.45));
+      float aa24=.006+.124*smoothstep(4.,42.,d13);
+      float stripe24=(1.-smoothstep(.055-aa24,.055+aa24,delta24))*min(1.,.072/aa24);
+      vec2 chalk24=texture2D(grain13,at*1.34).rb;
+      float ink24=.77-.33*smoothstep(.52,.83,chalk24.y)-.11*chalk24.x;
+      final13=mix(final13,vec3(.935,.868,.768)*(.72+.4*wash.x),ink24*stripe24);
+     }
+     bool court24=abs(at.x)>50.69&&abs(at.x)<79.2&&abs(at.y-7.)<25.69&&w13.y>.066&&w13.y<.106;
+     bool stone24=type13<-.5;
+     if(stone24&&at.y>51.7&&at.y<61.1&&at.x>9.4&&at.x<27.8){
+      // Contact shade under each exercise post. Does not require a shadow map.
+      float idx24=clamp(floor((at.x-10.97)/2.07+.5),0.,3.);
+      vec2 bar24=at-vec2(10.97+idx24*2.07,54.897);
+      vec2 pair24=abs(at-vec2(at.x<21.28?19.68:22.887,56.52))-vec2(.719,.403);
+      float post24=min(dot(bar24,bar24),dot(pair24,pair24));
+      final13*=1.-.37*exp(-post24*44.)-.12*exp(-post24*4.6);
+     }
+     if((lane24||court24||stone24||type13==3.)&&d13<68.){
+      float k24=1.-smoothstep(30.,68.,d13);
+      vec3 grit24=texture2D(grain13,at*.91).rgb;
+      float t24=texture2D(grain13,at*.081).r;
+      float bloom24=(wash.r-.5)*1.67+(t24-.5)*.9;
+      if(stone24){
+       final13*=1.+k24*(bloom24*.52+(grit24.b-.5)*.1);
+       // Soft mottled shade along the planted approach, fading under cloud.
+       float edge24=min(abs(at.x-39.76)*.26,abs(at.y+71.12)*.42+step(at.x,47.));
+       float shade24=(1.-smoothstep(.25,1.7,edge24))*smoothstep(-86.,-78.,at.y)*(1.-smoothstep(-51.,-43.,at.y));
+       final13*=1.-(.07+.235*smoothstep(.4,.57,t24+.21*(grit24.r-.5)))*shade24*(1.-air15.x*.63)*k24;
+      }else if(court24||lane24){
+       float paint24=smoothstep(.66,.86,max(final13.g,final13.b));
+       float grind24=smoothstep(.22,.76,.65*grit24.b+1.25*(t24-.42)+.54*bloom24);
+       vec3 under24=lane24?vec3(.63,.375,.35):vec3(.485,.404,.332);
+       vec3 slab24=mix(final13,under24,(1.-paint24)*(.15+.32*grind24));
+       if(paint24>.0)slab24=mix(slab24,under24,paint24*(.12+.73*grind24));
+       float step24=court24?length(vec2((abs(at.x)-57.8)*.73,abs(at.y-7.)-10.3)):abs(radius24-34.61);
+       float scuff24=(1.-smoothstep(.18,3.4,step24))*(.63+grit24.r*.55);
+       slab24=mix(slab24,vec3(.539,.468,.42),scuff24*.38);
+       final13=mix(final13,slab24*(1.+.41*bloom24+.115*(grit24.b-.5)),k24);
+      }else final13*=1.+bloom24*.54*k24;
+     }
+     // Rain collects first in shallow depressions. The same world coordinates
+     // drive the outline on court paint, line markings, rubber and tile.
+     float patch15=.0;
      if(air15.z>.001&&type13!=1.){
+      vec2 hollow24=vec2(at.x+.3,at.y-44.45);
+      float bank24=texture2D(grain13,at*.037+vec2(.28,.56)).r-.5;
+      float silt24=texture2D(grain13,at*.18).r-.5;
+      float breakup24=bank24*1.45+silt24*.48+(wash.r-.5)*1.16;
+      float dent24=max(1.-length(hollow24*vec2(.33,2.45)),1.-length((hollow24-vec2(3.21,1.16))*vec2(.68,3.7)));
+      float depress24=max(breakup24-.29,dent24+breakup24*.76);
+      patch15=smoothstep(.036,.173,depress24+.154*(air15.z-.58));
+
       vec3 rr=reflect(normalize(ray13),n);
       vec2 uv15=vec2(.5+atan(rr.z,rr.x)*.15915494,.5+asin(clamp(rr.y,-1.,1.))*.3183098);
       vec2 cell=fract(at*1.6)-.5;
       float wave=sin(54.*length(cell)-elapsed15*15.+floor(at.y*1.6))*(1.-smoothstep(.0,.46,length(cell)))*air15.y;
-      float wet15=(.14+.73*patch15)*air15.z;
+      float wet15=(.14+.86*patch15)*air15.z;
       vec4 coord15=wetVP15*vec4(w13,1.);
       vec2 lookup15=.5+.5*coord15.xy/max(.001,coord15.w);
       lookup15.y+=.002*wave+.002*(wash.y-.5);
       float in15=step(.0,coord15.w)*step(.0,min(lookup15.x,lookup15.y))*step(max(lookup15.x,lookup15.y),1.)*wetReady15;
-      vec3 reflection15=mix(vec3(.68,.739,.814),texture2D(mirror15,clamp(lookup15,.001,.999)).rgb,in15);
-      float fres15=.15+.66*pow(1.-min(1.,abs(dot(normalize(ray13),n))),2.);
+      // Broad irregular silhouettes in still water when live reflections are off.
+      float sky24=smoothstep(.23,.61,abs(sin(rr.x*12.+.2*wave))*.52+wash.r-.28);
+      vec3 soft24=mix(vec3(.235,.197,.189),vec3(.585,.596,.613),sky24);
+      vec3 reflection15=mix(soft24,texture2D(mirror15,clamp(lookup15,.001,.999)).rgb,in15);
+      float fres15=.21+.68*pow(1.-min(1.,abs(dot(normalize(ray13),n))),2.);
       final13=mix(final13*(1.-wet15*.34),reflection15,wet15*fres15)+vec3(.052*wave*wet15);
      }
      for(int side=0;side<2;side++){
@@ -12139,7 +12954,7 @@ function update13(){
 let lastSh13=-1
 function quality13(v){autoScale15=1;
  mode13=v;window.low4=!v||FCStart20.safe;sun.castShadow=renderer.shadowMap.enabled=!!v&&!FCStart20.safe&&!room
- try{if(!FCStart20.safe)localStorage.setItem('fc1-quality-mobile-v20',String(v))}catch{}
+ try{if(!FCStart20.safe)localStorage.setItem('fc1.preview25.quality-mobile-v20',String(v))}catch{}
  $('quality').textContent=['流畅','均衡','高清','极致'][v]
  resize()
  let s=Math.min([512,768,1024,1536][v],renderer.capabilities.maxTextureSize,renderer.getContext().getParameter(renderer.getContext().MAX_RENDERBUFFER_SIZE))
@@ -12149,10 +12964,13 @@ function quality13(v){autoScale15=1;
   sun.shadow.bias=-.000147*4096/s;renderer.shadowMap.needsUpdate=true
  }
  let w=FCStart20.safe?192:[288,384,448,512][v]
- lake4.rt.setSize(w,w);lake4.dirty=true
+ if(lake4.rt&&lake4.rt.width!==w)campusResources.release(lake4.rt)
+ lake4.size=w;lake4.dirty=true
 }
-function configure13(){
- equip13();detailSite13();portals211();quality13(mode13)
+async function configure13(){
+ await equip13()
+ await buildStep25('室外设施和光影',92)
+ detailSite13();quality13(mode13)
  $('quality').onclick=()=>quality13((mode13+1)%4)
 }
 
@@ -12179,10 +12997,13 @@ async function loadCampus20(){
  const step=FCStart20.step
  await step('天空和操场',22)
  loadBakes6()
+ field23.building=true
  await makeScene()
+ flush();field23.building=false
+ campus.updateMatrixWorld(true)
  await schools5()
- await step('食堂和大礼堂',77);foodAndHall5()
- await step('教室和宿舍',83);interiors6()
- await step('光照',88);weather(0);configure13()
+ await step('食堂和大礼堂',77);await foodAndHall5()
+ await step('教室和宿舍',83);await interiors6()
+ await step('光照',88);weather(0);await configure13()
  await step('人物和存档',93);await FCStart20.script('play.js')
 }

@@ -44,7 +44,7 @@ pin5('启凤楼 · 正门',0,-60.5,0,-87,0,12.85)
 pinLocal5('启凤楼 · 大厅',Q5,1,0,7.29,0,-2.5)
 pinLocal5('高一 · 双侧走廊',Q5,1,-2,-.177,-16.19,.64,1.45)
 pinLocal5('一年一班 · 教室',Q5,1,-4.143,4.709,-10.72,4.7,1.493)
-pinLocal5('致远楼 · 倒计时',Z5,1,-.694,-4.142,.09,-7.6,3.109)
+pinLocal5('致远楼 · 倒计时',Z5,1,-.087,-4.142,.09,-7.6,3.109)
 pinLocal5('学生食堂',A5,1,.03,20,-3,-10,1.45)
 pinLocal5('大礼堂 · 双球场',A5,2,9.66,18,-2.65,-16,3.1)
 pinLocal5('思齐楼 · 走廊',M5,1,-1.03,.14,-13,.15,1.54)
@@ -71,7 +71,7 @@ pin5('正门',-5.46,85.98,1.74,66,0,6.373)
 pin5('小卖部',0,-109.5,0,-118,0,2)
 
 pinLocal5('男生宿舍 · 101',M5,1,M5.rooms[0].find(m=>m.num===101).x,1.42,M5.rooms[0].find(m=>m.num===101).x,6.45,1.19)
-pinLocal5('启凤楼 · 图书馆',Q5,7,-2.01,.06,-14,1.24)
+pinLocal5('致远楼 · 六层图书馆',Z5,6,-9.96,.08,-9.96,4.1)
 pin5('荷花池 · 近看花蕊',-29.95,-53.452,-30.07,-54.089,-.25,1.02,true);
 pin5('南侧铁门',60,69.5,60,60,0,1.902)
 pin5('启凤楼 · 北门',-4.41,-114.4,1.1,-100,0,3.42)
@@ -125,9 +125,9 @@ pin5('魁星楼东 · 砖广场',129.8,-15.27,111,-22.9,0,3.43)
 pin5('篮球场东 · 白漆垃圾箱',97.08,15.07,V21.bx,7,0,1.01)
 pin5('运动场 · 篮球区',80,35,63,6,44,0,true)
 pin5('惠然堂 · 门廊',35.4,-58.84,47.73,-61.7,0,3.5)
-pinLocal5('启凤楼 · 西侧龙虎榜',Q5,2,-2.119,4.115,-3.629,4.115,1.756)
+pinLocal5('启凤楼 · 西侧龙虎榜',Q5,2,-2.781,4.115,-3.629,4.115,1.756)
 pinLocal5('启凤楼 · 二楼环廊',Q5,2,2.54,6.321,-1.93,3.317,.543)
-pinLocal5('启凤楼 · 东侧龙虎榜',Q5,2,2.112,4.115,3.623,4.115,1.756)
+pinLocal5('启凤楼 · 东侧龙虎榜',Q5,2,2.781,4.115,3.623,4.115,1.756)
 pinLocal5('体育馆 · 羽毛球场',A5,2,-7.347,-16.11,1.32,-8.48,.192)
 pinLocal5('一年一班 · 后排桌面',Q5,1,-4.058,4.387,-4.941,4.39,.973)
 pinLocal5('一年一班 · 窗边帆船',Q5,1,-8.59,5.618,-10.34,7.472,1.96)
@@ -138,7 +138,9 @@ pinLocal5('启凤楼 · 东翼连廊',Q5,1,pass19,1.182,pass19,-12.38,1.837)
 pinLocal5('东翼 · 教室走廊',Q5,1,23.97,-11.631,39.736,-14.36,1.621)
 pinLocal5('东翼 · 二年五班',Q5,1,32.4-3.213,-16.623,35.79,-16.723,1.594)
 for(let m of rooms19.filter(m=>m.kind==='water'))pinLocal5('水房 · '+m.f+' 楼',Q5,m.f,m.x-.108,-14.621,m.x,-19.16,1.242)
+pinLocal5('启凤楼 · 七层封闭门',Q5,6,0,.79,0,-1.74,1.36)
 for(let m of rooms19.filter(m=>m.kind==='office'))pinLocal5(m.label+' · '+m.f+' 楼',Q5,m.f,m.x+2.342,-11.357,m.x+1.294,-13.81,1.742)
+pinLocal5('教研室 · 6 楼',Q5,6,-18.91,.012,-18.91,-3.8)
 pinLocal5('一年一班 · 窗间墙',Q5,1,-7.471,1.992,-7.41,7.694,1.166)
 pinLocal5('一年一班 · 班牌',Q5,1,-7.237,-.825,-9.518,1.655,1.937)
 pinLocal5('印刷室 · 双速印机',Q5,1,printRoom19.x,-2.936,printRoom19.x,-6.264,1.139)
@@ -149,13 +151,13 @@ pinLocal5('启凤楼 · 西侧后门',Q5,1,-passage19(Q5),-.029,-passage19(Q5),-
 pinLocal5('致远楼 · 东侧后门',Z5,1,passage19(Z5),-.029,passage19(Z5),-10,1.36)
 pinLocal5('启凤楼 · 右侧电梯',Q5,1,lift20.x+.376,.908,lift20.x,-2.17,1.369)
 pinLocal5('启凤楼 · 西端洗手间',Q5,1,-(Q5.w-Q5.sw)*.5,2.339,-Q5.w*.5+3.634,3.476,1.254)
-pinLocal5('致远楼 · 东端洗手间',Z5,2,(Z5.w-Z5.sw)*.5,4.964,(Z5.w-Z5.sw)*.5,7.119,1.162)
-pinLocal5('启凤楼 · 七层候梯阅览区',Q5,7,8.336,-4.89,8.24,-7.01,1.041)
-pinLocal5('图书馆 · 校本书架',Q5,7,-7.779,2.582,-7.02,5.558,1.194)
+pinLocal5('致远楼 · 东侧女卫生间',Z5,2,(Z5.w-Z5.sw)*.5,-.784,(Z5.w-Z5.sw)*.5,2.11,1.639)
+pinLocal5('启凤楼 · 六层候梯阅览区',Q5,6,8.336,-4.89,8.24,-7.01,1.041)
+pinLocal5('图书馆 · 校本书架',Z5,6,-8.78,2.606,-7.965,5.184,1.194)
 pinLocal5('一年一班 · 卫生角',Q5,1,-6.498,2.017,-4.074,2.068,1.052)
 pin5('启凤楼前 · 雪人',-.38,-67.46,-.461,-71.051,.028,.371)
 pin5('启凤楼前 · 初雪合影',-1.892,-72.872,-1.92,-79,.028,2.321)
-pinLocal5('启凤楼 · 七楼以西',Q5,7,-41.976,.009,-43.211,.717,1.319)
+pinLocal5('启凤楼 · 六楼以西',Q5,6,-41.976,.009,-43.211,.717,1.319)
 pin5('乒乓球区 · 桃花',67.61,-43.08,70.95,-45.33,.028,3.44)
 pin5('荷塘 · 立叶与花苞',-32.43,-66.46,-31.987,-58.049,.028,1.457)
 pin5('魁星楼 · 六角花窗',86.71,-26.93,89,-28.38,.028,1.394)
@@ -170,15 +172,24 @@ pin5('魁星楼 · 晒被子',80.88,-24.65,82.2,-24.65,.028)
 pin5('小卖部 · 亲情电话',13.56,-122,12.16,-122,.028)
 pin5('教师食堂 · 亲情电话',91.69,-65.6,90.29,-65.6,.028)
 pin5('门卫房 · 蓝色车棚',-14.3,56.27,-14.3,60.48,.028)
-pin5('棂星门 · 小拱桥',13.71,-47.78,13.71,-53,.028)
+const {arches:archPin,gymFront:hallPin,zhiyuanSteps:{bell:bellPin}}=campusLayout
+pin5('棂星门 · 小拱桥',archPin.x,archPin.z+archPin.halfDepth+.25,archPin.x,archPin.z-.105,.028)
 pin5('升旗台',21.91,-19.62,21.91,-24,.088,3.94)
 pinLocal5('学生食堂 · 汽水窗口',A5,1,-5.95,20.27,-5.95,22.31)
-pinLocal5('启凤楼 · 二楼玻璃连廊',Q5,2,41.12,0,46,0,.911)
-pinLocal5('启凤楼 · 一楼东门',Q5,1,41.23,0,44,0)
-pinLocal5('启凤楼 · 一楼西门',Q5,1,-41.23,0,-44,0)
-pin5('体育馆 · 前厅',-81,-44.72,-79,-47,.091)
+pinLocal5('启凤楼 · 二楼玻璃连廊',Q5,2,Q5.w/2-2.38,0,Q5.w/2+campusLayout.bridge.w,0,.911)
+pinLocal5('启凤楼 · 一楼东门',Q5,1,Q5.w/2-2.27,0,Q5.w/2+.5,0)
+pinLocal5('启凤楼 · 一楼西门',Q5,1,-Q5.w/2+2.27,0,-Q5.w/2-.5,0)
+pin5('体育馆 · 前厅',hallPin.x-2,hallPin.z-3.27,A5.x,A5.z+A5.d/2,A5.base)
 pinLocal5('静姝阁 · 一楼宿管室',F15,1,.08,4.82,-1.62,3.64,1.37)
 pin5('魁星楼 · 后花园',105.24,-29.28,109.02,-23.5,.028,1.33)
+pin5('致远楼 · 钟与花坛',bellPin.x+1.54,bellPin.z+1.6,bellPin.x,bellPin.z,.028,.897)
+pin5('惠然堂 · 蓝玻璃',65.66,-75.12,61.1,-80.95,.028,5.33)
+pin5('连廊下 · 仓库',44.89,-89.747,44.77,-93.5,.028,2.08)
+pinLocal5('致远楼 · 东侧男卫生间',Z5,1,20.74,-.996,20.74,1.6,1.973)
+pinLocal5('致远楼 · 六层阅览室',Z5,6,8.83,-2.646,7.458,-5.006,1.3)
+pinLocal5('启凤楼 · 惜时楼梯转角',Q5,1,0,-4.41,0,-7.6,3.31)
+pinLocal5('体育馆 · 高窗与吊灯',A5,2,-2,-7.12,1,17.78,5.06)
+pinLocal5('学生食堂 · 圆凳餐桌',A5,1,4.02,3.16,8.79,-3.3,1.049)
 const routes5=[],plan5=$('plan')
 function draw5(){
  const g=plan5.getContext('2d'),X=x=>448+x*3.45,Y=z=>482+z*3.45
@@ -239,6 +250,9 @@ function draw5(){
   }
   link(i,x,z)
  }
+ rect(18.58,56.4,18.25,9.2,'#ce9784');label('单杠',18.58,56.4,'#552b21',14);link(pinCard23+4,18.58,56.4)
+ rect(2.19,54.46,11.61,1.36,'#ab2418');link(pinCard23+3,2.19,54.46)
+ dot(-83.17,-95.1,6,'#2272a4');label('饭卡',-89.4,-95.1,'#1b5373',13);link(pinCard23,-83.17,-95.1)
  dot(p.x,p.z,10,'#fff');dot(p.x,p.z,7,'#e94e2d')
  g.save();g.translate(X(p.x),Y(p.z));g.rotate(yaw5);g.scale(.74,.74);g.fillStyle='#ed4623';g.beginPath();g.moveTo(-8,-16);g.lineTo(8,-16);g.lineTo(0,-27);g.fill();g.restore()
 }
@@ -247,12 +261,83 @@ plan5.onclick=e=>{
  let i=routes5.slice().sort((a,b)=>Math.hypot(a[1]-x,a[2]-y)-Math.hypot(b[1]-x,b[2]-y))[0]
  if(i&&Math.hypot(i[1]-x,i[2]-y)<122)warp5(i[0])
 }
-$('points').innerHTML=stops5.map((s,i)=>'<button data-i="'+i+'">'+(i<10?'<kbd>'+(i+1)%10+'</kbd>':'')+s.name+'</button>').join('')
+const pinCard23=stops5.length
+pin5('食堂北门 · 饭卡充值',north23.machineX,north23.machineZ-1.73,north23.machineX,north23.machineZ,.028,1.37)
+pin5('静姝阁 · 食堂侧门',-79,-96.57,-79,-92,.028,1.51)
+pinLocal5('启凤楼 · 三楼自习教室',Q5,3,-2.47,-.81,-2.63,1.575,1.48)
+pin5('校门 · 核心价值观',1.79,61.33,2.05,52,.028,1.08)
+pin5('单杠 · 六角砖场地',16.145,56.95,16.145,54.897,.064,1.57)
+pin5('体育馆 · 门前台阶',-77.1,-35.3,-79,-42,.028,1.48)
+pinLocal5('启凤楼 · 勤学侧梯',Q5,1,-42.444,-4.88,-41.61,-7.77,3.253)
+pin5('魁星楼 · 赭金飞檐',92.31,-20.72,103,-23.5,.028,6.72)
+pin5('跑道 · 回望校门',2.7,39.47,1,66,.028,2.75)
+pinLocal5('启凤楼 · 三楼自习教室后排',Q5,3,3.028,2.62,-2.7,5.6,1.34)
+const featured22=[...stops5.slice(pinCard23).map((_,i)=>pinCard23+i),156,157,158,152,153,31,103,121,154,155,151,123]
+const order22=stops5.map((s,i)=>i)
+$('points').innerHTML=[...order22.slice(0,10),...featured22,...order22.slice(10).filter(i=>!featured22.includes(i))].map(i=>'<button data-i="'+i+'">'+(i<10?'<kbd>'+(i+1)%10+'</kbd>':'')+stops5[i].name+'</button>').join('')
 $('points').onclick=e=>{const btn=e.target.closest('button');if(btn)warp5(Number(btn.dataset.i))}
+// The dialog content is also replaced by readers, editors and games without reopening the panel.
+const campusUI=(()=>{
+ const dialog=$('dialog14'),veil=$('veil14'),body=$('body14'),sport=$('sport14')
+ const modes={chalk:'.chalkSheet20',bulletin:'.bulletin20',reader:'.reader20',shelf:'.shelf20',
+  mail:'.mailPage20',pad:'.padEditor20',desktop:'.desktop19',wide:'.atlas20,.mailPage20',post:'.postPreview20,.lineSheet20'}
+ function layout(){
+  for(const key in modes)dialog.classList.toggle('dialog--'+key,!veil.hidden&&!!dialog.querySelector(modes[key]))
+ }
+ function typing(){
+  const f=document.activeElement
+  veil.classList.toggle('state-typing',!veil.hidden&&!!f&&veil.contains(f)&&(f.tagName==='TEXTAREA'||f.tagName==='INPUT'&&f.type!=='range'))
+ }
+ function sync(){
+  const panel=!$('panel').hidden,blocked=panel||!veil.hidden,flags=document.body.classList
+  flags.toggle('state-panel-open',panel)
+  flags.toggle('state-markers-open',!!$('markers19')&&!$('markers19').hidden)
+  flags.toggle('state-overlay-open',blocked||!$('tip').hidden)
+  flags.toggle('state-focus-blocked',blocked)
+  flags.toggle('state-glider',sport.classList.contains('glider20'))
+  flags.toggle('state-sport-open',!sport.hidden)
+  typing()
+ }
+ if(window.MutationObserver){
+  const watch=new MutationObserver(sync)
+  for(const id of ['panel','tip','veil14','sport14'])watch.observe($(id),{attributes:true,attributeFilter:id==='sport14'?['hidden','class']:['hidden']})
+  // Ignore changes to counters, progress labels and other text-only updates.
+  const change=new MutationObserver(records=>{
+   for(const r of records){
+    if(r.type==='attributes'||Array.prototype.some.call(r.addedNodes,n=>n.nodeType===1)||Array.prototype.some.call(r.removedNodes,n=>n.nodeType===1)){layout();break}
+   }
+  })
+  change.observe(body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']})
+  change.observe(veil,{attributes:true,attributeFilter:['hidden']})
+ }
+ document.addEventListener('focusin',typing)
+ document.addEventListener('focusout',()=>Promise.resolve().then(typing))
+ sync();layout()
+ return {sync,layout,markers(m){if(window.MutationObserver)new MutationObserver(sync).observe(m,{attributes:true,attributeFilter:['hidden']});sync()}}
+})()
+const frameStats25=(()=>{
+ const out=$('performance25')
+ let start=0,count=0
+ out.hidden=!window.fcRoute20?.details
+ function toggle(){out.hidden=!out.hidden;start=count=0;out.textContent='正在统计画面…'}
+ function sample(time){
+  if(out.hidden)return
+  if(!start||time-start>2500){start=time;count=0;return}
+  count++
+  if(time-start<800)return
+  const info=renderer.info,r=info.render,stats=window.campusResources?.stats()
+  out.textContent=Math.round(count*1000/(time-start))+' FPS  ·  '+canvas.width+' × '+canvas.height+
+   '  ·  '+r.calls+' 次绘制  ·  '+Math.round(r.triangles/1000)+'k 三角形'+
+   (stats?'\n纹理 '+stats.textures+'  ·  画布约 '+Math.round(stats.canvasBytes/1048576)+' MB  ·  渲染目标 '+stats.targets:'')
+  start=time;count=0
+ }
+ return {toggle,sample,active:()=>!out.hidden}
+})()
+
 function clean5(h){hud5=h;document.body.classList.toggle('clean',!h)}
 function menu5(show=true){
  $('panel').hidden=!show;$('tip').hidden=true;keys5.clear();grip5=null;release5()
- if(show){draw5();clean5(true)}
+ campusUI.sync();if(show){draw5();clean5(true)}
 }
 function warp5(i){
  strideX19=strideZ19=0
@@ -295,52 +380,116 @@ addEventListener('keydown',e=>{
 })
 addEventListener('keyup',e=>keys5.delete(e.code))
 addEventListener('blur',()=>{keys5.clear();grip5=null;release5()})
-function release5(){
- pad5=null;joyX5=joyY5=0;running5=false;keys5.delete('TouchUp');$('pad').firstElementChild.style.transform=''
+// Use the visual viewport for text input only. Safari can pan it without
+// resizing the layout viewport. Keep the WebGL buffer stable behind a keyboard.
+function kbd24(){
+ const v=window.visualViewport
+ const s=document.documentElement.style
+ s.setProperty('--keyboard24',(v?.height||innerHeight)+'px')
+ s.setProperty('--offset24',(v?.offsetTop||0)+'px')
 }
+kbd24()
+window.visualViewport?.addEventListener('resize',kbd24)
+window.visualViewport?.addEventListener('scroll',kbd24)
+const fingers24={run:null,jump:null,shot:null}
+let orientation24=innerWidth>innerHeight
+function release5(){
+ pad5=null;joyX5=joyY5=0;running5=false;keys5.delete('TouchUp')
+ fingers24.run=fingers24.jump=null
+ $('pad').firstElementChild.style.transform=''
+ $('sprint').classList.remove('held24')
+ if(fingers24.shot!=null){fingers24.shot=null;$('shoot14').onpointercancel?.()}
+}
+function interrupt24(){
+ keys5.clear();release5();grip5=null;feet4.queue=0
+}
+function viewport24(){
+ interrupt24()
+ kbd24()
+ // Wait for the browser's chrome and safe-area insets to settle.
+ requestAnimationFrame(()=>{resize();kbd24()})
+ clearTimeout(viewport24.pending)
+ viewport24.pending=setTimeout(()=>{resize();kbd24()},245)
+}
+for(const ev of ['orientationchange','pageshow'])addEventListener(ev,viewport24)
+document.addEventListener('fullscreenchange',viewport24)
+addEventListener('resize',()=>{
+ kbd24()
+ const now=innerWidth>innerHeight
+ if(now!==orientation24){orientation24=now;viewport24()}
+})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)interrupt24()})
 function gripMove5(e){
- let d=grip5
+ const d=grip5
  if(d?.id===e.pointerId){
-  const dx=e.clientX-d.x,dy=e.clientY-d.y
-  const tune20=window.life14?.lensStep20?.()||.005; yaw5+=dx*tune20;pitch5=clamp(pitch5-dy*tune20*.8,-1.515,1.51)
-  d.x=e.clientX;d.y=e.clientY;d.dist+=Math.abs(dx)+Math.abs(dy)
+  let dx=e.clientX-d.x,dy=e.clientY-d.y
+  if(d.touch&&!d.drag){
+   if(Math.hypot(dx,dy)<8)return
+   d.drag=true
+  }
+  const tune20=window.life14?.lensStep20?.()||(d.touch?clamp(3.4/Math.max(innerWidth,innerHeight),.0035,.006):.005)
+  yaw5+=dx*tune20;pitch5=clamp(pitch5-dy*tune20*.8,-1.515,1.51)
+  d.x=e.clientX;d.y=e.clientY;d.dist+=Math.hypot(dx,dy)
  }
  if(pad5?.id===e.pointerId){
-  let x=e.clientX-pad5.x,y=e.clientY-pad5.y,t=Math.max(40,Math.hypot(x,y))
-  joyX5=x/t;joyY5=y/t;$('pad').firstElementChild.style.transform='translate('+joyX5*38+'px,'+joyY5*38+'px)'
+  const x=e.clientX-pad5.x,y=e.clientY-pad5.y,t=Math.hypot(x,y)
+  const strength=clamp((t/pad5.travel-.113)/.887,0,1)/Math.max(.01,t)
+  joyX5=x*strength;joyY5=y*strength
+  $('pad').firstElementChild.style.transform='translate('+joyX5*pad5.travel+'px,'+joyY5*pad5.travel+'px)'
  }
 }
-canvas.onpointerdown=e=>{if(!paused5()){canvas.setPointerCapture?.(e.pointerId);grip5={x:e.clientX,y:e.clientY,id:e.pointerId,dist:0}}}
+canvas.onpointerdown=e=>{
+ if(paused5()||grip5||e.button!==0)return
+ canvas.setPointerCapture?.(e.pointerId)
+ grip5={x:e.clientX,y:e.clientY,id:e.pointerId,dist:0,touch:e.pointerType==='touch',drag:false}
+}
 canvas.oncontextmenu=e=>e.preventDefault()
-$('pad').onpointerdown=e=>{let r=$('pad').getBoundingClientRect();$('pad').setPointerCapture(e.pointerId);pad5={id:e.pointerId,x:r.left+r.width/2,y:r.top+r.height/2};gripMove5(e)}
-$('jump').onpointerdown=e=>{if(!fly5)leap4();else keys5.add('TouchUp');$('jump').setPointerCapture(e.pointerId)}
-$('sprint').onpointerdown=e=>{running5=true;$('sprint').setPointerCapture(e.pointerId)}
+$('pad').onpointerdown=e=>{
+ if(paused5()||pad5)return
+ const el=$('pad'),r=el.getBoundingClientRect()
+ el.setPointerCapture?.(e.pointerId)
+ pad5={id:e.pointerId,travel:Math.max(20,(r.width-el.firstElementChild.offsetWidth)*.5-2),x:r.left+r.width/2,y:r.top+r.height/2}
+ gripMove5(e)
+}
+$('jump').onpointerdown=e=>{
+ if(paused5()||fingers24.jump!=null)return
+ fingers24.jump=e.pointerId;$('jump').setPointerCapture?.(e.pointerId)
+ if(!fly5)leap4();else keys5.add('TouchUp')
+}
+$('sprint').onpointerdown=e=>{
+ if(paused5()||fingers24.run!=null)return
+ fingers24.run=e.pointerId;running5=true
+ $('sprint').setPointerCapture?.(e.pointerId);$('sprint').classList.add('held24')
+}
+function lift24(e){
+ const id=e.pointerId
+ if(id===grip5?.id){if(e.type==='pointerup'&&!hud5&&!E15.photo&&grip5.dist<5)clean5(true);grip5=null}
+ if(id===pad5?.id){pad5=null;joyX5=joyY5=0;$('pad').firstElementChild.style.transform=''}
+ if(id===fingers24.run){running5=false;fingers24.run=null;$('sprint').classList.remove('held24')}
+ if(id===fingers24.jump){fingers24.jump=null;keys5.delete('TouchUp')}
+ if(id===fingers24.shot){fingers24.shot=null;$('shoot14').onpointercancel?.()}
+}
 addEventListener('pointermove',gripMove5)
-for(const evt of ['pointerup','pointercancel'])addEventListener(evt,e=>{
- if(e.pointerId===grip5?.id){if(!hud5&&!E15.photo&&grip5.dist<5)clean5(true);grip5=null}
- if(e.pointerId===pad5?.id)release5()
- if(e.target===$('sprint'))running5=false
- if(e.target===$('jump'))keys5.delete('TouchUp')
-})
+for(const evt of ['pointerup','pointercancel','lostpointercapture'])addEventListener(evt,lift24)
 function camera5(dt){
  const adj=(fly5||!feet4.ground||!dt)?1:1-Math.exp(-dt*22)
  eye5+=(p.y+1.6-eye5)*adj
  cam.position.set(p.x,eye5,p.z);cam.lookAt(vec(p.x+sin(yaw5),eye5+Math.tan(pitch5),p.z-cos(yaw5)))
- window.life14?.view(dt);sky.position.copy(cam.position);visibility5();slideDorm7();ambience6.phase.value=sunset;ambience6.ice.value=wintertime?1:0;ambience6.full.value=window.low4?0:1;ambience6.windTime.value=clock
+ window.life14?.view(dt);tapView23();sky.position.copy(cam.position);visibility5();slideDorm7();ambience6.phase.value=sunset;ambience6.ice.value=wintertime?1:0;ambience6.full.value=window.low4?0:1;ambience6.windTime.value=clock
  const near=fly5?clamp((cam.position.y-8)*.035,.19,3.2):inside5?(inside5.kind==="dorm"&&Math.abs(inside5.local(p.x,p.z)[1])>inside5.d*.5-.43?.248:.103):.19,fov=innerWidth<innerHeight?83:fly5?55:inside5?62:58
  if(cam.near!==near||cam.fov!==fov){cam.near=near;cam.fov=fov;cam.updateProjectionMatrix()}
  window.life14?.frame15(dt);
  if((blur5-=dt)<=0){
   const b=inside5
-  let main=fly5?'校园鸟瞰':'凤城一中',sub=fly5?'自由飞行  /  F 返回':'窗边的时光　 /　V21.1'
+  let main=fly5?'校园鸟瞰':'凤城一中',sub=fly5?'自由飞行  /  F 返回':'窗边的时光　 /　V25.3'
   if(b&&!fly5){
    const f=clamp(Math.round((feet4.floor-b.base)/b.H)+1,1,b.n),[x,z]=b.local(p.x,p.z)
    const m=bathAt20(b,f-1,x,z)||b.rooms[f-1]?.find(m=>inRoom19(m,x,z))
    main=b.name+'　'+f+' 楼'
-   sub=b.kind==='dorm'&&Math.abs(z)>b.d/2?'阳台':b===A5?f===1?'学生食堂':'大礼堂  /  篮球场':b===T5?'教师餐厅':b===K20?'左侧食品与饮料　/　右侧教材与文具':m?(m.kind==='bed'?m.label+' 宿舍':m.label)+(m.sub?'  ·  '+m.sub:''):b===Q5&&f<6?x<-b.mid?'高一学年':x>b.mid?'高二学年':'中央大厅':b===Z5?'高三学年':f===7?'图书馆':f===6?'会议室与办公室':'宿舍走廊'
+   sub=b.kind==='dorm'&&Math.abs(z)>b.d/2?'阳台':b===A5?f===1?'学生食堂':'大礼堂  /  篮球场':b===T5?'教师餐厅':b===K20?'左侧食品与饮料　/　右侧教材与文具':m?(m.kind==='bed'?m.label+' 宿舍':m.label)+(m.sub?'  ·  '+m.sub:''):b===Q5&&f<6?x<-b.mid?'高一学年':x>b.mid?'高二学年':'中央大厅':b===Z5?(f===6?'图书馆 · 阅览室':'高三学年'):f===6?'会议室与办公室':'宿舍走廊'
   }else if(!fly5){
    let t=stops5.filter(t=>!t.fly&&t.base<.01).sort((a,b)=>Math.hypot(p.x-a.x,p.z-a.z)-Math.hypot(p.x-b.x,p.z-b.z))[0]
-   if(Math.hypot(t.x-p.x,t.z-p.z)<10){sub=main+'　 /　V21.1';main=t.name}
+   if(Math.hypot(t.x-p.x,t.z-p.z)<10){sub=main+'　 /　V25.3';main=t.name}
   }
   $('loc').textContent=main;$('sub').textContent=sub;$('flight').textContent=fly5?'回到地面':'自由飞行'
   $('hint').textContent=window.life14?.sportHint20?.()||(fly5?'WASD 飞行　·　空格升高　·　C 降低　·　F 返回':inside5?(inside5===F15?'高一寝室　·　E 寝室活动　·　M 地图':inside5.kind==='dorm'?'WASD 行走　·　靠近玻璃门自动开启　·　M 地图':'Q 对准操作　·　E 房间菜单　·　楼梯左上右下　·　M 地图'):'WASD 行走　·　拖动转向　·　Shift 快走　·　空格跳跃')
@@ -348,11 +497,45 @@ function camera5(dt){
  }
 }
 var strideX19=0,strideZ19=0
+// ~30 Hz normal, ~20 Hz in recovery mode. Ignore background/preview gaps,
+// and recover gradually after a longer run of good frames.
+const pace23={elapsed:0,n:0,late:0,clear:0,wait:0}
+function clearPace23(){
+ Object.assign(pace23,{elapsed:0,n:0,late:0,clear:0,wait:0})
+}
+function mobileFrame23(dt){
+ const a=pace23,safe=FCStart20.safe
+ if(!Number.isFinite(dt)||dt<=0||dt>.32||document.hidden||FCStart20.preview){
+  clearPace23();return
+ }
+ if(a.wait>0){a.wait-=dt;return}
+ a.elapsed+=Math.min(.12,dt);a.n++
+ if(dt>(safe?.061:.043))a.late++
+ if(a.elapsed<1.64||a.n<16)return
+ const avg=a.elapsed/a.n,late=a.late/a.n
+ a.elapsed=a.n=a.late=0
+ const ok=avg<(safe?.052:.0365)&&late<.1
+ a.clear=ok?a.clear+1:0
+ const delta=avg>(safe?.067:.05)||late>.65?-.12:avg>(safe?.056:.0405)&&late>.21?-.065:a.clear>=3?.05:0
+ if(!delta)return
+ const next=clamp(Math.round((autoScale15+delta)*100)/100,safe?.73:.66,1)
+ a.clear=0
+ if(next===autoScale15)return
+ autoScale15=next;a.wait=delta<0?.47:1.56;resize()
+}
 function loop5(time){
+ const folio=$('arrival211')
+ if(loop5.primed24&&!folio.hidden&&!folio.classList.contains('leaving')){
+  prev5=time;requestAnimationFrame(loop5);return
+ }
+
  if(FCStart20.failed())return
  if(FCStart20.preview){prev5=time;requestAnimationFrame(loop5);return}
  if(time-prev5<(FCStart20.safe?39:31)){requestAnimationFrame(loop5);return}
- let dt=clamp((time-prev5)*.001,0,.063);prev5=time;clock+=dt
+ const elapsed=(time-prev5)*.001
+ let dt=clamp(elapsed,0,.063);prev5=time;clock+=dt
+ if(window.paceEnabled23?.()&&!paused5())mobileFrame23(elapsed)
+ else if(pace23.n||pace23.clear)clearPace23()
  if(!paused5()){
   let key=(...k)=>k.some(x=>keys5.has(x))?1:0
   const h=key('KeyD')-key('KeyA')+joyX5,v=key('KeyW','ArrowUp')-key('KeyS','ArrowDown')-joyY5
@@ -376,7 +559,7 @@ function loop5(time){
  if(courtOpening<courtTarget)setCourtyard(Math.min(1,courtOpening+dt*1.4))
  updateLing42(dt);slideQF41();wind4.value=clock
  if(sunset!==targetLight){sunset+=clamp(targetLight-sunset,-dt*.49,dt*.49);weather(sunset)}
- window.life14?.tick(dt);camera5(dt);update13();window.life14?.after(dt)
+ loop5.primed24=true;window.life14?.tick(dt);camera5(dt);update13();window.life14?.after(dt)
  snow.visible=false;if(wintertime&&snow.visible){
   snow.position.set(cam.position.x,Math.max(0,cam.position.y-23),cam.position.z)
   for(let i=1;i<snowArray.length;i+=3){snowArray[i]-=dt*(1.4+.7*sin(i));if(snowArray[i]<0)snowArray[i]+=36}
@@ -387,7 +570,7 @@ function loop5(time){
   gardenWind43()
   if(!inside5||inside5===Q5&&clock%0.55<dt)reflect4(time)
  }
- frame6();FCStart20.ready('campus');fcLotus20();window.life14?.nextWarm20();requestAnimationFrame(loop5)
+ frame6();frameStats25.sample(time);FCStart20.ready('campus');fcLotus20();window.life14?.nextWarm20();requestAnimationFrame(loop5)
 }
 function enterView7(){
  const hit=/^#view=(\d{1,3})$/.exec(location.hash)
@@ -396,16 +579,66 @@ function enterView7(){
 }
 addEventListener('hashchange',enterView7);enterView7();slideEntry8(p.x,p.z);
 window.life14=(()=>{
-const KEY='fc1.life.v20', by=id=>document.getElementById(id+'14')
+const KEY='fc1.preview25.life.v20', by=id=>document.getElementById(id+'14')
 const body=by('body'),veil=by('veil')
 let locked=false,toastTimer=0,modalClose=null,seat=null,near=null,transport=null
 let saved=true
-const init=()=>({version:14,cash:100,bag:{语文:1,数学:1,英语:1,矿泉水:1},writing:{},books:{},lockers:{},effects:{},exam:[],imports:[],minutes:15*60+10,auto:false,bells:true,days:1,basket:0,goals:0,energy:75,point:null,issued:{}})
+const init=()=>({version:14,cash:100,pocket23:20,bag:{语文:1,数学:1,英语:1,矿泉水:1},writing:{},books:{},lockers:{},effects:{},exam:[],imports:[],minutes:15*60+10,auto:false,bells:true,days:1,basket:0,goals:0,energy:75,point:null,issued:{}})
 let S=init()
 try{
- const raw=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('fc1.life.v19')||localStorage.getItem('fc1.life.v18')||localStorage.getItem('fc1.life.v17')||localStorage.getItem('fc1.life.v16')||localStorage.getItem('fc1.life.v15')||localStorage.getItem('fc1.life.v14'))
+ // On the main site, inherit an existing campus save without writing to the previous version.
+ const raw=JSON.parse(localStorage.getItem(KEY)||localStorage.getItem('fc1.preview25.life.v19')||localStorage.getItem('fc1.preview25.life.v18')||localStorage.getItem('fc1.preview25.life.v17')||localStorage.getItem('fc1.preview25.life.v16')||localStorage.getItem('fc1.preview25.life.v15')||localStorage.getItem('fc1.preview25.life.v14')||
+  localStorage.getItem('fc1.life.v20')||localStorage.getItem('fc1.life.v19')||localStorage.getItem('fc1.life.v18')||localStorage.getItem('fc1.life.v17')||localStorage.getItem('fc1.life.v16')||localStorage.getItem('fc1.life.v15')||localStorage.getItem('fc1.life.v14'))
  if(raw&&raw.version===14)S={...S,...raw}
 }catch{saved=false}
+// Rebase the optional manual bookmark once. No change to grades, inventory, notebook keys or task flags.
+function relocate22(state){
+ if(state.campus22)return
+ state.campus22=true
+ if(!Array.isArray(state.point)||state.point.length!==5||!state.point.every(Number.isFinite))return
+ const [x,y,z,a,t]=state.point,old=feet4.floor
+ let h=y
+ if(x>43.49&&x<46.01&&Math.abs(z+92)<1.45&&y>2.56&&y<4.6)h=linkHeight211()
+ else if(x>=46&&x<=91&&z>=-100.2&&z<=-82.23)h+=Z5.base-.087
+ else if(x>=-43.5&&x<=43.5&&z>=-112&&z<=-81&&y>Q5.base+Q5.H*5+.33){
+  const stop=stops5[x< -41.2?127:z< -100?103:31]
+  state.point=[stop.x,stop.base,stop.z,Math.atan2(stop.tx-stop.x,stop.z-stop.tz),-.045]
+  return
+ }else return
+ try{
+  feet4.floor=h
+  const newY=height4(x,z)
+  if(isFinite(newY)&&Math.abs(newY-h)<.44)state.point=[x,newY,z,a,t]
+  else{
+   const floor=clamp(Math.round((h-Z5.base)/Z5.H),0,Z5.n-1)
+   state.point=[Z5.x,Z5.base+floor*Z5.H,Z5.z,0,-.045]
+  }
+ }finally{feet4.floor=old}
+}
+relocate22(S)
+// A previously saved position on an empty landing may now be inside a desk.
+// Keep valid bookmarks intact, and move only obstructed ones to the same floor.
+function relocate23(state){
+ if(state.campus23)return
+ state.campus23=true
+ if(!Array.isArray(state.point)||state.point.length!==5||!state.point.every(Number.isFinite))return
+ const [x,y,z,a,t]=state.point,old=feet4.floor
+ try{
+  feet4.floor=y
+  const h=height4(x,z)
+  if(isFinite(h)&&Math.abs(h-y)<.24)return
+  const m=study23.find(q=>Math.abs(y-q.b.base-(q.f-1)*q.b.H)<.41&&Math.abs(x-q.b.x)<q.b.mid&&z-q.b.z>1.28&&z-q.b.z<8.21)
+  if(m){state.point=[m.b.x+m.u,m.b.base+(m.f-1)*m.b.H,m.b.z+.19,pi,-.06];return}
+  if(y>1.05)return
+  let target
+  if(z>51.27&&z<61.23&&x>=-50.47&&x<=27.94)target=stops5[pinCard23+(x>9.35?4:3)]
+  if(z< -92.65&&z> -95.65&&Math.abs(x+83.17)<2.28)target=stops5[pinCard23]
+  if(z> -46.86&&z< -33.92&&Math.abs(x+79)<14.71&&frontFloor23(x,z)!=null)target=stops5[pinCard23+5]
+  if(target)state.point=[target.x,target.base,target.z,Math.atan2(target.tx-target.x,target.z-target.tz),-.038]
+ }finally{feet4.floor=old}
+}
+relocate23(S)
+if(!Number.isSafeInteger(S.pocket23)||S.pocket23<0)S.pocket23=0
 // Static dormitory references before 静姝阁 keep their old indices.
 if(S.dormLayout212!==true){
  const start=dorms5.findIndex(m=>m.b===F15),i=S.profile16?.dorm
@@ -418,7 +651,7 @@ if(S.dormLayout212!==true){
 const names=['语文','数学','英语','物理','化学','生物','政治','历史','地理']
 const clockText=()=>String(Math.floor(S.minutes/60)).padStart(2,'0')+':'+String(Math.floor(S.minutes%60)).padStart(2,'0')
 const stamp=()=> '第 '+S.days+' 天　'+clockText()
-const rooms=new Map([...classes5,...dorms5].map(m=>[m.id13,m]))
+const rooms=new Map([...classrooms23,...dorms5].map(m=>[m.id13,m]))
 const notify=(s,t=2350)=>{
  by('status').textContent=s;by('status').hidden=false
  clearTimeout(toastTimer);toastTimer=setTimeout(()=>by('status').hidden=true,t)
@@ -459,11 +692,11 @@ function panel(title,kicker=stamp()){
  finishPond20()
  menu5(false);releaseInput();by('status').hidden=true;veil.hidden=false
  by('kicker').textContent=kicker;by('title').textContent=title
- body.replaceChildren();by('dialog').scrollTop=0;modalClose=null;by('close').focus({preventScroll:true})
+ body.replaceChildren();campusUI.sync();campusUI.layout();by('dialog').scrollTop=0;modalClose=null;by('close').focus({preventScroll:true})
 }
 function close(){
  if(modalClose){const fn=modalClose;modalClose=null;fn();return}
- veil.hidden=true;body.replaceChildren();releaseInput()
+ veil.hidden=true;body.replaceChildren();campusUI.sync();campusUI.layout();releaseInput()
 }
 function editor(title,kicker,key,limit,example,style,commit){
  const label19=key.includes('.desk.')?'放回信封':'保存到本机'
@@ -532,7 +765,7 @@ let lastMinute=-1,nightTarget=0
 const bells={450:'早读',480:'上课',525:'下课',535:'上课',580:'课间操',610:'上课',655:'下课',665:'上课',710:'午餐',810:'下午上课',855:'下课',865:'上课',910:'下课',920:'上课',965:'放学',1110:'晚自习',1260:'晚自习结束'}
 const ease=(a,b,x)=>{const s=clamp((x-a)/(b-a),0,1);return s*s*(3-2*s)}
 function setTime(t,instant=false){
- if(t>=1440){S.days+=Math.floor(t/1440);t%=1440;S.cash+=20}
+ if(t>=1440){const days=Math.floor(t/1440);S.days+=days;S.pocket23+=20*days;t%=1440}
  S.minutes=t
  const h=t/60
  nightTarget=1-ease(5.1,6.6,h)+ease(18.65,19.8,h)
@@ -644,7 +877,7 @@ function marker14(){
   a.fillStyle='#676861';for(let i=0;i<10;i++){a.fillRect(39,175+i*83,423,2)
    ink5(a,(i+1)+'．       [ A ]       [ B ]       [ C ]       [ D ]',212,216+i*83,17,'#424448')}
  }))
- for(const m of classes5){
+ for(const m of classrooms23){
   m.model.traverse(o=>{if(o.material?.name==='粉笔 · 函数图象')m.front14=o})
   stackBooks20(m)
   const pack=group5(m.model)
@@ -661,6 +894,7 @@ function marker14(){
    d.seal.position.set(d.x+.149,.839,d.z-d.side*.119);pack.add(d.seal)
    markPaper20(d.seal)
    d.seal.visible=!!S.writing[env.name]
+   env.visible=d.seal.visible||d.i%11===3||!!S.post20?.[env.name]
    d.envelope20=env
    if(S.post20?.[env.name])postmarkDesk20(m,d)
    face5(papers,d.x-.006,.858,d.z-d.side*.071,.203,.208,sheet,pi/2,-pi/2)
@@ -995,27 +1229,42 @@ function exam211(){
  ].map(([q,options,answer,why])=>({q,subject:'数学',options,answer,why}))
 }
 function admission211(first){
- const root=$('arrival211'),open=$('open211'),paper=$('paper211'),enter=$('enter211')
+ const root=$('arrival211'),open=$('open211'),paper=$('paper211'),enter=$('enter211'),name=$('name24')
  if(location.hash.startsWith('#view=')){campus211.letter=false;return}
  const quick=matchMedia('(prefers-reduced-motion: reduce)').matches
- root.hidden=false
  const rest=Array.from(document.body.children).filter(x=>x!==root&&x.id!=='load'&&!x.inert&&x.tagName!=='SCRIPT')
  rest.forEach(x=>x.inert=true)
- open.focus()
+ root.hidden=false
+ name.value=(!first&&A16.style.name!=='一中校友')?A16.style.name:''
+ name.onfocus=()=>{root.classList.add('writing24');kbd24()}
+ name.onblur=()=>{root.classList.remove('writing24');kbd24()}
+ name.onkeydown=e=>{
+  if(e.isComposing||e.keyCode===229)return
+  if(e.key==='Enter'||e.key==='Escape'){e.preventDefault();name.blur();enter.focus({preventScroll:true})}
+ }
+ open.focus({preventScroll:true})
  open.onclick=()=>{
-  open.disabled=true;open.classList.add('opening')
-  setTimeout(()=>{open.hidden=true;paper.hidden=false;paper.focus()},quick?0:540)
+  if(open.disabled)return
+  open.disabled=true;root.classList.add('opening24')
+  setTimeout(()=>{
+   open.hidden=true;paper.hidden=false;paper.focus({preventScroll:true})
+  },quick?0:890)
  }
  enter.onclick=()=>{
-  enter.disabled=true;root.classList.add('leaving')
+  if(enter.disabled||paper.hidden)return
+  const chosen=name.value.trim().slice(0,14)
+  name.blur();enter.disabled=true;root.classList.add('leaving')
+  if(chosen&&chosen!==A16.style.name){
+   A16.style.name=chosen
+   if(!first){S.profile16.name=chosen;store()}
+  }
   setTimeout(()=>{
    root.hidden=true;campus211.letter=false;releaseInput()
    rest.forEach(x=>x.inert=false)
    if(first)editor16(true)
-  },quick?0:690)
+  },quick?0:615)
  }
 }
-
 let phone211=null
 function call211(d){
  if(!d||dist(d.x,d.z)>2.72||seat||sports.kind||withTray20()||withBasket20())return notify('请空手走近电话机')
@@ -1066,10 +1315,11 @@ function receiver211(g){
  cord211(d,grip.localToWorld(vec(-.027,-.116,0)))
 }
 function drinks211(){
- panel('汽水窗口','学生食堂　/　校园卡 ¥ '+S.cash)
+ panel('汽水窗口','学生食堂　/　饭卡 ¥ '+S.cash)
+ if(S.cash<5)button('饭卡充值',()=>meal23())
  for(let [name,cost,gain] of [['橘子味汽水',3,9],['苹果味汽水',3,9],['花生露',4,13]]){
   button(name,()=>{
-   if(S.cash<cost)return notify('校园卡余额不足')
+   if(S.cash<cost)return notify('饭卡余额不足，请在食堂北门充值')
    S.cash-=cost;S.energy=Math.min(100,S.energy+gain)
    close();play16('喝水',2.16);store(name+'　·　体力 '+S.energy+'　·　余额 ¥ '+S.cash)
   },'¥ '+cost+'　·　体力 +'+gain)
@@ -1084,7 +1334,170 @@ function dry211(){
   close();play16('伸懒腰',1.65);store(out?'把被子收回了寝室':'被子挂好了，记得回来收。')
  })
 }
+// S.cash remains the original stored value accepted by all existing readers.
+function nearReader23(){
+ return !fly5&&!seat&&feet4.floor<1&&p.z<north23.machineZ&&dist(north23.machineX,north23.machineZ)<2.16
+}
+function cardView23(){
+ const c=node('div',null,body)
+ c.style.cssText='position:relative;box-sizing:border-box;margin:6px auto 16px;padding:16px 21px;width:min(100%,294px);background:linear-gradient(122deg,#fff,#f9fbfa 64%,#e9f1f1);border:1px solid #ccd7d4;border-radius:13px;color:#224949;box-shadow:0 5px 14px #18353221;overflow:hidden;text-align:left'
+ node('div','凤 城 一 中　　　学 生 饭 卡',c).style.cssText='font-size:13px;font-weight:700'
+ node('div','¥ '+S.cash.toFixed(2),c).style.cssText='font:600 31px Georgia,serif;padding:15px 0 9px'
+ node('div','校园卡余额',c).style.cssText='font-size:12px;color:#4b696a'
+ node('div','',c).style.cssText='position:absolute;right:21px;bottom:18px;height:20px;width:71px;background:repeating-linear-gradient(to right,#31484c 0 2px,transparent 2px 4px,#31484c 4px 5px,transparent 5px 8px)'
+}
+function meal23(amount=0){
+ const here=nearReader23()
+ panel(here?'饭卡充值处':'我的饭卡','零钱　¥ '+S.pocket23+'　/　'+clockText())
+ cardView23()
+ if(!here){
+  p14('学生食堂北门，静姝阁对面。每天的 20 元补贴放在零钱里，可在蓝顶小屋刷卡转入饭卡。')
+  main('去充值亭',()=>warp5(pinCard23))
+  return
+ }
+ if(!amount){
+  p14('选择存入金额。食堂、汽水窗口和小卖部共用这张白色饭卡。')
+  const line=row()
+  for(const v of [5,10,20])button('¥ '+v,()=>meal23(v),'','',line).disabled=S.pocket23<v
+  if(S.pocket23>0)button('全部存入',()=>meal23(S.pocket23),'¥ '+S.pocket23)
+  else p14('零钱已用完，明天再来吧。')
+  button('去食堂',()=>warp5(5))
+  return
+ }
+ let used=false
+ main('刷卡存入 ¥ '+amount,()=>{
+  if(used||!nearReader23()||!Number.isSafeInteger(amount)||amount<=0||amount>S.pocket23)return
+  if(clock-north23.tap<1.4)return notify('请等读卡器亮起提示灯')
+  used=true;S.pocket23-=amount;S.cash+=amount
+  north23.tap=clock;close();play16('收好物品',1.39)
+  store('刷卡成功　+¥ '+amount+'　·　饭卡余额 ¥ '+S.cash)
+  traySound20()
+ },'存入后余额 ¥ '+(S.cash+amount))
+ button('重选金额',()=>meal23())
+}
+// The three rungs use the same anchors as the poles in brickCourt23.
+// Approach on foot, then drive the torso from the bar and solve both arms in
+// model space. The collision capsule stays on a valid landing point.
+let chin24=null
+function nearBar24(){
+ if(seat||fly5||inside5||sports.kind||!feet4.ground||feet4.floor>.14||p.z<52||p.z>57.35)return
+ let best,r=2.42
+ for(const b of V21.bars24){
+  const d=dist(b.x,b.z)
+  if(d<r&&Math.abs(p.x-b.x)<1.19){best=b;r=d}
+ }
+ return best
+}
+function mount24(b){
+ if(chin24||!b||!nearBar24()||dist(b.x,b.z)>2.45||Math.abs(p.x-b.x)>1.19||paused5()||!hud5||A16.back||E15.photo||film.play)return
+ const sign=p.z>=b.z?1:-1,goal=vec(b.x,.064,b.z+sign*.264)
+ const walk=clamp(p.distanceTo(goal)/2.4,.16,1.02)
+ releaseInput();resetActor16()
+ chin24={b,sign,orbit:yaw5,pitch:pitch5,goal,walk,start:p.clone(),yaw:sign>0?0:pi,t:0,count:0,lift:0,pull:null,down:null,queued:false}
+ document.body.classList.add('onBar24')
+ play16('抓杠',0);after(1)
+}
+function pull24(){
+ const q=chin24
+ if(!q||q.down!=null||q.pull!=null)return
+ if(q.t<q.walk+.5){q.queued=true;return}
+ q.pull=0;play16('引体向上',0);after(1)
+}
+function drop24(){
+ const q=chin24
+ if(!q||q.down!=null)return
+ if(q.t<q.walk+.44){stopBar24();return}
+ q.down=0;q.last=q.lift;q.pull=null;play16('落地',0);after(1)
+}
+function stopBar24(){
+ const q=chin24
+ if(!q)return
+ chin24=null;document.body.classList.remove('onBar24')
+ const rig=A16.model.rig16
+ for(const [i,limb] of rig.data.limbs.entries())rig.joints[i].elbow.geometry=limb.forearm
+ rig.feet20=null;A16.action='';A16.last.copy(p);releaseInput()
+ emit('posture','self','站立');timer=0
+}
+function stepBar24(dt){
+ const q=chin24
+ if(!q)return
+ q.t+=dt
+ if(q.t<q.walk+dt){
+  p.copy(q.start).lerp(q.goal,ease16(q.t/q.walk));feet4.floor=p.y
+ }
+ if(q.down!=null){
+  q.down+=dt
+  q.lift=q.last*(1-ease16(q.down/.29))
+  if(q.down>=.72){stopBar24();notify('本组完成 '+q.count+' 次引体向上');after(1)}
+  return
+ }
+ if(q.t<q.walk+.5)return
+ if(q.queued){q.queued=false;pull24()}
+ if(q.pull!=null){
+  q.pull+=dt
+  q.lift=ease16(q.pull/.62)*(1-ease16((q.pull-.78)/.78))
+  if(q.pull>=1.56){
+   q.count++;q.pull=null;q.lift=0;play16('悬挂',0);after(1)
+  }
+ }else if(A16.action!=='悬挂'){play16('悬挂',0);after(1)}
+}
+// A small, shared grip mesh per arm. Bend only the palm and fingers around
+// the 48 mm bar. Keep the neutral forearm and the student's other gestures intact.
+function gripBar24(g,i,k){
+ const r=g.rig16,{arm,elbow}=r.joints[i],hand=r.data.limbs[i]
+ const shape=hand.bar24??=hand.forearm.clone(),src=hand.forearm.attributes.position,dst=shape.attributes.position
+ const iq=arm.quaternion.clone().multiply(elbow.quaternion).inverse()
+ const v=vec(0,0,0)
+ for(let j=hand.firstHand;j<dst.count;j++){
+  const x=src.getX(j),y=src.getY(j),z=src.getZ(j),u=clamp((-y-.285)/.134,0,1)
+  const f=ease16((-y-.266)/.056)*k,theta=-1.08+u*3.61,rad=.037+x*(i?1:-1)*.57
+  v.set(z,rad*sin(theta),rad*cos(theta)).applyQuaternion(iq)
+  dst.setXYZ(j,x+(v.x-x)*f,y+(v.y-.351-y)*f,z+(v.z-z)*f)
+ }
+ dst.needsUpdate=true;elbow.geometry=shape
+}
+function hangPose24(g,base){
+ const q=chin24,{b,sign,walk,t,lift}=q,u=t-walk,d=q.down??0,r=g.rig16,h=g.scale.y
+ const jump=ease16((u-.068)/.349),release=ease16((d-.175)/.32)
+ const k=jump*(1-release),grip=ease16((u+.134)/.556)*(1-ease16((d-.13)/.365))
+ const sway=.028*sin(3.18*u)*(1-lift)
+ const crouch=.092*sin(pi*clamp((u+.072)/.31,0,1))+.121*sin(pi*clamp((d-.377)/.339,0,1))
+ const shoulder=1.377,reach=.618+.003*sin(2.6*u)-.549*lift
+ const rise=b.y-(shoulder+reach)*h-base.y
+ const y=rise*k-crouch
+ const yaw=turn16(A16.yaw,q.yaw,ease16((u+.24)/.238))
+ g.rotation.y=-yaw
+ g.position.y=base.y+y
+ g.position.z=base.z+(b.z+sign*(.124+.077*lift+sway)-base.z)*k
+ r.head.rotation.x+=(.242-.127*lift)*grip
+ r.body.rotation.x+=.032*lift-.28*crouch
+ r.pack.rotation.x=-.043*k*sin(u*3.18)
+ // Fold the knees enough to clear the paving even for the tallest avatar on the low rung.
+ const fold=Math.acos(clamp(1-(Math.max(0,-y)+.057*k)/(.842*h),.08,1))
+ for(let i=0;i<2;i++){
+  const {arm,leg,calf,foot}=r.joints[i],side=i?1:-1
+  const tilt=.163*k+.04*k*sin(3.18*u-.58)+side*.021*k
+  leg.rotation.x+=fold-tilt;calf.rotation.x-=2*fold
+  foot.rotation.x+=fold+tilt-.35*k
+  if(grip>0){
+   const goal=vec(side*.295,(b.y-g.position.y)/h,-(g.position.z-b.z)*sign/g.scale.z)
+   arm.position.y+=(shoulder-arm.position.y)*grip
+   reach20(g,i,goal,grip)
+   if(grip>.5)gripBar24(g,i,(grip-.5)*2)
+  }
+ }
+}
+function barLens24(){
+ const q=chin24,{b,sign}=q,t=ease16(q.t/.47)*(1-ease16(((q.down??0)-.33)/.39))
+ const old=cam.quaternion.clone(),angle=.53+clamp(yaw5-q.orbit,-.82,.82)
+ const distance=innerWidth<innerHeight?2.57:2.99
+ cam.position.lerp(vec(b.x+sign*distance*sin(angle),1.34+clamp(pitch5-q.pitch,-.49,.65),b.z-sign*distance*cos(angle)),t)
+ cam.lookAt(vec(b.x,b.y*.56+.167*q.lift,b.z))
+ cam.quaternion.slerp(old,1-t)
+}
 function nearby211(){
+ const bar=nearBar24();if(bar)return ['单杠 · 抓杠',()=>mount24(bar)]
+ if(nearReader23())return ['白色饭卡 · 刷卡存钱',()=>meal23()]
  if(seat||fly5)return
  const d=campus211.phones.find(d=>p.x>d.x&&dist(d.x,d.z)<2.564)
  if(d)return [d.place+' · 打电话',()=>call211(d)]
@@ -1708,8 +2121,11 @@ by('ball').onclick=()=>{
  if(sports.kind==='foot'&&practice20?.step<6)pointPractice20()
  else recall()
 }
-by('shoot').onpointerdown=e=>{e.preventDefault();by('shoot').setPointerCapture(e.pointerId);startCharge()}
-by('shoot').onpointerup=()=>shoot()
+by('shoot').onpointerdown=e=>{
+ if(paused5()||fingers24.shot!=null)return
+ e.preventDefault();fingers24.shot=e.pointerId;by('shoot').setPointerCapture?.(e.pointerId);startCharge()
+}
+by('shoot').onpointerup=e=>{if(e.pointerId===fingers24.shot){fingers24.shot=null;shoot()}}
 by('shoot').onpointercancel=()=>{if(rally212)rally212.charge=null;if(glide20)glide20.charge=null;sports.charge=null}
 addEventListener('keyup',e=>{if(e.code==='KeyJ')shoot()})
 addEventListener('blur',()=>{if(rally212)rally212.charge=null;if(glide20)glide20.charge=null;sports.charge=null})
@@ -1850,7 +2266,7 @@ function dormPanel(m){
 }
 const products={'矿泉水':[2,6],'酸奶':[4,12],'面包':[5,18],'苹果':[3,10],'三明治':[8,25]}
 function purchase(k,c,energy){
- if(S.cash<c)return notify('校园卡余额不足。校园时间每过一天补贴 20 元。')
+ if(S.cash<c)return notify('校园卡余额不足。请去食堂北门刷卡充值。')
  play16(energy?'吃饭':'收好物品',2.8);S.cash-=c
  if(energy)S.energy=Math.min(100,S.energy+energy)
  else bookCount(k,1)
@@ -1901,7 +2317,7 @@ function bag(){
   button('教材去向',bookList19,Object.keys(S.loans19||{}).length?'待归还 · '+Object.keys(S.loans19).join('、'):'查看存放位置')
  button('我的班级和寝室',return16);const items=Object.entries(S.bag)
  if(!items.length)p14('书包空了，去小卖部逛逛吧。')
- for(const [k,n] of items)button(k+'　× '+n,()=>{
+ for(const [k,n] of items)if(!snackItem25(k))button(k+'　× '+n,()=>{
   if(products[k]){play16([0,1,2,6].includes(stationeryIndex20(k))?'喝水':'吃东西',2.5);S.energy=Math.min(100,S.energy+products[k][1]);bookCount(k,-1);bag();store('体力 '+S.energy)}
   else if(stockKind20(stationeryIndex20(k))===1)writingItem20(k)
   else if(here13()?.kind==='class')seatPanel(here13())
@@ -1936,14 +2352,14 @@ function bag(){
  })
  button('导出本地存档',()=>{
   const a=node('a',null,body)
-  a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='FC1-V21-'+Date.now()+'.json';a.click()
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='FC1-V25.3-'+Date.now()+'.json';a.click()
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2400)
  },'包含个人信件')
  button('恢复备份',restorePanel)
  p14(saved?'活动自动存到当前浏览器。清除浏览器数据或移动游戏文件可能导致存档不可见，建议先导出。':'当前浏览器无法保存，请在关闭前导出备份。')
 }
 function restorePanel(){
- panel('恢复本地存档','支持 V14 至 V21 的个人存档')
+ panel('恢复本地存档','支持 V14 至 V25 的个人存档')
  p14('导入会替换当前进度和信件。先在书包里导出一份备份。')
  const f=node('input');f.type='file';f.accept='.json'
  main('确认替换并重新进入',async()=>{
@@ -2480,6 +2896,7 @@ function aim19(x=innerWidth*.5,y=innerHeight*.5){
 }
 function updateAim19(){
  focus19.hidden=true
+ if(chin24)return
  if(!hud5||paused5()||!veil.hidden||fly5||sports.kind||faucet19||chore20||latched20||fitUse20||shopping20.run||serving20.run||lift20.lock||film.photo||film.play||E15.photo||pool20.action||glide20)return
  const q=aim19()
  if(!q||q.r>(q.kind==='board'?8:4.87))return
@@ -2492,7 +2909,7 @@ focus19.addEventListener('click',e=>{e.stopPropagation();aim19()?.fn()})
 
 // Take one camera-space snapshot on demand. No mesh picking loop or HUD cost while closed.
 const markers19=node('div',null,document.body)
-markers19.id='markers19';markers19.hidden=true
+markers19.id='markers19';markers19.hidden=true;campusUI.markers(markers19)
 const inspect19=button('看物件',showMarkers19,'','',document.body)
 inspect19.id='inspect19'
 inspect19.prepend(Object.assign(document.createElement('kbd'),{textContent:'L'}))
@@ -2650,7 +3067,7 @@ function bookList19(){
  button('返回书包',bag)
 }
 
-const liftFloor20=['大厅 · 印刷室 · 教导主任室','龙虎榜 · 学生发展处','教务主任处','政教处','年级办公室','会议室 · 教师办公室','图书馆 · 教研室 · 西窗']
+const liftFloor20=['大厅 · 印刷室 · 教导主任室','龙虎榜 · 学生发展处','教务主任处','政教处','年级办公室','会议室 · 教研室 · 西窗']
 function inCar20(){
  const L=lift20
  return !fly5&&Math.abs(p.x-L.x)<1.27&&p.z<=L.z+.026&&p.z>L.z-2.69
@@ -2685,24 +3102,24 @@ function liftMenu20(f){
  const inside=inCar20(),at=L.floor===f&&L.open>.92
  panel('启凤楼 · 客梯',f+' 楼　/　'+(inside?'轿厢内':at?'门已开启':'电梯停在 '+L.floor+' 楼'))
  const list=node('div',null,body,'liftList20')
- for(let i=7;i>=1;i--){
-  const selected=i===f,tag=selected?'在此层':'' 
+ for(let i=Q5.n;i>=1;i--){
+  const selected=i===f,tag=selected?'在此层':''
   let b=button(i+' 楼',()=>ride20(f,i,true),liftFloor20[i-1],selected?'primary':'',list)
   if(selected)node('span',inside?'出梯':'当前楼层',b)
   if(!inside&&selected)b.disabled=true
  }
- if(f===7&&!inside)button('七楼以西',westWindow20,'走廊尽头 · 拍落日')
+ if(f===Q5.n&&!inside)button('六楼以西',westWindow20,'走廊尽头 · 拍落日')
  if(!inside)button(at?'走进电梯':'只呼梯，自己走进去',()=>ride20(f,at?-1:0,false),'也可直接点楼层乘梯')
  else button('留在轿厢',close,'走向门外即可离开')
 }
 function showCar20(L,dir=''){
- const n=clamp(Math.round(L.pos),1,7)
+ const n=clamp(Math.round(L.pos),1,Q5.n)
  if(dir+n!==L.screenKey){
   L.screenKey=dir+n
   for(let screen of L.screens)screen.material=levelPlate20(n,dir)
  }
  L.car.position.y=(L.pos-1)*Q5.H;sync13(L.car)
- for(let i=0;i<7;i++)for(const [k,o] of L.land[i].entries()){
+ for(let i=0;i<L.land.length;i++)for(const [k,o] of L.land[i].entries()){
   const x=(k?1:-1)*(.335+(L.floor===i+1?L.open*.685:0))
   if(x!==o.position.x){o.position.x=x;sync13(o)}
  }
@@ -2717,7 +3134,7 @@ function showCar20(L,dir=''){
 function cancelLift20(manual=false){
  const L=lift20
  if(!L.lock&&!manual)return
- const f=clamp(Math.round(L.aboard?L.pos:L.origin||L.floor),1,7)
+ const f=clamp(Math.round(L.aboard?L.pos:L.origin||L.floor),1,Q5.n)
  if(L.aboard||inCar20()||manual){
   p.set(L.x,Q5.base+Q5.H*(f-1),L.z+.877);yaw5=pi;pitch5=-.024;eye5=p.y+1.6
  }
@@ -2727,7 +3144,7 @@ function cancelLift20(manual=false){
 }
 function ride20(f,target,autoLeave){
  const L=lift20
- if(L.lock||!liftNear20()&&dist(L.x,L.z)>3.522||f<1||f>7||target>7||target< -1||seat)return
+ if(L.lock||!liftNear20()&&dist(L.x,L.z)>3.522||f<1||f>Q5.n||target>Q5.n||target< -1||seat)return
  if(!feet4.ground)return notify('站稳后再乘梯')
  close();releaseInput();hideMarkers19()
  L.lock=true;L.origin=f;L.stop=target>0?target:f;L.aboard=inCar20();L.queue=[]
@@ -2812,7 +3229,7 @@ let washing20=null,hygiene20='clean',recentBath20=null
 const movingWC20=new Set()
 function bathLocal20(m){
  const [x,z]=m.b.local(p.x,p.z)
- return {x:x-m.x,r:z-m.b.cH}
+ return {x:x-m.x,r:z-threshold19(m)}
 }
 function nearStall20(m){
  const {x,r}=bathLocal20(m)
@@ -3369,13 +3786,18 @@ function setupRoom20(m){
 }
 function setBoard20(m,force=false){
  const u=unit20(m),key=u.name+'|'+u.index+'|'+S.days+'|'+period20()
- if(!force&&boardCache20.get(m)===key)return
+ if(!force&&boardCache20.get(m)===key&&campusResources.touch(m))return
  boardCache20.delete(m)
  replaceTexture(m.front14,painted(2048,512,a=>lessonDrawing20(a,m,u)))
  boardCache20.set(m,key)
+ const paintedBoard=m.front14.material
+ campusResources.keep(m,'board',()=>{
+  if(m.front14.material===paintedBoard)replaceTexture(m.front14,null)
+  boardCache20.delete(m)
+ })
  while(boardCache20.size>(mobile?3:6)){
   const old=boardCache20.keys().next().value
-  replaceTexture(old.front14,null);boardCache20.delete(old)
+  campusResources.release(old)
  }
 }
 let lastRoom20=null,lastPeriod20=''
@@ -3387,10 +3809,11 @@ function prepareRoom20(){
  const m=here13()
  if(m?.kind==='class'){
   hands20()
+  m.detailTable20?.()
   const t=S.days+'.'+period20()
   if(lastRoom20!==m||t!==lastPeriod20||!boardCache20.has(m)){
    lastRoom20=m;lastPeriod20=t;setBoard20(m)
-  }
+  }else campusResources.touch(m)
  }else{
   // Include the room presently seen through an open doorway.
   const b=inside5,[x,z]=b.local(p.x,p.z)
@@ -3399,7 +3822,7 @@ function prepareRoom20(){
    if(c.kind!=='class'||!c.effects13.open)continue
    const dz=threshold19(c)-c.face*z
    if(dz>=0&&dz<2.98&&Math.abs(x-(c.x+c.face*c.u))<1.683){
-    if(!boardCache20.has(c))setBoard20(c)
+    if(!campusResources.touch(c))setBoard20(c)
     break
    }
   }
@@ -3618,7 +4041,7 @@ function notePrint20(i){
  },true)
 }
 function tableArt20(m){
- const material=tex5('班级课程表20'+m.id13,512,512,(a,W,H)=>{
+ const key='班级课程表20'+m.id13,draw=(a,W,H)=>{
   a.fillStyle='#fbf5e4';a.fillRect(0,0,W,H);a.fillStyle='#30594c';a.fillRect(0,0,W,84)
   ink5(a,m.label+'   /   课程表',256,43,36,'#fff6e5',466)
   for(let [j,c] of ['节次','周一','周二','周三','周四','周五'].entries())ink5(a,c,52+82*j,111,24,'#32594c',72)
@@ -3627,7 +4050,9 @@ function tableArt20(m){
    a.fillStyle=j%2?'#f0ebd6':'#e2eadd';a.fillRect(13,y,486,44)
    for(let k=-1;k<5;k++)ink5(a,k===-1?timeLabel20(periodTimes20[j]):schoolSubject20(m,k,j),52+(k+1)*82,y+24,k<0?19:25,'#264638',70)
   }
- })
+ }
+ const material=tex5(key,512,512,draw)
+ m.detailTable20=()=>campusResources.timetable(key,material.map,draw)
  return material
 }
 function writeRear20(m){
@@ -4030,7 +4455,7 @@ function catalog20(m,available=names){
  }
  if(!available.length)p14('书包里没有课本。可以从办公室或图书馆借一本。')
  if(m&&['library','office','lift'].includes(m.kind))button('借阅与归还',()=>checkout19(m),m.label)
- else button('去阅览区',()=>warp5(122),'启凤楼七楼')
+ else button('去图书馆',()=>warp5(123),'致远楼六楼')
 }
 function tableOfContents20(s,m){
  panel(s+' · 校本选读','目 录　/　'+course20[s].length+' 讲')
@@ -4989,7 +5414,7 @@ function duty20(){
 }
 function refreshDuty20(m=null){
  const d=duty20();dutyDay20=d.day
- for(const c of m?[m]:classes5){
+ for(const c of m?[m]:classrooms23){
   const mask=d.done[c.id13]||0
   for(let i=0;i<3;i++){
    c.tools20[i].visible=!(d.home===c.id13&&d.gear===i)
@@ -5004,7 +5429,7 @@ function setupDuty20(){
  // Tools belong to the live session. Clear only the old carry state, including imported V20 saves.
  const d=duty20()
  if(d.gear!==-1||d.wet||d.home!=null){d.gear=-1;d.home=null;d.wet=false;store()}
- for(const c of classes5)dutyCorner20(c)
+ for(const c of classrooms23)dutyCorner20(c)
  for(const m of rooms19)if(m.kind==='water')washMop20(m)
  refreshDuty20()
 }
@@ -5603,10 +6028,14 @@ function waterPass20(){
  if(wintertime||distance>23.1||cam.position.y>19||!F.scene)return
  if(!F.rt){
   const n=mobile||window.low4?512:1024
-  F.rt=new T.WebGLRenderTarget(n,n,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,format:T.RGBAFormat,stencilBuffer:false})
+  F.rt=campusResources.target(n,n,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,format:T.RGBAFormat,stencilBuffer:false})
   F.rt.texture.generateMipmaps=false
   L.koi20.value=F.rt.texture
- }
+  const rt=F.rt
+  campusResources.keep(rt,'target',()=>{
+   L.koi20.value=null;L.koiFull20.value=0;F.rt=null;F.tick=-1;rt.dispose()
+  })
+ }else campusResources.touch(F.rt)
  L.koiFull20.value=1-ease16((distance-12.33)/10.64)
  if(clock-F.tick<(mode13<=1?.064:.029)&&clock>=F.tick)return
  F.tick=clock
@@ -6132,6 +6561,7 @@ function resetStudy20(){
  const d=t.d
  for(const o of [d.openPage20,d.stack20,d.book,d.envelope20,t.m.papers14.children[d.i],d.slip20])if(o)o.visible=true
  d.seal.visible=!!S.writing[deskKey(t.m,d)]
+ d.envelope20.visible=d.seal.visible||d.i%11===3||!!S.post20?.[d.envelope20.name]
  if(t.mode==='拆信'){
   const a=deskStage20.article.map.image.getContext('2d')
   a.clearRect(0,0,748,1024);deskStage20.article.map.needsUpdate=true
@@ -6650,8 +7080,8 @@ function tickHandle20(dt){
   }
  }
  const press=ease16((a.t-.283)/.119)*(1-ease16((a.t-.541)/.178))
- m.lever20.rotation.z=-.32*press;sync13(m.lever20)
- const point=m.lever20.localToWorld(vec(.079,.004,a.side*.089))
+ m.lever20.rotation.z=m.kind==='class'?0:-.32*press;sync13(m.lever20)
+ const point=m.lever20.localToWorld(m.kind==='class'?vec(0,.099,a.side*.108):vec(.079,.004,a.side*.089))
  a.point=point
  a.grip=ease16((a.t-.061)/.321)*(1-ease16((k-(a.inside?.061:.254))/(a.inside?.163:.207)))
  const direct=Math.atan2(point.x-p.x,p.z-point.z)
@@ -6679,7 +7109,7 @@ const pinStory20=[
  {title:'风的回音',short:'祈福树',clue:'红绳尽头，风路过时会动。',where:'小花园的祈福树',line:'那年写在木牌上的话，只有风和树知道。',detail:'寻找挂着丝带的风铃，留下一句愿望，亲手把它系在树枝上。',stop:18,ink:'#a74632'},
  {title:'夹在书里',short:'图书馆',clue:'合上的书里，也有一整个秋天。',where:'图书馆的阅览桌',line:'借来的书要归还，读过的下午可以留下。',detail:'在阅览桌找出四枚银杏叶，按页码复原手写的短诗，盖下藏书章。',stop:123,ink:'#9a4d29'},
  {title:'越过白线',short:'操场',clue:'一张折了两次的草稿纸也有翅膀。',where:'操场中圈',line:'那天最远的一架纸飞机，刚好飞过了下课铃。',detail:'在操场折一架纸飞机，调整角度和力度，迎着风越过第一条距离线。',stop:68,ink:'#21588a'},
- {title:'晚霞自习',short:'启凤楼',clue:'去离云最近的那层楼，等天边变成橘色。',where:'启凤楼七层西窗',line:'太阳落山的时间，正好够写完最后一道题。',detail:'从启凤楼一层右手边坐电梯到七层，到西窗把落日装进取景框。',stop:119,ink:'#824255'},
+ {title:'晚霞自习',short:'启凤楼',clue:'去离云最近的那层楼，等天边变成橘色。',where:'启凤楼六层西窗',line:'太阳落山的时间，正好够写完最后一道题。',detail:'从启凤楼一层右手边坐电梯到六层，到西窗把落日装进取景框。',stop:119,ink:'#824255'},
  {title:'二十年后',short:'教室',clue:'课桌上的信封，收件人和寄件人同名。',where:'自己的班级',line:'等你读到这里，再说一次今天过得怎么样。',detail:'在任意教室选一张课桌，写给二十年后的自己，给信封盖时间邮戳。信始终留在本地。',stop:3,ink:'#284868'}
 ]
 function validPins20(d,plain){
@@ -7579,10 +8009,10 @@ function westWindow20(){
  notify('西窗的小相机　·　按 E 或点窗台')
 }
 function nearWest20(){
- return !fly5&&!seat&&inside5===Q5&&Math.abs(feet4.floor-Q5.base-Q5.H*6)<.18&&Math.abs(p.z+92)<1.164&&p.x< -41.24
+ return !fly5&&!seat&&inside5===Q5&&Math.abs(feet4.floor-Q5.base-Q5.H*5)<.18&&Math.abs(p.z+92)<1.164&&p.x< -41.24
 }
 function westMenu20(){
- panel('七楼以西','启凤楼　/　西窗　·　摄影社')
+ panel('六楼以西','启凤楼　/　西窗　·　摄影社')
  p14('窗台上留着一部相机。把太阳移进左上方的圆圈，试着等山尖亮起来。')
  main('举起相机',()=>openWest20(1),'暂借一场晴朗的晚霞，收起时回到现在')
  const r=row()
@@ -7623,7 +8053,7 @@ function westWorld20(){
  t.tag.textContent=twilight20[t.hour][0]+'　/　'+timeLabel20(twilight20[t.hour][1])+'　·　'+(t.short?'3 ∶ 4':'16 ∶ 9')
 }
 function positionWest20(){
- cam.position.set(-42.974,Q5.base+Q5.H*6+1.574,-91.826)
+ cam.position.set(-42.974,Q5.base+Q5.H*5+1.574,-91.826)
  cam.lookAt(vec(sin(yaw5),Math.tan(pitch5),-cos(yaw5)).add(cam.position))
  cam.updateMatrixWorld(true)
  sky.position.copy(cam.position)
@@ -7663,7 +8093,7 @@ function openWest20(hour){
  element.setAttribute('aria-label','落日取景框')
  const mat=node('div',null,element,'mat'),ring=node('div',null,mat,'target'),tag=node('div',null,mat,'tag')
  const top=node('div',null,element,'dock'),bottom=node('div',null,element,'dock bottom')
- node('strong','七 楼 以 西',top)
+ node('strong','六 楼 以 西',top)
  const guide=node('span','',top,'guide')
  guide.setAttribute('aria-live','polite')
  newShutter20(top,'收起',closeWest20)
@@ -7695,7 +8125,7 @@ function closeWest20(){
  resize();camera5(0);update13();timer=0
 }
 function westAlbum20(image){
- panel('七楼以西','摄影社　/　'+image.time+'　·　'+image.width+' × '+image.height)
+ panel('六楼以西','摄影社　/　'+image.time+'　·　'+image.width+' × '+image.height)
  const img=node('img',null,body,'printWest20')
  img.src=image.url;img.alt='刚刚在走廊西窗拍下的晚霞与远山'
  const r=row()
@@ -7758,7 +8188,7 @@ window.addEventListener('keyup',e=>{
 
 const specialStamps20=[
  {n:'荷池',c:'#155c53',tag:'荷塘初夏',scene:0},
- {n:'山影',c:'#a14536',tag:'七楼晚霞',scene:4},
+ {n:'山影',c:'#a14536',tag:'六楼晚霞',scene:4},
  {n:'纸鸢',c:'#205387',tag:'操场的风',scene:3}
 ]
 function datePaper20(){
@@ -7938,6 +8368,7 @@ function postmarkDesk20(m,d){
  d.seal.position.set(d.x+(k?.166:.149),.839,d.z-d.side*.119-(k?.057:0))
  sync13(d.seal)
  d.seal.visible=!!S.writing[env.name]&&!(activeStudy20?.d===d)
+ env.visible=(d.seal.visible||d.i%11===3||!!S.post20?.[env.name])&&activeStudy20?.d!==d
 }
 function envelopeArt20(k,sealed=false,width=1120){
  const c=document.createElement('canvas');c.width=width;c.height=Math.round(width*4/7)
@@ -8241,7 +8672,7 @@ function leafArt20(a,W,H,found,order,seal=false){
  for(let [u,c] of [[0,'#e2cf9f'],[.05,'#fdf2d9'],[.393,'#f9efd1'],[.5,'#beac83'],[.539,'#f9ecc5'],[.895,'#fffae9'],[1,'#e5cfa3']])paper.addColorStop(u,c)
  a.fillStyle=paper;a.fillRect(37,31,1005,568)
  ink5(a,'拾 叶 册',286,107,48,ink,411,kai,600)
- ink5(a,'凤 城 一 中     /     七 层 书 架',288,161,22,'#785e3e',440,kai)
+ ink5(a,'凤 城 一 中     /     六 层 书 架',288,161,22,'#785e3e',440,kai)
  ink5(a,'秋 日 四 行',789,118,39,'#954736',340,kai)
  for(let i=0;i<4;i++){
   const x=177+i%2*208,y=288+165*Math.floor(i/2),col=found&1<<i
@@ -8272,7 +8703,7 @@ function leafLoc20(j){
 }
 function buildLeaves20(){
  const artwork=painted(256,256,a=>{gingko20(a,125,143,1.53,.122,'#ffdd46')},true)
- for(let m of Q5.rooms.flat().filter(q=>q.kind==='library')){
+ for(let m of Z5.rooms[5].filter(q=>q.kind==='library')){
   m.tokens20=leafSites20.map(({side},i)=>{
    const {x,y,z}=leafLoc20(i)
    const q=face5(m.model,x,y,z,.211,.231,artwork,side*pi*.5)
@@ -8289,7 +8720,7 @@ function leafPressArt20(){
  return tex5('拾叶册'+(S.pressLeaf20||0)+seal,512,256,(a,w,h)=>leafArt20(a,w,h,S.pressLeaf20||0,seal?[1,3,2,0]:[],seal))
 }
 function updateLeafScene20(){
- for(const m of Q5.rooms[6]){
+ for(const m of Z5.rooms[5]){
   if(!m.tokens20)continue
   m.tokens20.forEach((o,j)=>o.visible=!((S.pressLeaf20||0)&1<<j))
   m.openBook20.material=leafPressArt20();markPaper20(m.openBook20)
@@ -10134,7 +10565,7 @@ function cafeFixture20(q){
  const sign=unique('serviceLabel20.'+i,()=>painted(256,133,(a,w,h)=>{
   a.fillStyle='#213635';a.fillRect(0,0,w,h)
   ink5(a,ret?'分类归还':menuMeal20[i][3],w*.5,42,33,'#f0f3db',231)
-  ink5(a,ret?'碗盘 / 汤匙':'校园卡　¥ '+menuMeal20[i][1],w*.5,99,39,'#ffda86',232)
+  ink5(a,ret?'碗盘 / 汤匙':'饭卡　¥ '+menuMeal20[i][1],w*.5,99,39,'#ffda86',232)
  }))
  face5(g,.411,1.766,-L*.38,.437,.239,sign,pi/2)
 }
@@ -10145,11 +10576,20 @@ function serviceHall20(){
   const back=group5(o,0,0,-b.d/2+.249)
   const size=gym?10.545:5.138
   batch5(back,()=>{
-   box(0,2.523,0,size+.122,gym?1.177:.926,.068,0xd1bb90)
-   box(0,1.12,0,b.w-.548,.054,.063,0x766147)
-   box(0,.552,-.016,b.w-.61,1.094,.053,0xb3cbbf)
+   box(0,gym?3.164:2.523,0,size+.122,gym?.953:.926,.068,0xd1bb90)
+   if(gym){
+    const end=b.w/2-.303
+    for(const s of wings5){
+     const mid=s*(end+1.416)/2
+     box(mid,1.12,0,end-1.416,.054,.063,0x766147)
+     box(mid,.552,-.016,end-1.416,1.094,.053,0xb3cbbf)
+    }
+   }else{
+    box(0,1.12,0,b.w-.548,.054,.063,0x766147)
+    box(0,.552,-.016,b.w-.61,1.094,.053,0xb3cbbf)
+   }
   })
-  face5(back,0,2.524,.04,size,gym?1.098:.852,cafeHeader20(b,'#a9402a',gym?'谁 知 盘 中 餐　　粒 粒 皆 辛 苦':'一粥一饭　当思来处不易',gym?1280:844))
+  face5(back,0,gym?3.164:2.524,.04,size,gym?.886:.852,cafeHeader20(b,'#a9402a',gym?'谁 知 盘 中 餐　　粒 粒 皆 辛 苦':'一粥一饭　当思来处不易',gym?1280:844))
   if(gym){
    for(let [j,w] of [[16.753,'取 餐 区　←'],[10.73,'用 餐 区　→'],[-5.13,'光 盘 行 动']]){
     const g=group5(o,-4.781,2.901,j)
@@ -10632,7 +11072,7 @@ function tasteBook20(){
 function canteen(b){
  if(serving20.run)return stopDining20()
  const tray=S.tray20,title=b===T5?'教师食堂':'学生食堂'
- panel(title,'校园卡　¥ '+S.cash+'　/　体力 '+S.energy)
+ panel(title,'饭卡　¥ '+S.cash+'　/　体力 '+S.energy)
  if(tray){
   dinerTile20(tray,b)
   if(tray.n===4)main('送回餐盘',()=>chooseCounter20(b,5),'自动走到回收处')
@@ -10663,7 +11103,7 @@ function canteen(b){
 function windowOrder20(b,q=null){
  if(S.tray20)return canteen(b)
  const k=q?plateIndex20(q):-1
- panel(q?(q.j+1)+' 号窗口':'今天吃点什么','校园卡　¥ '+S.cash+'　/　'+clockText())
+ panel(q?(q.j+1)+' 号窗口':'今天吃点什么','饭卡　¥ '+S.cash+'　/　'+clockText())
  const breakfast=S.minutes<10*60,order=breakfast?[0,4,1,2,3]:[2,3,1,0,4]
  const g=node('div',null,body,'mealOrder20')
  for(let i of order){
@@ -10678,11 +11118,12 @@ function windowOrder20(b,q=null){
  }
  if(q&&k===5)p14('这里回收用完的餐具。要买饭，可以到旁边的窗口。')
  else p14('选好后会走到窗口，端起餐盘才扣款。途中可以用移动键或轻点画面停下。')
- if(S.cash<4)p14('校园卡余额不足，校园时间每过一天会补贴 20 元。')
+ if(S.cash<15)button('饭卡充值',()=>meal23(),'静姝阁对面 · 食堂北门')
  if(q)button('看其他窗口',()=>windowOrder20(b))
  else button('返回食堂',()=>canteen(b))
 }
 function cafeBag20(){
+ button('白色饭卡',()=>meal23(),'余额 ¥ '+S.cash+'　/　零钱 ¥ '+S.pocket23)
  if(S.tray20){
   const t=S.tray20
   button(plateSummary20(null),()=>{
@@ -10874,7 +11315,7 @@ function smallStudy20(id,source,view,width=232,height=161){
  const n=document.createElement('canvas');n.width=width;n.height=height;n.ariaHidden=true
  const c=n.getContext('2d'),w=new T.Scene()
  const eye=new T.OrthographicCamera(-.5,.5,.5*height/width,-.5*height/width,.01,6)
- const rt=new T.WebGLRenderTarget(width,height,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,stencilBuffer:false,format:T.RGBAFormat})
+ const rt=campusResources.target(width,height,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,stencilBuffer:false,format:T.RGBAFormat})
  const prior=renderer.getRenderTarget(),clear=renderer.getClearColor().clone(),alpha=renderer.getClearAlpha()
  const ori=renderer.shadowMap.needsUpdate
  try{
@@ -11020,7 +11461,7 @@ function marketWay20(g){
   marketSign20(sign,0,0,-.048,pi,w,w*.269,name,col,sub)
  }
  board(0,2.825,-1.39,2.713,'自 助 结 账','#216459','请使用校园卡')
- for(let i of [-1,1])board(i*4.972,2.841,2.321,2.493,i<0?'食 品 饮 料':'教 材 文 具',i<0?'#a44e2d':'#30576f',i<0?'面包 · 水果 · 冰柜':'课本 · 笔记本 · 文具')
+ for(let i of [-1,1])board(i*4.972,2.841,2.321,2.493,i<0?'食 品 饮 料':'教 材 文 具',i<0?'#a44e2d':'#30576f',i<0?'面包 · 现做小吃 · 热水':'课本 · 笔记本 · 文具')
  marketSign20(g,0,3.312,4.581,pi,1.393,.331,'出 口')
  marketSign20(g,0,3.205,-4.58,0,3.831,.75,'一 中 小 卖 部','#255444')
 }
@@ -11075,13 +11516,542 @@ function payDesk20(g){
  marketSign20(o,0,.507,.433,0,1.321,.356,'校 园 卡 自 助 机','#225347')
  shelfRect20(x,z,3.851,.998,1.72,'收银台')
 }
+// Shop floor coordinates are shared by the physical counter, the route planner
+// and the interaction targets. +u runs north along the west wall, +v faces east.
+const snackCounter25={front:-10.36,back:-11.703,south:3.477,north:-3.273}
+const snackStations25={}
+const snackRig25={}
+function snackPoint25(u,y,v){
+ const [x,z]=K20.world(snackCounter25.front+v,-u)
+ return vec(x,K20.base+y,z)
+}
+for(const [id,kind,z,w] of [['egg','鸡蛋果',2.45,1.8],['noodle','烤冷面',.65,1.8],['bucket','热水桶',-1.21,1.52],['machine','热水机',-2.58,1.16]]){
+ const food=id==='egg'||id==='noodle'
+ const x=snackCounter25.front-.084,y=food?1.46:1.231
+ snackStations25[id]={id,kind,x,y,z,standX:snackCounter25.front+(food?.426:.369),standZ:z+(food?.181:.094),
+  yaw:-pi/2,w:.219,h:food?1.684:1.18,d:w,target:snackPoint25(-z,y,-.084)}
+}
+function snackRoute25(id,from=p){
+ const q=snackStations25[id]
+ return q?cafeFloor20(K20).route(q.standX,q.standZ,from):null
+}
+function snackCup25(id){
+ const q=snackStations25[id]
+ if(!q||!['bucket','machine'].includes(id))return null
+ return id==='bucket'?snackPoint25(-q.z-.177,.932,-.161):snackPoint25(-q.z-.073,.984,-.171)
+}
+function snackHand25(id){
+ const q=snackStations25[id]
+ if(!q)return null
+ if(id==='bucket'){
+  const o=snackRig25.ladle
+  if(o)return snackPoint25(o.position.x-.123*sin(o.rotation.z),o.position.y+.123*cos(o.rotation.z),o.position.z+.257)
+ }
+ if(id==='machine')return snackPoint25(-q.z+.098,1.439,(snackRig25.button?.position.z??-.115)+.021)
+ return snackPoint25(-q.z,1.065,-.134)
+}
+// All moving nodes remain attached to the shop, including while it is culled.
+// Phase 0 or 1 parks the ladle and closes the valve. No per-frame allocations.
+function setSnackScene25(id,phase=0,hideCup=false){
+ const a=snackRig25
+ if(!a.ladle)return
+ const t=clamp(phase,0,1)
+ const ramp=(v,w)=>{const x=clamp((t-v)/(w-v),0,1);return x*x*(3-2*x)}
+ const jug=id==='bucket',tap=id==='machine'
+ const lift=jug?ramp(.14,.34)-ramp(.72,.90):0
+ const move=jug?ramp(.25,.44)-ramp(.66,.84):0
+ const pour=jug?ramp(.421,.502)-ramp(.612,.683):0
+ const press=tap?ramp(.175,.305)-ramp(.746,.822):0
+ a.ladle.position.set(-snackStations25.bucket.z+.127-.226*move,1.186+.181*lift,-.322+.161*move)
+ a.ladle.rotation.z=1.108*pour
+ a.ladleWater.visible=jug&&t>.184&&t<.584
+ a.button.position.z=-.115-.018*press
+ a.indicator.visible=press>.35
+ a.machineCup.visible=!(tap&&hideCup)
+ a.bucketCup.visible=!(jug&&hideCup)
+ const stream=jug?pour:press
+ a.stream.visible=stream>.381
+ if(a.stream.visible){
+  const q=jug?snackStations25.bucket:snackStations25.machine
+  const top=jug?a.ladle.position.y-.046:1.316
+  const bottom=(jug?.932:.984)+(hideCup?.081:.162)
+  a.stream.position.set(-q.z-(jug?.177:.073),(top+bottom)/2,jug?-.161:-.171)
+  a.stream.scale.set(stream,top-bottom,stream)
+  sync13(a.stream)
+ }
+ sync13(a.ladle);sync13(a.button)
+}
+// Counter and hand models use the same four prototypes. Coordinates below are
+// millimetres relative to the grip, converted once when writing the buffers.
+function buildSnack25(kind){
+ const egg=kind==='鸡蛋果',cold=kind==='烤冷面',sealed=kind==='泡面'
+ if(!egg&&!cold&&!sealed&&kind!=='泡好的面')throw new RangeError('未知窗口食品 '+kind)
+ const kit=buildSnack25.kit??={models:new Map()}
+ if(kit.models.has(kind))return kit.models.get(kind).clone()
+ const {sin,cos,PI}=Math,turn=PI*2
+ const rand=seeded4(20250312),white=0xffffff
+ // A single shared 512² atlas contains cup, paper bowl, lid and seared batter.
+ if(!kit.food){
+  const c=document.createElement('canvas')
+  c.width=c.height=512
+  const g=c.getContext('2d'),r=seeded4(4542)
+  const fill=(x,y,w,h,color)=>{g.fillStyle=color;g.fillRect(x,y,w,h)}
+  function spot(x,y,rx,ry,color,angle=0){
+   g.fillStyle=color;g.beginPath();g.ellipse(x,y,rx,ry,angle,0,turn);g.fill()
+  }
+  function print(text,x,y,size,color,width){
+   g.font='bold '+size+'px "PingFang SC","Hiragino Sans GB","Heiti SC","Microsoft YaHei",sans-serif'
+   g.textAlign='center';g.textBaseline='middle';g.fillStyle=color;g.fillText(text,x,y,width)
+  }
+  fill(0,0,512,512,'#fff')
+  const red=g.createLinearGradient(0,0,0,135)
+  red.addColorStop(0,'#982919');red.addColorStop(.4,'#ed441e');red.addColorStop(1,'#a11c16')
+  fill(0,0,512,136,red)
+  function brand(x,y){
+   spot(x,y-23,37,12,'#641d18')
+   print('凤一小厨',x,y-22,14,'#ffdc8c',58)
+   g.save();g.translate(x,y);g.rotate(-.07)
+   print('红烧牛肉面',1,10,35,'#802120',158)
+   print('红烧牛肉面',0,7,35,'#ffdc71',158)
+   print('浓 汤 · 劲 道',0,35,13,'#fff5da',108)
+   g.restore()
+  }
+  for(let y of [8,115,120,123])fill(0,y,512,2,'#ffca57')
+  for(let i=0;i<3;i++)brand(256*i,58)
+  for(let x of [128,384]){
+   fill(x-30,21,60,78,'#ffd794')
+   for(let j=0;j<9;j++)fill(x-25,26+j*5,49-r()*12,2,'#97452a')
+   for(let j=0;j<18;j++)fill(x-25+j*2.8,76,1+r(),18,'#54201c')
+  }
+  fill(0,136,512,120,'#fff1d4')
+  for(let y of [140,148,238,241,248])fill(0,y,512,y%10?2:5,'#b7371d')
+  for(let j=0;j<17;j++){
+   const x=j*32
+   if(Math.abs(x-256)<85)continue
+   spot(x,194,11,11,'#c04023');spot(x,194,8,8,'#fff3d1')
+   spot(x,194,4,4,'#c04023')
+  }
+  print('烤冷面',256,189,41,'#a32c18',146)
+  print('现 做  ·  趁 热 吃',256,222,15,'#94452c',120)
+  spot(128,384,127,127,'#ad2416')
+  spot(128,384,120,120,'#ffd16e')
+  spot(128,384,116,116,'#c5361d')
+  for(let j=0;j<5;j++){
+   g.beginPath()
+   for(let k=0;k<=150;k++)g.lineTo(53+k,446+4*j+5*sin(k*.15+j*.38))
+   g.strokeStyle='#f7ae51';g.lineWidth=2;g.stroke()
+  }
+  brand(128,380)
+  print('揭 盖 处 ▼',128,480,12,'#fff1bd',84)
+  fill(256,256,256,256,'#efb761')
+  g.save();g.beginPath();g.rect(256,256,256,256);g.clip()
+  for(let i=0;i<145;i++){
+   const x=256+r()*256,y=256+r()*256,w=3+14*r(),a=turn*r()
+   spot(x,y,w,w*.61,i%2?'#fff2a971':'#a14e1d60',a)
+   for(let j=0;j<8;j++)spot(x+12*r()-6,y+7*r()-3,1+3*r(),1+4*r(),i%2?'#ffe29670':'#943d1d4d',a)
+  }
+  for(let i=0;i<33;i++)spot(256+r()*256,256+r()*256,1+r()*3,.9+2*r(),i%2?"#526435":"#82923e",r()*PI)
+  for(let i=0;i<710;i++)spot(256+r()*256,256+r()*256,.7+r(),.4+1.7*r(),i%10?'#77371669':'#49611e',r()*PI)
+  g.restore()
+  const map=new T.CanvasTexture(c)
+  kit.food=new T.MeshPhongMaterial({map,vertexColors:T.VertexColors,side:T.DoubleSide,specular:0x282116,shininess:24})
+ }
+ const group=new T.Group()
+ group.name=kind;group.userData.baseY=egg ? .1 : cold ? .04 : .0575
+ // Opaque ingredients share one indexed mesh. Split out only the flexible
+ // transparent wrapper and the skewer, which can move independently.
+ let pos=[],rgb=[],indices=[],uv=[]
+ function surface(cols,rows,sample){
+  const start=pos.length/3
+  for(let j=0;j<=rows;j++)for(let i=0;i<=cols;i++){
+   const [x,y,z,color,u=232,v=488]=sample(i/cols,j/rows,i,j)
+   pos.push(x*.001,y*.001,z*.001)
+   rgb.push(color>>16,(color>>8)&255,color&255);uv.push(u/512,1-v/512)
+   if(i&&j){
+    const p=start+j*(cols+1)+i
+    indices.push(p-cols-2,p-cols-1,p-1,p-1,p-cols-1,p)
+   }
+  }
+ }
+ function finish(name,material=kit.food){
+  const geo=new T.BufferGeometry()
+  const attr=(geo.setAttribute||geo.addAttribute).bind(geo)
+  attr('position',new T.Float32BufferAttribute(pos,3))
+  attr('color',new T.BufferAttribute(new Uint8Array(rgb),3,true))
+  attr('uv',new T.Float32BufferAttribute(uv,2))
+  geo.setIndex(indices);geo.computeVertexNormals();geo.computeBoundingSphere()
+  const mesh=new T.Mesh(geo,material);mesh.name=name;group.add(mesh)
+  pos=[];rgb=[];indices=[];uv=[]
+  return mesh
+ }
+ function revolve(profile,n=32){
+  surface(n,profile.length-1,(u,v,i,j)=>{
+   const a=(u-.5)*turn,[r,y,color,row]=profile[j]
+   return [r*sin(a),y,r*cos(a),color,row===undefined?undefined:2+508*u,row]
+  })
+ }
+ // Flattened spheres for sliced sausage, peppers, egg, oil droplets and seeds.
+ function slice(x,y,z,w,h,d,color,a=0,n=6){
+  surface(n,4,(u,v)=>{
+   const t=(v-.5)*PI,b=u*turn,q=w*sin(b)*cos(t),s=d*cos(b)*cos(t)
+   return [x+q*cos(a)-s*sin(a),y+h*sin(t),z+q*sin(a)+s*cos(a),color]
+  })
+ }
+ function herb(x,y,z,a,color){
+  surface(2,1,(u,v)=>{
+   const q=(u-.5)*8,s=(v-.5)*3.7
+   return [x+q*cos(a)-s*sin(a),y+1.8*sin(u*PI)+s*.45,z+q*sin(a)+s*cos(a),color]
+  })
+ }
+ // Curved strands use a frame with its up axis in the plane of the cup.
+ function strand(path,r,color,sides=5){
+  surface(sides,path.length-1,(u,v,i,j)=>{
+   const [x,y,z]=path[j],a=path[Math.max(0,j-1)],b=path[Math.min(path.length-1,j+1)]
+   const t=Math.atan2(b[2]-a[2],b[0]-a[0]),h=turn*u
+   return [x-sin(t)*cos(h)*r,y+sin(h)*r,z+cos(t)*cos(h)*r,color]
+  })
+ }
+ if(egg){
+  // One overlapping sheet, raised lacy edge, crisp centre and torn lettuce.
+  surface(38,6,(u,v)=>{
+   const a=turn*(u*1.13-.09),R=39+6*u+v*4+1.2*sin(3*a+7*v)+2.3*sin(PI*v)*cos(4*a+3*v)
+   return [R*sin(a),-95+v*(184+3*sin(4*a)+1.6*sin(9*a)),R*.81*cos(a),white,258+252*u,510-252*v]
+  })
+  surface(38,2,(u,v)=>{
+   const a=turn*(u*1.13-.09),R=43+6*u+1.2*sin(3*a+7)-v*4
+   return [R*sin(a),89+3*sin(4*a)+1.6*sin(9*a)+1.4*sin(PI*v),R*.81*cos(a),v===1?0xb16527:0xffda80]
+  })
+  surface(30,1,(u,v)=>[44*sin(turn*u)*v,-96+v,35*cos(turn*u)*v,0xc28031])
+  surface(4,10,(u,v)=>{
+   const a=.25+u*.07,R=45+4*v+1.2*sin(3*a+7*v)+2.3*sin(PI*v)*cos(4*a+3*v)+1.3*sin(PI*u)
+   return [R*sin(a),-95+184*v,R*.81*cos(a),u>.7?0xb76b26:0xffdc82]
+  })
+  slice(0,80,0,42,8,33,0x923b13,0,14)
+  slice(11,90,7,14,10,13,0xbc4125,0,12)
+  slice(11,98,7,11,3,10,0xee8465,0,12)
+  for(let i=0;i<9;i++){
+   const t=i*2.4,r=20+rand()*9
+   surface(8,3,(u,v)=>{
+    const a=t+(u-.5)*1.37,d=r+v*(9+4*cos(17*u+i))
+    return [d*sin(a),79+v*(22+6*sin(i+3*u)+3*sin(19*u)),d*.8*cos(a),[0x416125,0x75a029,0x9abd3f,0xc7dc61][Math.round(v*3)]]
+   })
+  }
+  for(let i=0;i<4;i++)surface(6,1,(u,v)=>{
+   const x=31*u-25
+   return [x,84+v*(24+3*sin(15*u+i)+6*cos(i)),i*5-13+3*sin(u*7)+v*(i-2)*3,v?0xf3ac3b:0x9a4414]
+  })
+  for(let i=0;i<15;i++)herb(rand()*27-22,93,rand()*29-9,i*2,0x5d7c23)
+  finish('葱香鸡蛋饼 · 生菜薄脆')
+  // The sleeve is pinched at the base, pleated, then flares open. Both
+  // handles loop back into the rim, leaving the top part of the roll exposed.
+  const plastic=kit.film??=new T.MeshPhongMaterial({side:T.DoubleSide,transparent:true,depthWrite:false,
+   opacity:.31,vertexColors:T.VertexColors,shininess:72,specular:0xffffff})
+  surface(48,8,(u,v,i,j)=>{
+   const a=turn*u,fold=sin(16*a+3*v)+.54*cos(7*a-6*v)
+   const R=[16,52,55,53,52,57,55,61,62][j]+fold*(2+v)
+   return [R*sin(a),-100+v*(153+7*sin(5*a)+5*cos(3*a)),R*.81*cos(a),j===8||fold>.74?white:fold<-.63?0x929ca6:0xd0e1ef]
+  })
+  for(const k of [-1,1])surface(18,3,(u,v)=>{
+   const a=u*PI
+   return [k*(52+13*sin(a)+2*sin(11*a)*v),42-(48+13*v)*sin(a),23*cos(a)+(v-.5)*14*cos(a),v>.5?0xdaedf5:white]
+  })
+  finish('透明提袋',plastic)
+ }else if(cold){
+  revolve([[0,-40,0xc4946c],[49,-40,0xf9e4b8],[51,-37,0xf2cda3]])
+  revolve([[51,-37,white,253],[73.3,35,white,138]])
+  revolve([[73,34,0xf0bc82],[75,36,0xfff7d9],[75,39,0xfff8e4],[73,40,white],[70,38,0xfff5df],[66,23,0xd59553],[0,23,0x882315]])
+  // Rolled sheets cut across the grain, chilli oil and scattered coriander.
+  function piece(x,y,z,a){
+   surface(21,2,(u,v)=>{
+    const t=u*turn*1.46,r=5.8+u*7,q=sin(t)*r,s=(v-.5)*24+1.2*cos(3*t)
+    return [x+q*cos(a)-s*sin(a),y+r*.79*cos(t),z+q*sin(a)+s*cos(a),v===1||v===0?0xfab747:u<.6?0x9a2912:0xd45816]
+   })
+  }
+  const rolls=[]
+  for(let i=0;i<13;i++){
+   const a=i*2.4,r=52*Math.sqrt((i+1)/13)
+   const xyz=[r*sin(a),34+5*cos(i),r*cos(a)]
+   rolls.push(xyz);piece(...xyz,i*1.29)
+  }
+  for(let j=0;j<6;j++){
+   const a=j*2.4,r=25+j*5,x=r*cos(a),z=r*sin(a)
+   slice(x,43,z,9,3,12,0xb03019,a,9);slice(x,45,z,7,1.9,10,0xe8844a,a,9)
+  }
+  for(let j=0;j<51;j++){
+   const t=j*2.4,d=rand()*6,[x,y,z]=rolls[j%rolls.length]
+   herb(x+d*cos(t),y+7.2,z+d*sin(t),j,[0x86a838,0x487c21,0xffd875,0xb62611,0xffc68b][j%5])
+  }
+  finish('烤冷面 · 纸碗')
+  piece(0,0,0,.43)
+  slice(0,0,0,5.2,4.3,12.8,0xc0441f,.43,8)
+  herb(-3,10,1,.64,0x42912a)
+  surface(7,4,(u,v,i,j)=>{
+   const y=[-7,6,122,124,124][j],r=[0,1.7,2.1,1.7,0][j]
+   return [r*sin(u*turn),y,r*cos(u*turn),j<2?0xb44916:0xe9bf75]
+  })
+  const stick=finish('竹签')
+  stick.position.set(.012,.049,.007);stick.rotation.set(-.22,0,-.44)
+ }else{
+  revolve([[0,-57.5,0xc6b598],[52,-57.5,0xfff9df],[54,-54,white],[54,-51,0xcbbb97]])
+  revolve([[54,-51,white,133],[69,51,white,2]])
+  revolve([[69,51,0xe6cf9f],[72.5,52,0xffedbd],[72.5,55,0xfff6d2],[71,56,white],[67,55,0xfaf4df],[66,53,0xe3cca9],[64,34,0xd3a777],[0,34,0xcf5c11]])
+  if(sealed){
+   surface(40,2,(u,v)=>{
+    const a=turn*u,x=sin(a)*(1-v),z=cos(a)*(1-v)
+    return [72*x,57.5-.9*v,72*z,white,128+124*x,384+124*z]
+   })
+   surface(4,1,(u,v)=>[(u-.5)*(21+11*v),55+2*v,80-12*v,0xffcf4d])
+   finish('红烧牛肉面 · 密封盖')
+  }else{
+   const strands=[]
+   for(let i=0;i<11;i++){
+    const z=(i-5)*9.3,w=Math.sqrt(54*54-z*z),path=[]
+    for(let j=0;j<25;j++){
+     const a=j*(.91+.13*sin(i))+i*2.18
+     path.push([w*(2*j/24-1),37+2.6*sin(a)+3*cos(i+j*.42),z+4.6*cos(a)+3*sin(i+.38*j)])
+    }
+    strands.push(path);strand(path,2.1,i%2?0xffce54:0xffdf82,4)
+   }
+   for(let i=0;i<6;i++){
+    const a=i*2.4,r=14+i*6
+    slice(r*sin(a),40,r*cos(a),9,4,7,i%2?0x953119:0xb04719,a)
+   }
+   for(let i=0;i<13;i++){
+    const a=i*2.4,r=55+rand()*5
+    slice(r*sin(a),34.1,r*cos(a),1+rand()*3,.45,1+rand()*3,0xfe9422,a,5)
+   }
+   for(let i=0;i<50;i++){
+    const a=i*2.4,[x,y,z]=strands[i%strands.length][2+Math.floor(rand()*21)]
+    herb(x,Math.max(34,y+.7),z,a,[0x5f952e,0xff731c,0xb4c744,0xffeda8][i%4])
+   }
+   finish('红烧牛肉面 · 热汤与面条')
+  }
+ }
+ kit.models.set(kind,group)
+ return group.clone()
+}
+
+function buildSnackScene25(o){
+ const zone=snackCounter25,a=snackRig25
+ const g=group5(o,zone.front,0,0,pi/2)
+ g.name='一中小卖部 · 现做窗口和热水区'
+ const y=.932
+ const area=shelfRect20((zone.front+zone.back)/2,(zone.north+zone.south)/2,zone.front-zone.back,zone.south-zone.north,2.83,'现做小吃和自助热水')
+ K20.hallMap20=null
+ if(Array.isArray(S.point)&&S.point.length===5&&S.point.every(Number.isFinite)){
+  const [x,h,z,yaw,pitch]=S.point,[u,v]=K20.local(x,z),r=area.rect
+  if(Math.abs(h-K20.base)<.27&&u>r[0]&&u<r[2]&&v>r[1]&&v<r[3]){
+   const [X,Z]=K20.world(zone.front+.48,v)
+   S.point=[X,K20.base,Z,yaw,pitch]
+  }
+ }
+ const green=0x285951,dark=0x283937,light=0xeee5ce,trim=0xe0ba76,red=0xae4228
+ const steel=0xacb9b8,chrome=0xdfe6de,shadow=0x697878,black=0x2d3332
+ // Tile backsplash, joinery, sliding service sashes and warm task lights.
+ batch5(g,()=>{
+  box(-.102,1.489,-1.255,6.748,2.965,.107,0xd6d7c9)
+  for(let i=-11;i<=11;i++)box(i*.286-.10,1.699,-1.197,.009,1.72,.009,0xa8b2a3)
+  for(let j=0;j<9;j++)box(-.102,.896+j*.201,-1.197,6.743,.008,.009,0xb3b8ab)
+  box(-.102,.431,-.581,6.731,.844,1.071,green)
+  box(-.102,.058,-.55,6.742,.111,1.034,dark)
+  for(let i=0;i<12;i++){
+   const u=-3.16+i*.555
+   box(u,.467,-.034,.518,.623,.029,0x35695f)
+   box(u,.467,-.014,.471,.558,.011,green)
+   box(u,.677,-.002,.155,.018,.013,trim)
+  }
+  box(-.102,.858,-.599,6.75,.084,1.182,shadow)
+  box(-.102,.91,-.598,6.75,.044,1.199,chrome)
+  box(-.102,.891,.005,6.748,.036,.014,steel)
+  for(const u of [-3.429,-1.55,.329,3.22]){
+   box(u,1.666,-.26,.064,1.48,.074,shadow)
+   box(u,1.666,-.219,.018,1.48,.016,chrome)
+  }
+  for(const u of [-3.429,.329,3.22])box(u,1.652,-.765,.073,1.437,.937,0xd3d7c7)
+  box(-.102,2.657,-.588,6.746,.557,1.275,green)
+  box(-.102,2.331,-.624,6.749,.102,1.231,shadow)
+  for(const h of [2.387,2.916])box(-.102,h,.052,6.748,.028,.042,trim)
+  for(const u of [-2.46,-.643,1.122,2.561]){
+   box(u,2.276,-.446,1.221,.055,.206,steel)
+   box(u,2.241,-.444,1.126,.023,.131,0xfff2c6)
+  }
+  for(let i=0;i<18;i++){
+   const u=-3.25+i*.37
+   box(u,2.966,-.496,.365,.062,1.038,i%2?0xe1c890:0x9d412a)
+  }
+  box(-1.55,2.018,-1.03,3.623,.201,.338,steel)
+  box(-1.55,1.903,-.991,3.527,.039,.315,shadow)
+  for(let i=-13;i<=13;i++)box(-1.55+i*.125,2.037,-.851,.057,.102,.015,shadow)
+  for(const u of [-2.45,-.65]){
+   box(u,1.021,-.784,1.251,.171,.724,shadow)
+   box(u,1.029,-.411,1.247,.143,.024,steel)
+   for(const k of [-1,1]){
+    rod5(u+k*.486,1.012,-.419,u+k*.486,1.012,-.366,.044,black,12)
+    rod5(u+k*.486,1.035,-.361,u+k*.486,1.046,-.361,.009,trim)
+   }
+   box(u,.943,-.142,.415,.019,.233,0x926243)
+   box(u,.954,-.142,.381,.006,.201,0xf2dfbb)
+  }
+  // Round crepe iron, a folded edge, an egg and a T-shaped spreader.
+  cyl(-2.45,1.124,-.786,.344,.353,.043,black,32)
+  cyl(-2.45,1.15,-.786,.294,.293,.009,0xe6b65f,32)
+  cyl(-2.48,1.16,-.801,.115,.119,.012,0xffe6a4,20)
+  cyl(-2.49,1.177,-.792,.052,.059,.031,0xef9329,14)
+  rod5(-2.266,1.174,-.94,-2.248,1.174,-.688,.012,0x996335)
+  rod5(-2.255,1.182,-.817,-1.981,1.227,-.874,.011,0xc99959)
+  // Flat griddle, noodle sheet with scallions and a broad scraper.
+  box(-.65,1.13,-.793,1.12,.053,.617,black)
+  box(-.728,1.162,-.81,.444,.012,.338,0xbf7136,.08)
+  for(let i=-4;i<=4;i++)box(-.728+i*.042,1.172,-.81,.019,.012,.305,0xdd944d,.08)
+  for(let j=0;j<19;j++)box(-.72+sin(j*1.6)*.162,1.182,-.813+cos(j*3.5)*.138,.024,.014,.013,j%3?0x4d8639:0xc44c27,j)
+  box(-.321,1.174,-.767,.137,.015,.171,steel,.3)
+  rod5(-.309,1.184,-.724,-.202,1.294,-.471,.021,0x80452d)
+  for(let i=0;i<4;i++){
+   const u=-1.769+i*.136
+   cyl(u,1.045,-.853,.049,.052,.214,[0xad3720,0xefc14b,0x86381d,0x94723b][i])
+   cyl(u,1.163,-.853,.012,.045,.046,light)
+   cyl(u,1.204,-.853,.01,.011,.047,red)
+  }
+  box(-3.183,1.02,-.692,.207,.158,.21,0xac7944)
+  for(let j=0;j<10;j++)rod5(-3.211+(j%4)*.023,1.078,-.718+.026*Math.floor(j/4),-3.226+(j%4)*.04,1.221+.023*sin(j),-.718+.026*Math.floor(j/4),.007,0xe1bf88)
+ })
+ for(const [id,col] of [['egg','#a03b23'],['noodle','#a03b23']]){
+  const q=snackStations25[id],u=-q.z
+  marketSign20(g,u,2.648,.057,0,1.754,.473,q.kind,col,id==='egg'?'现摊现做    ¥ 5':'铁板现烤    ¥ 6')
+  const sample=buildSnack25(q.kind)
+  sample.position.set(u,.958+sample.userData.baseY,-.141)
+  g.add(sample)
+ }
+ marketSign20(g,1.811,2.648,.057,0,2.73,.473,'自 助 热 水','#1b5349','免费接水   ·   当心烫手')
+ // A small rack beside the serving windows. The packet itself is the same
+ // model used by the player's inventory preview.
+ batch5(g,()=>{
+  box(-1.55,.978,-.135,.623,.081,.213,0x754432)
+  box(-1.55,1.022,-.135,.628,.011,.219,trim)
+ })
+ for(let k=-1;k<=1;k++){
+  const sample=buildSnack25('泡面')
+  sample.position.set(-1.55+k*.183,1.029+sample.userData.baseY,-.124)
+  g.add(sample)
+ }
+ text5(g,'桶装泡面  ¥ 4',-1.55,.981,-.024,.507,.079,'#fff0ba','#863923')
+ shade5(g,-.102,.004,-.274,7.94,1.764,.49)
+ buildHotWater25(g,a)
+ setSnackScene25()
+}
+function buildHotWater25(g,a){
+ const steel=0xb1bcb9,silver=0xe3e9e4,edge=0x697676,dark=0x273b3c,red=0xac3128,teal=0x2c6969
+ const bucket=-snackStations25.bucket.z,machine=-snackStations25.machine.z
+ const steelRim=(u,y,v,r,t,color)=>{
+  for(let i=0;i<20;i++){
+   const b=tau*i/20,c=tau*(i+1)/20
+   rod5(u+r*cos(b),y,v+r*sin(b),u+r*cos(c),y,v+r*sin(c),t,color,6)
+  }
+ }
+ batch5(g,()=>{
+  const u=bucket+.127,v=-.322
+  // Enamel hot-water bucket with a rolled rim, two bail fittings and a lid.
+  cyl(u,1.077,v,.237,.221,.277,0xebebe0,24)
+  cyl(u,.951,v,.231,.231,.036,teal,24)
+  cyl(u,1.19,v,.24,.24,.022,teal,24)
+  cyl(u,1.209,v,.241,.238,.019,edge,24)
+  cyl(u,1.219,v,.225,.225,.005,0x82b7c4,24)
+  steelRim(u,1.221,v,.235,.009,silver)
+  for(let s of [-1,1]){
+   box(u+s*.24,1.13,v,.026,.066,.055,edge)
+   rod5(u+s*.24,1.127,v,u+s*.194,1.081,v-.185,.009,steel)
+   rod5(u+s*.194,1.081,v-.185,u+s*.109,1.073,v-.247,.009,steel)
+  }
+  rod5(u-.109,1.073,v-.247,u+.109,1.073,v-.247,.016,teal)
+  cyl(u-.272,.946,-.865,.234,.232,.027,steel,22)
+  cyl(u-.272,.969,-.865,.179,.224,.023,silver,22)
+  rod5(u-.318,1.021,-.865,u-.226,1.021,-.865,.015,dark)
+  for(let s of [-1,1])cyl(u-.272+.046*s,.998,-.865,.01,.01,.046,dark)
+  for(let i=0;i<3;i++){
+   const x=.613+.119*i
+   cyl(x,1.023,-.418,.047,.037,.168,0xf7e9ce,12)
+   for(let j=0;j<=4;j++)cyl(x,1.107+.012*j,-.418,.048,.049,.008,silver,12)
+  }
+  // Brushed stainless electric water boiler with a recessed nozzle and a drip grid.
+  const x=machine-.073
+  box(machine,1.345,-.593,.884,.812,.529,steel)
+  box(machine,1.765,-.593,.912,.037,.569,silver)
+  box(machine,1.222,-.318,.738,.522,.028,edge)
+  box(machine,1.224,-.294,.691,.433,.027,dark)
+  box(machine,1.526,-.223,.882,.351,.148,steel)
+  box(machine,1.521,-.142,.814,.302,.015,teal)
+  box(machine,1.586,-.129,.439,.099,.022,dark)
+  box(machine,1.431,-.136,.398,.116,.029,silver)
+  box(machine,.948,-.209,.829,.035,.332,edge)
+  for(let i=-11;i<=11;i++)box(machine+.034*i,.974,-.209,.019,.02,.301,silver)
+  for(let k=0;k<6;k++)box(machine+.323,1.583-.031*k,-.13,.112,.013,.016,dark)
+  cyl(x,1.34,-.171,.038,.03,.051,silver,14)
+  rod5(machine+.098,1.439,-.148,machine+.098,1.439,-.131,.056,dark,16)
+  rod5(machine-.103,1.439,-.146,machine-.103,1.439,-.118,.035,0x7cbea1,16)
+  for(let s of [-1,1]){
+   box(machine+s*.415,1.175,-.303,.053,.399,.108,silver)
+   box(machine+s*.399,.938,-.589,.053,.046,.263,dark)
+  }
+  for(let i=0;i<3;i++)box(machine+.478,1.267+i*.106,-.63,.061,.053,.401,edge)
+ })
+ text5(g,'热 水',bucket+.127,1.078,-.083,.153,.067,'#bb352b','#f5eddb')
+ text5(g,'98 °C',machine,1.589,-.116,.234,.069,'#ebd79d','#172f2d')
+ text5(g,'当 心 烫 手',machine,1.235,-.279,.359,.075,'#ffe1ad','#7d3322')
+ for(const [u,label] of [[bucket,'热水桶  ·  舀水'],[machine,'热水机  ·  按键接水']]){
+  boxPlate25(g,u,label)
+ }
+ a.button=group5(g,machine+.098,1.439,-.115)
+ a.button.name='红色出水键'
+ batch5(a.button,()=>{
+  rod5(0,0,-.021,0,0,.021,.043,red,18)
+  box(0,0,.022,.019,.009,.002,silver)
+ })
+ a.indicator=group5(g,machine-.103,1.439,-.113)
+ batch5(a.indicator,()=>rod5(0,0,0,0,0,.008,.031,0xbaff62,12))
+ a.ladle=group5(g)
+ a.ladle.name='不锈钢水勺'
+ batch5(a.ladle,()=>{
+  cyl(0,-.018,0,.076,.045,.046,steel,16)
+  steelRim(0,.006,0,.074,.006,silver)
+  rod5(0,0,.056,0,.123,.23,.012,edge)
+  rod5(0,.123,.21,0,.123,.324,.021,0x8c492f,12)
+  rod5(0,.123,.208,0,.123,.215,.022,steel,12)
+ })
+ a.ladleWater=group5(a.ladle)
+ batch5(a.ladleWater,()=>cyl(0,.006,0,.069,.069,.004,0x8bc8d8,16))
+ a.stream=group5(g)
+ a.stream.name='热水'
+ batch5(a.stream,()=>{
+  cyl(0,0,0,.011,.008,1,0x9eccdb,9)
+  cyl(.005,0,.008,.003,.002,1,0xe2f3f1,6)
+ })
+ for(const id of ['bucket','machine']){
+  const p=snackCup25(id)
+  const cup=a[id+'Cup']=group5(g,K20.z-p.z,p.y-K20.base,p.x-K20.x-snackCounter25.front)
+  cup.name='保温杯'
+  batch5(cup,()=>{
+   cyl(0,.092,0,.044,.042,.182,id==='bucket'?0xc98854:teal,16)
+   cyl(0,.011,0,.043,.043,.019,edge,14)
+   cyl(0,.174,0,.044,.044,.024,silver,16)
+   cyl(0,.188,0,.04,.04,.005,dark,16)
+   for(const h of [.138,.151])cyl(0,h,0,.045,.045,.005,silver,16)
+   cyl(-.128,.014,0,.049,.05,.026,silver,16)
+   cyl(-.128,.029,0,.042,.043,.005,dark,16)
+  })
+ }
+}
+function boxPlate25(g,x,label){
+ batch5(g,()=>box(x,.755,.008,1.047,.211,.029,0xd7bf8d))
+ text5(g,label,x,.755,.024,1.014,.189,'#fdf6d2','#224b46')
+}
+
 function buildShop20(){
  const b=K20,o=kiosk20.root=group5(b.root)
  b.levels.push(o)
  cornerShop20(o);kioskFloor20(o);marketWay20(o);payDesk20(o)
  const packages=new T.Group()
  shopIslands20(o,packages)
- pantry20(o,packages);shopWalls20(o)
+ pantry20(o,packages);shopWalls20(o);buildSnackScene25(o)
  o.add(packStock20(packages))
  o.traverse(item=>{if(item.material===vcol5)item.material=joinery6(b,false)})
  sync13(o)
@@ -11550,6 +12520,7 @@ function shopWalls20(o){
  for(let s of [-1,1]){
   const front=group5(o,s*6.416,0,4.544,pi)
   const side=group5(o,s*11.493,0,0,-s*pi*.5)
+  if(s<0){side.position.set(-11.442,1.696,-1.85);side.scale.set(.216,.216,1)}
   batch5(front,()=>{
    for(let j=-1;j<=1;j++){
     const x=j*2.74
@@ -11583,7 +12554,7 @@ function validShop20(d,plain){
  if(d?.basketItems20!=null&&!indices(d.basketItems20))return false
  const q=d?.ticket20
  if(q!=null&&(!plain(q)||!indices(q.items)||!q.items.length||![q.n,q.balance,q.day,q.time].every(v=>Number.isSafeInteger(v)&&v>=0)||!q.n||q.time>=1440))return false
- if(!plain(d?.bag)||!Object.entries(d.bag).every(([k,v])=>stationeryIndex20(k)>=0&&Number.isSafeInteger(v)&&v>=0))return false
+ if(!plain(d?.bag)||!Object.entries(d.bag).every(([k,v])=>(stationeryIndex20(k)>=0||snackItem25(k))&&Number.isSafeInteger(v)&&v>=0))return false
  return true
 }
 function latest20(){
@@ -11608,14 +12579,181 @@ function latest20(){
  const g=code.getContext('2d'),rnd=seeded4(q.n+q.day*24+q.time)
  g.fillStyle='#43483b'
  for(let k=0;k<96;k++)g.fillRect(k*3.5,0,.72+rnd()*2.3,38)
- node('small',['窗外的云，今天像一本打开的书。','课间十分钟，记得抬头看一看。','书包里的苹果，留给下个课间。','热水在启凤楼每层的水房。','试读书柜在小卖部右手边。','回教室时，顺手浇一浇窗边的绿植。'][q.n%6],bill)
+ node('small',['窗外的云，今天像一本打开的书。','课间十分钟，记得抬头看一看。','书包里的苹果，留给下个课间。','小卖部西墙有热水桶和热水机。','试读书柜在小卖部右手边。','回教室时，顺手浇一浇窗边的绿植。'][q.n%6],bill)
  main('查看书包',bag)
  if(inside5===K20){
   button('继续逛逛',()=>shop20(shopping20.home))
   button('走到店门外',exitShop20)
  }
 }
+// Hot snacks are paid at the window. They never enter the unpaid self-service basket.
+const snacks25={
+ '鸡蛋果':{cost:5,energy:26,pack:'塑料袋装',id:'egg'},
+ '烤冷面':{cost:6,energy:28,pack:'小纸碗装',id:'noodle'},
+ '泡面':{cost:4,energy:0,pack:'桶装 · 需要热水',id:'noodle'},
+ '泡好的面':{energy:24,pack:'热腾腾的桶面'}
+}
+const snackItem25=k=>Object.prototype.hasOwnProperty.call(snacks25,k)
+const snackWater25=id=>id==='bucket'||id==='machine'
+const snackModels25=new Map()
+let bite25=null,servingCup25=null
+function snackMenu25(id='egg'){
+ const q=snackStations25[id],water=snackWater25(id),atShop=inside5===K20
+ panel(water?q.kind:'现做小吃','一中小卖部　/　饭卡 ¥ '+S.cash+'　/　热水 '+(S.hot19||0)+' 杯')
+ if(water){
+  const action=id==='bucket'?'拿勺舀水':'按开关接水'
+  main(action,()=>orderSnack25(id),'免费　·　保温杯 '+(S.hot19||0)+' / 3')
+  if(S.bag['泡面'])button('直接给泡面接水',()=>orderSnack25(id,'泡面'),action+'　·　消耗 1 桶泡面')
+  else button('去买桶装泡面',()=>snackMenu25('noodle'),'窗口有售　·　¥ 4')
+  if(S.hot19)button('喝一口热水',drink19,'体力 +5')
+  button(id==='bucket'?'换用热水机':'换用热水桶',()=>snackMenu25(id==='bucket'?'machine':'bucket'))
+ }else{
+  const list=id==='noodle'?['烤冷面','鸡蛋果','泡面']:['鸡蛋果','烤冷面','泡面']
+  const grid=node('div',null,body,'shopGrid20 snackGrid25')
+  for(const [i,k] of list.entries()){
+   const meal=snacks25[k]
+   const card=button(k+'　¥ '+meal.cost,()=>orderSnack25(meal.id,k),meal.pack,'stock20',grid)
+   const image=smallStudy20('snack.'+k,()=>buildSnack25(k),(item,eye)=>{
+    eye.position.set(.42,k==='烤冷面'?1.32:.83,1.81);eye.lookAt(vec(0,k==='鸡蛋果'?.012:k==='泡面'?0:.018,0))
+    eye.zoom=k==='鸡蛋果'?3.78:4.65
+   },192,192)
+   card.prepend(image)
+  }
+  p14('到窗口取餐时扣款。可以趁热吃，也可以放进书包。')
+  const r=row()
+  button('热水桶',()=>snackMenu25('bucket'),'勺子舀水','',r)
+  button('热水机',()=>snackMenu25('machine'),'按键接水','',r)
+ }
+ if(S.bag['泡面']&&S.hot19)button('用保温杯泡面',()=>prepareSnack25(),'消耗 1 杯热水')
+ if(S.bag['泡好的面'])button('吃泡好的面',()=>eatSnack25('泡好的面'),'体力 +24')
+ button(atShop?'继续逛货架':'返回小卖部',()=>shop20(0,!atShop))
+}
+function snackInBag25(k){
+ const meal=snacks25[k]
+ if(!S.bag[k]||!meal)return bag()
+ panel(k+'　× '+S.bag[k],'我的书包　/　'+meal.pack)
+ if(k==='泡面'){
+  if(S.hot19)main('用保温杯泡面',prepareSnack25,'消耗 1 杯热水　·　还有 '+S.hot19+' 杯')
+  else p14('到小卖部接水，或使用教学楼水房的热水。')
+  for(const [id,label] of [['bucket','去热水桶舀水泡面'],['machine','去热水机接水泡面']]){
+   button(label,()=>orderSnack25(id,'泡面'),'小卖部　·　免费热水')
+  }
+ }else main('趁热吃',()=>eatSnack25(k),'体力 +'+meal.energy)
+ button('放回书包',close)
+}
+function eatSnack25(k){
+ const meal=snacks25[k]
+ if(!meal?.energy||!(S.bag[k]>0)||veil.hidden)return
+ bookCount(k,-1);S.energy=Math.min(100,S.energy+meal.energy)
+ close();play16('吃东西',3.4)
+ bite25={kind:k,at:clock}
+ store('吃了'+k+'　·　体力 '+S.energy)
+}
+function prepareSnack25(){
+ if(veil.hidden||!(S.hot19>0)||!(S.bag['泡面']>0))return
+ S.hot19--;bookCount('泡面',-1);bookCount('泡好的面',1)
+ store('泡面已泡好　·　还剩 '+S.hot19+' 杯热水')
+ snackInBag25('泡好的面')
+}
+function orderSnack25(id,item=null){
+ if(shopping20.run||!snackStations25[id])return
+ const water=snackWater25(id)
+ if(water){
+  if(item&&!(S.bag['泡面']>0))return notify('先买一桶泡面吧')
+  if(!item&&S.hot19>=3)return notify('保温杯已满，可以直接用杯里的热水泡面。')
+ }else if(!snacks25[item]?.cost||S.cash<snacks25[item].cost)return notify('饭卡余额不足，请到食堂北门充值。')
+ if(inside5!==K20)return enterShop20(false,{id,item})
+ const q=snackStations25[id],path=snackRoute25(id)
+ if(!path)return notify('请往过道中央走一步再试。')
+ const name=water?(id==='machine'?'按开关接水':'拿勺舀水')+(item?'泡面':''):'买'+item
+ startShop20({name,path,snack:id,item,target:q.yaw,duration:water?2.65:1.68})
+}
+function clearSnack25(){
+ setSnackScene25()
+ if(servingCup25)servingCup25.visible=false
+}
+function serveSnack25(a){
+ if(!a||shopping20.run!==a||a.done||inside5!==K20||a.path.length||a.t<a.duration)return false
+ const water=snackWater25(a.snack),k=a.item
+ if(water){
+  if(k){
+   if(!(S.bag['泡面']>0))return false
+   bookCount('泡面',-1);bookCount('泡好的面',1)
+  }else{
+   if(S.hot19>=3)return false
+   S.hot19=(S.hot19||0)+1;progress19(0)
+  }
+ }else{
+  const meal=snacks25[k]
+  if(!meal?.cost||S.cash<meal.cost)return false
+  S.cash-=meal.cost;bookCount(k,1)
+ }
+ a.done=true
+ fx15(water?648:1240,water?442:1235,.13,.05)
+ store(water?(k?'泡面已泡好':'保温杯　'+S.hot19+' / 3'):'已付 ¥ '+snacks25[k].cost+'　·　饭卡余额 ¥ '+S.cash)
+ return true
+}
+function tickSnack25(a,turn){
+ const phase=clamp(a.t/a.duration,0,1),water=snackWater25(a.snack)
+ turn(a.target,water?-.48:-.28)
+ setSnackScene25(a.snack,phase,water&&!!a.item)
+ if(water&&a.item){
+  if(!servingCup25){servingCup25=buildSnack25('泡好的面');scene.add(servingCup25)}
+  servingCup25.visible=true
+  servingCup25.position.copy(snackCup25(a.snack))
+  servingCup25.position.y+=servingCup25.userData.baseY
+  sync13(servingCup25)
+ }
+ if(phase>=1){
+  if(a.snack==='machine'&&innerHeight>innerWidth){
+   // Frame the control above the cup in a narrow first-person portrait view.
+   const point=snackHand25(a.snack)
+   yaw5=Math.atan2(point.x-p.x,p.z-point.z)
+  }
+  const ok=serveSnack25(a)
+  stopShop20(true)
+  if(!ok)return notify('物品或余额有变化，请重新选择。')
+  if(!a.item)return snackMenu25(a.snack)
+  snackInBag25(water?'泡好的面':a.item)
+ }
+}
+function snackPose25(g,state){
+ const r=g.rig16,a=shopping20.run
+ if(a?.snack&&!a.path.length&&a.t>0){
+  const t=clamp(a.t/a.duration,0,1)
+  const reach=ease16(t/.17)*(1-ease16((t-.82)/.18))
+  const goal=snackHand25(a.snack).sub(g.position).applyQuaternion(g.quaternion.clone().inverse()).divide(g.scale)
+  reach20(g,1,goal,reach)
+  r.head.rotation.x-=.19*reach
+ }
+ if(!bite25)return
+ const k=bite25.kind,age=clock-bite25.at
+ if(age>=3.4||A16.action!=='吃东西'){
+  const old=snackModels25.get(k)
+  if(old)old.visible=false
+  bite25=null
+  return
+ }
+ let model=snackModels25.get(k)
+ if(!model){model=buildSnack25(k);snackModels25.set(k,model)}
+ const prop=r.props.food
+ for(const item of snackModels25.values())item.visible=false
+ model.visible=prop.visible&&state==='吃东西'
+ if(!model.visible)return
+ prop.visible=false
+ if(model.parent!==prop.parent)prop.parent.add(model)
+ const joint=r.joints[1]
+ const raise=.5-.5*cos(age*4.1)
+ const aim=vec(.181-.124*raise,1.155+.285*raise,-.368+.121*raise)
+ reach20(g,1,aim,1)
+ model.position.copy(prop.position)
+ // Counterrotate the elbow so the paper bowl remains upright between bites.
+ model.quaternion.copy(joint.arm.quaternion).multiply(joint.elbow.quaternion).inverse()
+ model.rotateX((k==='鸡蛋果'?-.37:.09)*raise)
+}
+
 function shopBag20(){
+ for(const k of Object.keys(snacks25))if(S.bag[k]>0)button(k+'　× '+S.bag[k],()=>snackInBag25(k),k==='泡面'?'接水泡面':snacks25[k].pack+' · 食用')
  if(basket20().length)button('暂放在小卖部的购物篮',()=>cart20(),basketText20()+' · 未结账')
  if(S.ticket20)button('小卖部购物小票',latest20,'第 '+S.ticket20.day+' 天　·　¥ '+basketCost20(S.ticket20.items))
 }
@@ -11644,6 +12782,7 @@ function shop20(tab=0,quick=false){
   if(basket20().length)main('查看购物篮',()=>cart20(),basketText20())
   else p14('点商品走到货架前，也可以直接对准实物按 Q。付过款的物品才能带走。')
  }
+ button('现做小吃与热水',()=>snackMenu25(),'鸡蛋果 · 烤冷面 · 桶装泡面','primary')
  const tabs=node('div',null,body,'storeTabs20')
  for(let [j,name] of shopCategories20.entries()){
   const b=button(name,()=>shop20(j,quick),'',tab===j?'current20':'',tabs)
@@ -11697,10 +12836,11 @@ function cart20(){
   }
   if(!local)main('回小卖部结账',()=>enterShop20(true),'保留购物篮')
   else if(S.cash>=total)main('去收银台刷卡',payBill20,'支付 ¥ '+total+'　/　余额 ¥ '+(S.cash-total))
-  else p14('还差 '+(total-S.cash)+' 元。校园时间每过一天，校园卡会补贴 20 元。')
+  else p14('还差 '+(total-S.cash)+' 元。可在书包里打开白色饭卡，前往食堂北门充值。')
   p14('结账前可以随时停下，挑好的商品会为你留在小卖部。')
  }else p14('购物篮还是空的。试读架在右侧墙边，食品和饮料在左手边。')
  if(local){
+  button('现做小吃与热水',()=>snackMenu25(),'鸡蛋果 · 烤冷面 · 桶装泡面')
   button('接着挑',()=>shop20(shopping20.home))
   button('走到门外',exitShop20)
  }else if(!items.length)main('去小卖部',enterShop20)
@@ -11709,6 +12849,11 @@ function cart20(){
 function interactiveShelf20(add){
  if(shopping20.run)return
  const [u,v]=K20.local(p.x,p.z),map=cafeFloor20(K20)
+ for(const q of Object.values(snackStations25)){
+  if(Math.abs(u-q.x)>4.45||Math.abs(v-q.z)>3.62||!map.clear([u,v],[q.standX,q.standZ]))continue
+  const a=q.target,label=snackWater25(q.id)?q.kind+(q.id==='bucket'?' · 舀水':' · 按开关'):q.kind+'窗口'
+  add(label,a.x,a.y,a.z,q.w,q.h,q.d,()=>snackMenu25(q.id),'snack25',4.45)
+ }
  for(const q of kiosk20.sills){
   if((v-q.openZ)*q.t<.029||Math.abs(u-q.x)>4.4||Math.abs(v-q.openZ)>3.39)continue
   if(!map.clear([u,v],[q.x,q.openZ+q.t*.268]))continue
@@ -11731,7 +12876,7 @@ function restoredShop20(){
  if(!validShop20(S,v=>v&&typeof v==='object'&&!Array.isArray(v))){
   delete S.basketItems20;delete S.ticket20
   if(!S.bag||typeof S.bag!=='object'||Array.isArray(S.bag))S.bag={}
-  for(const k of Object.keys(S.bag))if(stationeryIndex20(k)<0||!Number.isSafeInteger(S.bag[k])||S.bag[k]<=0)delete S.bag[k]
+  for(const k of Object.keys(S.bag))if((stationeryIndex20(k)<0&&!snackItem25(k))||!Number.isSafeInteger(S.bag[k])||S.bag[k]<=0)delete S.bag[k]
  }
 }
 function startShop20(a){
@@ -11740,13 +12885,13 @@ function startShop20(a){
  shopping20.run=Object.assign({t:0},a)
  notify(a.name+'　·　按 E 或移动可以停下')
 }
-function enterShop20(pay=false){
+function enterShop20(pay=false,snackNext=null){
  if(shopping20.run)return
  if(inside5===K20)return pay?payBill20():shop()
  if(fly5||Math.abs(p.x)>.682||p.z< -117||p.z> -106.4||inside5)warp5(29)
  const path=[vec(0,K20.base,-117.708),vec(0,K20.base,-119.803)]
  if(p.z> -115.243)path.unshift(vec(.025,0,-115.243))
- startShop20({path,name:'走进小卖部',enter:true,settle:pay})
+ startShop20({path,name:'走进小卖部',enter:true,settle:pay,snackNext})
 }
 function exitShop20(){
  if(shopping20.run||inside5!==K20)return
@@ -11792,6 +12937,11 @@ function stopShop20(quiet=false){
  const a=shopping20.run
  if(!a)return
  shopping20.run=null
+ if(a.snack){
+  clearSnack25();releaseInput()
+  if(!quiet)notify(snackWater25(a.snack)?'已停下，水和泡面都没有消耗。':'已取消取餐，饭卡未扣费。')
+  return
+ }
  if(a.slot?.cold)glidePane20(a.slot,0)
  if(!a.done&&a.slot)refill20(a.slot)
  const q=shopping20.cart
@@ -11863,13 +13013,15 @@ function tickShop20(dt){
  if(a.enter||a.out){
   stopShop20(true)
   if(a.enter){
-   if(a.settle)payBill20()
+   if(a.snackNext)orderSnack25(a.snackNext.id,a.snackNext.item)
+   else if(a.settle)payBill20()
    else notify('左边食品，右边文具和教材。按 E 选购，或直接点货架上的物品。',4350)
   }else if(basket20().length)notify('购物篮暂存在店里，可以从书包返回。')
   return
  }
  a.t+=dt
  A16.yaw=turn16(A16.yaw,a.target,1-Math.exp(-14*dt))
+ if(a.snack)return tickSnack25(a,turn)
  const down=a.pay?-.565:Math.atan2(a.slot.fy-1.536,.622)
  turn(a.target,clamp(down,-.929,-.129))
  if(a.pay){
@@ -11946,12 +13098,12 @@ function openBasket20(){
   rod5(0,.335,-.057,0,.335,.057,.014,warm,12)
  })
  const card=prefab5('校园卡20',h=>{
-  box(0,0,0,.086,.002,.054,0xf5eacb)
+  box(0,0,0,.086,.002,.054,0xffffff)
   const mat=unique('校园支付20',()=>painted(258,162,(a,w,h)=>{
-   a.fillStyle='#f9eecb';a.fillRect(0,0,w,h)
+   a.fillStyle='#ffffff';a.fillRect(0,0,w,h)
    a.fillStyle='#146051';a.fillRect(0,0,w,49)
    ink5(a,'凤 城 一 中',83,25,24,'#fffad9',133,undefined,700)
-   ink5(a,'校园卡',137,91,34,'#195048',134)
+   ink5(a,'饭 卡',137,91,34,'#195048',134)
    for(let j=0;j<38;j++)a.fillRect(22+j*5.6,126,j%3?2:4,19)
    a.fillStyle='#d9ad37';a.fillRect(17,67,38,32)
   }))
@@ -12669,6 +13821,7 @@ function waste21(){
  }
 }
 function targets(){
+ if(chin24)return []
  const {m,b,f}=location14(),a=[]
  function add(title,x,y,z,w,h,d,fn,kind,range=7){
   const r=dist(x,z)
@@ -12677,10 +13830,12 @@ function targets(){
  if(fly5)return a
  if(!seat&&!sports.kind){
   if(!b){
+   for(const b of V21.bars24)if(Math.abs(p.x-b.x)<1.19)add('抓杠',b.x,b.y,b.z,1.94,.35,.217,()=>mount24(b),'bar24',2.42)
    for(const x of tableCourt43.cols)for(const z of tableCourt43.rows)add('打乒乓球',x,.785,z,1.66,.921,2.81,()=>tablePanel212(x,z),'ping212',3.48)
    add('飞盘架',76.74,.663,-49.81,1.43,1.02,.65,discPanel212,'disc212',2.67)
   }else if(b===A5&&f===2)add('共用球网',-79,BASKET+1.18,-79.68,1.632,2.041,1.14,netPanel212,'net212',5.21)
  }
+ if(nearReader23())add('刷卡存钱',north23.machineX,1.406,north23.machineZ,.94,1.16,.62,()=>meal23(),'reader23',2.4)
  if(!b&&!seat){
   for(const d of campus211.phones)add('亲情电话',d.x+.21,1.46,d.z,.511,1.05,.837,()=>call211(d),'phone211',2.7)
   for(let i=-3;i<=3;i++)add(S.airing211?'收被子':'晒被子',82.2,1.674,-23.5+i*2.306,.36,1.33,2.29,dry211,'dry211',2.75)
@@ -12688,9 +13843,9 @@ function targets(){
   for(const z of V21.bins)add('白漆垃圾箱',V21.bx,1,z,3.245,1.887,2.013,waste21,'waste21',3.99)
  }
  if(b===A5&&f===1&&!seat)add('汽水窗口',-84.95,1.33,-48.07,3.35,2.51,.89,drinks211,'soda211',4.32)
- if(!m&&b===Q5&&f===7)add('西窗 · 小相机',-43.128,Q5.base+6*Q5.H+1.493,-91.846,.5,1.852,2.72,westMenu20,'west',2.09)
+ if(!m&&b===Q5&&f===Q5.n)add('西窗 · 小相机',-43.128,Q5.base+5*Q5.H+1.493,-91.846,.5,1.852,2.72,westMenu20,'west',2.09)
  if(b===Q5&&!seat)liftTargets20(add,f)
- if(!m&&b?.bath20&&b.bath20[f-1])for(const m of b.bath20[f-1]){let [x,z]=world(m,0,0);if(p.z<z)add(m.label,x,level(m)+1.486,z,1.27,2.02,.25,()=>bathMenu20(m),'bathdoor',2.35)}
+ if(!m&&b?.bath20&&b.bath20[f-1])for(const m of b.bath20[f-1]){if(!m)continue;let [x,z]=world(m,0,0);if(p.z<z)add(m.label,x,level(m)+1.486,z,1.27,2.02,.25,()=>bathMenu20(m),'bathdoor',2.35)}
  if(m){
   const h=level(m)
   function loc(title,x,y,z,w,H,d,fn,kind){
@@ -12810,6 +13965,10 @@ function nearestDesk(m){
  return m.seats13.slice().sort((a,b)=>dist(...world(m,a.x,a.z))-dist(...world(m,b.x,b.z)))[0]
 }
 function choose(){
+ if(chin24){
+  const q=chin24,label=q.down!=null?'落地':q.pull!=null?'引体中':q.queued?'准备上拉':'引体向上'
+  return [label+'　'+q.count+' 次',pull24]
+ }
  if(shopping20.run)return ['停下 · '+shopping20.run.name,()=>stopShop20()]
  if(serving20.run)return ['停下 · '+serving20.run.name,()=>stopDining20()]
  if(glide20)return [glide20.stage==='down'?'再飞一次':glide20.stage==='ready'?'更换折法':'结束试飞',gliderAction20]
@@ -12833,7 +13992,7 @@ function choose(){
  if(!b&&!seat&&atBin21())return ['白漆垃圾箱 · 扔垃圾',waste21]
  if(!b&&!seat&&isSnow20()&&nearSnow20())return [duty20().snow===7?'启凤楼前 · 雪人':'扫雪 · '+snowCount20()+' / 3',snowMenu20]
  if(!b&&!seat&&nearPond20())return [wintertime?'荷花池 · 冰窗花':'荷花池 · 寻锦鲤',pondMenu20]
- if(nearWest20()&&(sin(yaw5)<-.36||p.x< -42.28))return ['七楼以西 · 相机',westMenu20]
+ if(nearWest20()&&(sin(yaw5)<-.36||p.x< -42.28))return ['六楼以西 · 相机',westMenu20]
  if(!seat&&b===Q5&&liftNear20())return [liftTitle20(f),()=>liftMenu20(f)]
  if(b===Q5&&f===2&&!m&&Math.abs(p.x)<3.8&&p.z>-92.54){
   const s=p.x<0?-1:1,i=clamp(Math.round((p.z-Q5.z-2.196)/.961),0,5)
@@ -12860,6 +14019,12 @@ function choose(){
   p14('二至四楼为寝室，走廊两端可以上楼。')
  }]
  if(m?.kind==='bed')return ['寝室 · '+m.label,()=>dormPanel(m)]
+ if(b===K20){
+  const [x,z]=K20.local(p.x,p.z)
+  for(const q of Object.values(snackStations25)){
+   if(Math.abs(x-q.standX)<1.05&&Math.abs(z-q.z)<q.d*.5)return [q.kind+(snackWater25(q.id)?' · 接水':'窗口'),()=>snackMenu25(q.id)]
+  }
+ }
  if(b===K20)return [shelfPlace20()===-1?'自助结账 · '+basketText20():'小卖部 · '+(basket20().length?'篮中 '+basket20().length+' 件':'逛逛货架'),shop]
  if(b===A5&&f===2)return ['篮球与百日誓师',gymPanel]
  if(b?.tables14&&f===1)return [plateSummary20(b),()=>canteen(b)]
@@ -12919,6 +14084,7 @@ function sportsPanel(){
  button('结束运动',()=>{sportStop();close()})
 }
 function clickWorld(x,y){
+ if(chin24)return pull24()
  if(shopping20.run)return stopShop20()
  if(serving20.run)return stopDining20()
  if(west20)return
@@ -12942,10 +14108,11 @@ function after(dt){
  inspect19.hidden=!canInspect19()
  const [n]=choose()
  if(n!==near){near=n;by('near').replaceChildren();node('kbd','E',by('near'));node('span',n,by('near'))}
- by('exit').hidden=!seat&&!sports.kind&&!pool20.action&&!glide20
- by('exit').textContent=glide20?'收好飞机':pool20.action?'离开池边':sports.kind?'结束运动':seat?.kind==='bunk'?'下床':'起身'
+ by('exit').hidden=!chin24&&!seat&&!sports.kind&&!pool20.action&&!glide20
+ by('exit').textContent=chin24?'松手':glide20?'收好飞机':pool20.action?'离开池边':sports.kind?'结束运动':seat?.kind==='bunk'?'下床':'起身'
 }
 function leave(){
+ stopBar24()
  hang211()
  stopShop20(true);hideBasket20();refill20()
  if(serving20.shown)serving20.shown.o.visible=false
@@ -12968,6 +14135,14 @@ function leave(){
  hideMarkers19();stopWater19();resetActor16();stand(true);sportStop();modalClose=null;close();timer=0
 }
 function key(e){
+ if(chin24){
+  if(e.code==='Space')e.preventDefault()
+  if(!e.repeat){
+   if(['Space','KeyE','KeyJ','KeyQ'].includes(e.code))pull24()
+   if(e.code==='Escape')drop24()
+  }
+  return true
+ }
  if(phone211){if(e.key==='Escape'&&!e.isComposing)close();return true}
  if(campus211.letter)return true
  if(shopKey20(e))return true
@@ -13022,6 +14197,7 @@ function key(e){
  return false
 }
 function validSave(d){
+ if(d?.pocket23!=null&&(!Number.isSafeInteger(d.pocket23)||d.pocket23<0))return false
  const plain=v=>!!v&&typeof v==='object'&&!Array.isArray(v)
  const question=q=>plain(q)&&names.includes(q.subject)&&Array.isArray(q.options)&&q.options.length===4&&q.options.every(x=>typeof x==='string')&&typeof q.q==='string'&&Number.isInteger(q.answer)&&q.answer>=0&&q.answer<4
  const validExam=q=>plain(q)&&Array.isArray(q.qs)&&q.qs.length&&q.qs.every(question)&&Array.isArray(q.picks)&&q.picks.length===q.qs.length&&q.picks.every(i=>Number.isInteger(i)&&i>=-1&&i<4)&&Number.isInteger(q.at)&&q.at>=0&&q.at<q.qs.length&&rooms.get(q.room)?.seats13?.[q.i]
@@ -13056,7 +14232,7 @@ function validSave(d){
 }
 let reloading=false
 by('near').onclick=()=>choose()[1]()
-by('exit').onclick=()=>{if(glide20)stowPlane20();else if(pool20.action)finishPond20();else if(sports.kind)sportStop();else stand();after(1)}
+by('exit').onclick=()=>{if(chin24)drop24();else if(glide20)stowPlane20();else if(pool20.action)finishPond20();else if(sports.kind)sportStop();else stand();after(1)}
 by('close').onclick=close;veil.onclick=e=>{if(e.target===veil)close()}
 by('time').onclick=dayPanel;by('bag').onclick=bag
 $('light').onclick=dayPanel
@@ -13064,11 +14240,14 @@ for(const [name,i] of [['教室',3],['寝室',48],['卫生角',124],['中央楼�
  button(name,()=>{warp5(i);if(name.endsWith('卷')){let m=here13();examPanel(m,nearestDesk(m))}},'','',by('links'))
 }
 addEventListener('pointerup',e=>{
- if(grip5?.id===e.pointerId&&grip5.dist<6&&e.button===0)clickWorld(e.clientX,e.clientY)
+ if(grip5?.id===e.pointerId&&!grip5.drag&&grip5.dist<6&&Math.hypot(e.clientX-grip5.x,e.clientY-grip5.y)<(grip5.touch?8:6)&&e.button===0)clickWorld(e.clientX,e.clientY)
 },true)
 for(let evt of ['pointerdown','keydown'])addEventListener(evt,unlock,{capture:true,once:true})
 addEventListener('pagehide',()=>{if(!reloading)store()})
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&!reloading)store()})
+document.addEventListener('visibilitychange',()=>{
+ clearPace23();prev5=performance.now()
+ if(document.hidden){releaseInput();if(!reloading)store()}
+})
 // Synthetic environmental effects. All audio is local and starts on a gesture.
 const sound15={last:p.clone(),dist:0,at:0,hit:0,next:1,thunder:0,tracks:[],market:0}
 function initAudio15(){
@@ -13198,7 +14377,7 @@ function envPanel15(){
  if(isSnow20())snowDiary20()
  const pair=row()
  for(let [n,k] of [['天气变化','cycle15'],['环境音效','amb15'],['自动调节分辨率','adapt15']]){
-  button(n+'　'+(S[k]?'开':'关'),()=>{S[k]=!S[k];film.next=clock+95;unlock();if(k==='adapt15'){autoScale15=1;resize()}store();envPanel15()},'',S[k]?'primary':'',pair)
+  button(n+'　'+(S[k]?'开':'关'),()=>{S[k]=!S[k];film.next=clock+95;unlock();if(k==='adapt15'){clearPace23();autoScale15=1;resize()}store();envPanel15()},'',S[k]?'primary':'',pair)
  }
  const slider=node('input');slider.type='range';slider.min=0;slider.max=100;slider.value=S.vol15*100;slider.setAttribute('aria-label','环境音量')
  slider.oninput=()=>S.vol15=+slider.value/100;slider.onchange=()=>store()
@@ -13227,19 +14406,7 @@ function advance15(dt){
  let indoor=inside5&&!fly5
  let target=(indoor?.081:.009)+(indoor&&here13()?.effects13.lamp===false?.053:0)
  const tone=climate15.tone15.value;tone.x+=(target-tone.x)*(1-Math.exp(-dt*2.5))
- if(dt>0&&!film.photo&&!paused5()&&S.adapt15&&!document.hidden){
-  film.sum+=Math.min(.063,dt);film.ticks++
-  if(film.ticks>=100){
-   const mean=film.sum/film.ticks
-   film.ticks=film.sum=0
-   // The loop caps presentation near 30 Hz. A healthy 33 ms frame must not lower DPR.
-   const ok=FCStart20.safe?.051:.036,slow=FCStart20.safe?.055:.040
-   film.steady19=mean<ok?(film.steady19||0)+1:0
-   const delta=mean>slow+.007?-.1:mean>slow?-.05:film.steady19>=2?.05:0
-   const scale=clamp(Math.round((autoScale15+delta)*100)/100,.65,1)
-   if(scale!==autoScale15){autoScale15=scale;film.steady19=0;resize()}
-  }
- }
+
 }
 const lensValue=()=>climate15.film15.value
 function paintLens15(){
@@ -13456,7 +14623,7 @@ function disposeHero16(g){
  g.parent?.remove(g)
  if(g.rig16.pair20)scene.remove(g.rig16.pair20)
  let d=g.rig16.data
- for(let x of [d.eye19,d.iris19,d.tail19,d.lips20,d.brows20,d.fringe20,d.head,d.body,d.tag,d.pack,g.rig16.crest.geometry,...d.limbs.flatMap(a=>[a.upperLeg,a.lowerLeg,a.shoe,a.sock20,a.arm,a.forearm,a.fist])])x?.dispose()
+ for(let x of [d.eye19,d.iris19,d.tail19,d.lips20,d.brows20,d.fringe20,d.head,d.body,d.tag,d.pack,g.rig16.crest.geometry,...d.limbs.flatMap(a=>[a.upperLeg,a.lowerLeg,a.shoe,a.sock20,a.arm,a.forearm,a.fist,a.bar24])])x?.dispose()
 }
 function register16(profile){
  const a=A16;disposeHero16(a.model);a.model=makeHero16(profile)
@@ -13870,7 +15037,7 @@ function expression19(g,t,dt,speed,state){
  const tired=state==='睡觉'||state==='趴桌'||state==='躺草坪'
  const lookDown=!!serving20.run?.meal||state==='答题'||state==='写字'||state==='打字'||state==='读书'||state==='拆信'
  const spark=state==='比耶'||state==='挥手'||state==='鼓掌'||state==='拍照'
- const smile=state==='打电话'?.42+.14*sin(t*3):spark?1:tired?-.22:lookDown||r.look20.smile===2?-.54:r.look20.smile===1?.82:.08+.13*sin(t*1.71)
+ const smile=chin24?.lift>0?.062-.57*chin24.lift:state==='打电话'?.42+.14*sin(t*3):spark?1:tired?-.22:lookDown||r.look20.smile===2?-.54:r.look20.smile===1?.82:.08+.13*sin(t*1.71)
  const gain=1-Math.exp(-dt*9)
  r.smile20=(r.smile20??smile)+(smile-(r.smile20??smile))*gain
  if(r.lips){
@@ -13894,7 +15061,7 @@ function expression19(g,t,dt,speed,state){
  }
  const gazeX=clamp(.00128*sin(t*1.96)+.00038*cos(t*5.13)+(r.gaze20||0),-.0036,.0036)
  r.iris.position.x+=(gazeX-r.iris.position.x)*(1-Math.exp(-dt*17))
- const focusY=lookDown?-.00112:.00029*sin(t*1.52)
+ const focusY=chin24?.00154:lookDown?-.00112:.00029*sin(t*1.52)
  r.iris.position.y+=(focusY-r.iris.position.y)*(1-Math.exp(-dt*15));r.iris.position.z=-.0002
  eyelid20(r,dt,t,tired,lookDown,state)
  const power=clamp(speed*.42,0,1)
@@ -14123,13 +15290,13 @@ function locomotion20(g,state,vel,dt,tele,age){
  const moving=(!seat&&!a.back&&!a.approach||state==='走路'&&a.approach)&&!a.editor&&feet4.ground&&state!=='踢球'&&state!=='躺草坪'&&state!=='投篮'
  const speed=r.speed20(),phase=r.phase19(),scale=g.scale.y
  const fade=dt>0?1-Math.exp(-dt*16):1
- const land=feet4.land>0?Math.sin(pi*feet4.land/.135):0
+ const land=land24(feet4)
  if(!moving||tele){
-  r.feet20=null;r.hip20=0;r.drive20=0;r.oldSpeed20=0
+  r.feet20=null;r.hip20=0;r.drive20=0;r.oldSpeed20=0;r.curve24=0;r.lag20=0
   if(!feet4.ground&&!seat&&!a.back){
-   const k=clamp(feet4.vy/6,-1,1)
+   const k=clamp(feet4.vy/6,-1,1),brace=ease16(-feet4.vy/4.8)*(1-ease16((p.y-feet4.floor)/.66))
    r.body.rotation.x-=.092+.046*k
-   for(let j of r.joints){j.arm.rotation.z+=Math.sign(j.leg.position.x)*.238*(1-Math.abs(k));j.calf.rotation.x+=.51*(1-k)*.5}
+   for(let j of r.joints){j.arm.rotation.z+=Math.sign(j.leg.position.x)*.238*(1-Math.abs(k));j.calf.rotation.x+=.51*(1-k)*.5-.22*brace;j.leg.rotation.x+=.118*brace;j.arm.rotation.z+=Math.sign(j.leg.position.x)*.18*brace}
   }
   return
  }
@@ -14137,6 +15304,7 @@ function locomotion20(g,state,vel,dt,tele,age){
  const target=power>.01||land||Math.abs(a.bend20)>.2?1:0
  r.drive20=(r.drive20||0)+(target-(r.drive20||0))*fade
  if(!target&&r.drive20<.005){
+  r.lag20=0;r.curve24=0
   r.gaze20=0
   if(r.pack)r.pack.rotation.x=0
   r.feet20=null;r.hip20=0;r.oldSpeed20=0
@@ -14149,21 +15317,25 @@ function locomotion20(g,state,vel,dt,tele,age){
  const cadence=r.cadence20(),frequency=1/cadence
  const stance=.449-.083*ease16((speed-2.55)/1.73)-.119*run
  const stride=Math.min(scale*(.442+.052*run),.5*speed*stance*frequency)
- const impulse=clamp(speed-(r.oldSpeed20??speed),-.34,.34)
+ const impulse=dt>0?clamp((speed-(r.oldSpeed20??speed))/(dt*30),-.34,.34):0
  r.oldSpeed20=speed
  r.lag20=(r.lag20||0)+(impulse-(r.lag20||0))*fade
  const ground=feet4.floor
  const sx=g.scale.x,sz=g.scale.z
- const yawFactor=clamp(a.bend20||0,-3.5,3.5)
+ // Let the eyes lead a change of course while the torso, straps and ponytail follow.
+ const steering=clamp(a.bend20||0,-3.5,3.5)
+ r.curve24=(r.curve24||0)+(steering-(r.curve24||0))*(1-Math.exp(-dt*11))
+ const yawFactor=r.curve24
  const lean=Math.min(.13,.029*speed)*yawFactor*.24
- const drop=.072*land
+ const drop=.084*land+.025*Math.max(0,-r.lag20)*power
  r.body.rotation.z-=lean
  r.body.rotation.x-=r.lag20*.27+.064*land
- r.head.rotation.y-=.059*yawFactor
+ r.head.rotation.y-=.049*steering+.019*yawFactor
+ r.head.rotation.x+=.126*r.lag20-.043*land
  r.head.rotation.z+=.43*lean
- r.gaze20=-yawFactor*.00075
+ r.gaze20=-steering*.00075
  if(r.tail)r.tail.rotation.y+=yawFactor*(r.look20.hair===3?.026:.087)
- if(r.pack.visible)r.pack.rotation.x=.017*power*sin(tau*phase*2-1.4)-r.lag20*.09
+ if(r.pack.visible)r.pack.rotation.x=(.017+.022*run)*power*sin(tau*phase*2-1.4)-r.lag20*.112+.087*land
  if(power>.01&&!a.action&&!sports.kind&&!r.carry19?.visible){
   for(let k=0;k<2;k++){
    const j=r.joints[k],side=k===1?1:-1
@@ -14376,6 +15548,7 @@ function actorView16(dt){
  diningPose20(g,sit,dt)
 
  shopPose20(g,dt)
+ snackPose25(g,state)
  if(rally212)playerHit212(g)
  else if(sports.kind)athletePose20(g,state,dt)
  if(g.rig16.tail)hairContact20(g,dt,lie)
@@ -14384,6 +15557,7 @@ function actorView16(dt){
  g.position.y+=lift
  g.visible=true
  if(phone211)receiver211(g)
+ if(chin24)hangPose24(g,base)
  const shadow=a.shadow;shadow.visible=(!seat||approachWalk20)&&lie<.2
  shadow.position.set(base.x,feet4.floor+.017,base.z)
  shadow.material.opacity=.61/(1+Math.max(0,base.y-feet4.floor)*1.8)
@@ -14459,7 +15633,13 @@ function actorView16(dt){
   else cam.lookAt(cam.position.clone().add(vec(sin(dirView20),Math.tan(pitch5),-cos(dirView20))))
  }
  if(first&&withTray20())eatLens20(cam,g)
- if(first&&withBasket20())storeLens20(cam,g)
+ if(first&&withBasket20()&&!shopping20.run?.snack)storeLens20(cam,g)
+ if(shopping20.run?.snack&&shopping20.run.t>0){
+  const a=shopping20.run,q=snackStations25[a.snack],side=q.z<-2?1:-1
+  first=false
+  cam.position.set(K20.x+q.standX+.52,K20.base+1.64,K20.z+q.standZ+side*1.04)
+  cam.lookAt(vec(q.target.x+.259,K20.base+1.213,q.target.z))
+ }
  if(phone211){
   first=false
   const d=phone211.d,portrait=innerWidth<innerHeight
@@ -14467,6 +15647,7 @@ function actorView16(dt){
   cam.lookAt(vec(d.x+(portrait?.63:1.027),portrait?1.012:1.34,d.z))
  }
  if(rally212){first=false;gameCamera212()}
+ if(chin24){first=false;barLens24()}
  g.rig16.head.visible=!first
  g.rig16.body.visible=!(first&&(pitch5<-.524||withBasket20()||withTray20()||bell20.run?.t||chore20?.t>0||activeStudy20))
  if(first)g.rig16.pack.visible=false
@@ -14475,7 +15656,7 @@ function actorView16(dt){
  a.firstShown=first
  if(deskStage20)deskStage20.anchor.visible=!!activeStudy20&&(!first||!baseView20)
  if(mode13>0&&clock>a.shadowAt&&(!inside5||sports.kind)){
-  renderer.shadowMap.needsUpdate=true;a.shadowAt=clock+(mode13===3?.08:.15)
+  renderer.shadowMap.needsUpdate=true;a.shadowAt=clock+(autoScale15<.86?.52:mode13===3?.142:.245)
  }
 }
 
@@ -14510,10 +15691,42 @@ function return16(){
  button('储物柜',()=>{goRoom(q);lockerPanel(q,a.locker)},a.locker+' 号')
  button('修改人物资料',()=>editor16(false))
 }
+async function full24(){
+ close()
+ const doc=document,host=doc.documentElement
+ if(doc.fullscreenElement||doc.webkitFullscreenElement){
+  const exit=doc.exitFullscreen||doc.webkitExitFullscreen
+  if(exit){try{await exit.call(doc)}catch{}}
+  return
+ }
+ let wide=innerWidth>innerHeight
+ try{
+  const begin=host.requestFullscreen||host.webkitRequestFullscreen
+  if(!begin)throw Error()
+  await begin.call(host)
+  if(!wide&&window.screen?.orientation?.lock)await screen.orientation.lock('landscape')
+ }catch{}
+ if(innerWidth<=innerHeight)notify('请关闭系统竖排锁定，再将手机横过来。',3600)
+ else if(!(doc.fullscreenElement||doc.webkitFullscreenElement))notify('已使用横屏布局。可收起浏览器工具栏扩大画面。',3600)
+}
+function more24(){
+ panel('更多','重返凤一　/　校园菜单')
+ const g=node('div',null,body,'menu24')
+ for(const [key,label] of [['id16','学生证'],['act16','动作'],['cam16','切换视角'],['time14','校园时间'],['env15','天气与季节'],['flight',$('flight').textContent||'自由飞行'],['hideUI','隐藏界面'],['help','操作帮助']]){
+  button(label,()=>{close();$(key).click()},'','',g)
+ }
+ const quality=button('画质 · '+$('quality').textContent,()=>{
+  $('quality').click();quality.firstElementChild.textContent='画质 · '+$('quality').textContent
+ },'','',g)
+ button(frameStats25.active()?'关闭性能监测':'性能监测',()=>{frameStats25.toggle();close()},'','',g)
+ button(document.fullscreenElement||document.webkitFullscreenElement?'退出全屏':innerWidth>innerHeight?'全屏游玩':'横屏游玩',()=>{close();full24()},'','',g)
+ p14('点击画质切换档位。隐藏界面后，轻点画面或按 H 恢复。')
+}
+$('more24').onclick=more24
 function editor16(first){
  if(film.photo||A16.editor)return
  const a={...A16.style}
- A16.editor=true;panel(first?'欢迎回到凤城一中':'我的学生证','凤城一中　 /　校园档案　·　V21.1')
+ A16.editor=true;panel(first?'欢迎回到凤城一中':'我的学生证','凤城一中　 /　校园档案　·　V25.3')
  veil.classList.add('profile16')
  const frame=node('div',null,body,'photo16'),form=node('section',null,body,'form16'),foot=node('footer',null,body,'submit16')
  let label=node('span','',foot)
@@ -14641,7 +15854,7 @@ function actions16(){
 function camera16(){
  A16.third=!A16.third;S.third16=A16.third;store()
  if(!sports.kind){yaw5=A16.yaw;pitch5=-.06}A16.turn=0
- notify(A16.third?'第三人称　·　拖动环绕，滚轮拉近':'第一人称　·　低头查看校服')
+ notify(A16.third?(mobile?'第三人称　·　拖动环绕':'第三人称　·　拖动环绕，滚轮拉近'):'第一人称　·　低头查看校服')
 }
 function key16(e){
  if(A16.editor)return false
@@ -14663,7 +15876,7 @@ function init16(){
  if(S.profile16)S.profile16=cleanProfile16(S.profile16);register16(S.profile16||default16());a.init=true
  $('cam16').onclick=camera16;$('act16').onclick=actions16;$('id16').onclick=()=>editor16(false)
  canvas.addEventListener('wheel',e=>{
-  if(!a.third||paused5()||fly5)return
+  if(!a.third||paused5()||fly5||chin24)return
   e.preventDefault();a.distance=clamp(a.distance+e.deltaY*.0036,1.06,6.5)
  },{passive:false})
  admission211(first)
@@ -14672,14 +15885,15 @@ function init16(){
 for(let m of [Q5,Z5].flatMap(b=>b.rooms.flat()))if(m.monitors19)drawerRig20(m)
 for(let m of [Q5,Z5].flatMap(b=>b.rooms.flat()))if(m.monitors19)for(let [i,pc] of m.monitors19.entries())pc.material=pcSkin19(S.power19?.[m.id13+'-'+i]!==false)
 tray19()
-for(const c of classes5)installAV20(c);if(!validDeck20(S))delete S.deck20;
+for(const c of classrooms23)installAV20(c);if(!validDeck20(S))delete S.deck20;
 restoreGrading20();
 recoverPad20()
 restoredShop20()
 mealRestore20()
 buildShop20()
 serviceHall20()
-marker14();setupDuty20();setupKoi20();buildLeaves20();setTime(S.minutes,true);start15();setupSnow20();init16();update17();after(1)
+marker14();setupDuty20();
+window.paceEnabled23=()=>S.adapt15&&!film.photo&&!film.play;setupKoi20();buildLeaves20();setTime(S.minutes,true);start15();setupSnow20();init16();update17();after(1)
 if(!saved)notify('本机浏览器存储不可用，关闭前请导出书包里的存档。',5500)
 window.FC1Campus=Object.freeze({
  version:1,events:eventBus,connect(send){transport=typeof send==='function'?send:null},
@@ -14701,12 +15915,14 @@ window.FC1Campus=Object.freeze({
  }
 })
 return {frame15,after,shiftSash20,syncFittings20,sportHint20(){
+ if(chin24)return 'E / 空格 引体向上　·　拖动转动视角　·　Esc 松手'
  if(glide20)return 'J 蓄力投掷　·　R 回到起点　·　Esc 收好飞机'
  if(rally212)return 'A / D 横移　·　J '+(rally212.disc?'蓄力投掷':'挥拍或接球')+'　·　E 暂停　·　Esc 结束'
  if(!sports.kind)return ''
  const tip=sports.kind==='foot'?'J 射门':'J 投篮　·　K 换手'
  return 'E 球场　·　'+tip+'　·　R 召回或转向　·　Esc 结束'
-},nextWarm20,lensStep20:()=>west20?west20.vfov*.01745/west20.height:0,prepareRoom20,waterPass20,avatar20:()=>A16.model,busy:()=>campus211.letter||locked||!veil.hidden||!markers19.hidden,key,leave,resting:()=>!!rally212||!!seat||!!A16.back||!!pool20.action||!!glide20||!!west20||!!sports.motion20?.shot||!!bell20.run||!!leafTrip20||!!faucet19||lift20.lock||!!washing20||!!chore20||!!chalkActor20||!!latched20||!!fitUse20||!!serving20.run||!!shopping20.run,view,tick(dt){
+},nextWarm20,lensStep20:()=>west20?west20.vfov*.01745/west20.height:0,prepareRoom20,waterPass20,avatar20:()=>A16.model,busy:()=>campus211.letter||locked||!veil.hidden||!markers19.hidden,key,leave,resting:()=>!!chin24||!!rally212||!!seat||!!A16.back||!!pool20.action||!!glide20||!!west20||!!sports.motion20?.shot||!!bell20.run||!!leafTrip20||!!faucet19||lift20.lock||!!washing20||!!chore20||!!chalkActor20||!!latched20||!!fitUse20||!!serving20.run||!!shopping20.run,view,tick(dt){
+ stepBar24(dt)
  paperFlight20(dt)
  tickLeaf20(dt)
  tickShop20(dt)
@@ -14737,6 +15953,3 @@ return {frame15,after,shiftSash20,syncFittings20,sportHint20(){
 
 })();
 requestAnimationFrame(loop5)
-
-
-
